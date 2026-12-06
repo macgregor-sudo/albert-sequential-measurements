@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 public import CyclicWordVectors
-public import BlockA.SecondOrderResidual
+public import GlennieIdentity.SecondOrderResidual
 public import NativeWordPurity
 
 /-! Core Lemma 4.4 with the named finite word combination and a restricted set of histories. -/

@@ -1,5 +1,3 @@
-# The CFF schema requires the key "authors"; it lists the human contributor only (AI systems are
-# named in the abstract and in formalization.yaml under automation).
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
 title: "On sequential ideal measurements in the exceptional Jordan algebra: Lean 4 formalization"
@@ -9,8 +7,7 @@ authors:
     given-names: "Robert R."
     orcid: "https://orcid.org/0009-0003-1734-8054"
 repository-code: "https://github.com/macgregor-sudo/albert-sequential-measurements"
-version: "2.0.0"
-date-released: "2026-11-20"
+version: "3.0.0"
 license: Apache-2.0
 keywords:
   - Lean 4
@@ -20,30 +17,47 @@ keywords:
   - sequential measurements
   - Lüders rule
 abstract: >-
-  Lean 4 and Mathlib formalization of the papers "On sequential ideal measurements in the
-  exceptional Jordan algebra" and "Finite certificates for sequential measurements in the
-  exceptional Jordan algebra", version 2. Every numbered statement of the first paper is proved, and
-  every numbered statement of the second except Remark 5.3, which is proved in part; twelve
-  statements are compared with a Mathlib-only statement file by Comparator. The Albert algebra J = H3(O) is the 27-dimensional real Jordan
-  algebra of 3x3 Hermitian octonionic matrices. An atom is an idempotent of trace one (a pure
-  state). Its ideal yes-no test updates a state by the Lueders rule, and a word of outcomes has as
-  probability the trace of the updated, unnormalised state. If finitely many atoms generate J, from
-  any state no sequential projective representation on a real, complex or quaternionic Hilbert space
-  reproduces all their word probabilities, and a finite linear inequality valid in every such
-  representation fails by a positive margin from every state. Not generating J is equivalent to
-  lying in a special unital subalgebra, and to one family of projections on C^6 or C^24 serving
-  every state. For four generating atoms, from the maximally mixed state a representation on C^12
-  reproduces every word of length at most six, but none every word of length at most seven. A
-  polynomial A in thirteen traces is nonnegative for four atoms and positive exactly when they
-  generate J; its maximum is 4/19683, and when A = 0 every state has a representation on C^6. Three
-  atoms never generate J, and every state has a representation on C^3. The atoms are exactly the
-  primitive idempotents. Except for the adapted code listed in docs/ATTRIBUTION.md (declarations
-  adapted from Physlib, modules adapted from the contributor's Palomar entry
-  PALOMAR-2026-10-16-000013, and composition-algebra modules adapted from
-  ehrlich-b/composition-algebras), all mathematics, proofs, text and Lean code were produced by Claude
-  Fable 5.2, Claude Opus 5.5, GPT-6.2 Astra, GPT-6.2 Sol, Gemini Carbon and Gemini Hydrogen; no
-  human has reviewed the mathematics.
+  The Albert algebra is the 27-dimensional real Jordan algebra of Hermitian
+  three-by-three octonionic matrices. Its atoms are primitive idempotents, the Jordan
+  counterparts of rank-one projections. Each atom defines an ideal yes–no test.
+  A word records the ordered test choices and answers. A sequential projective
+  representation uses fixed orthogonal projections and applies the Lüders update on
+  each branch. A finite family of atoms admits such a representation for all words
+  from some state exactly when it generates a proper unital Jordan subalgebra. In
+  that case one family of complex projections serves every initial Albert state.
+
+  A polynomial in thirteen traces of four atoms is nonnegative and is positive
+  exactly when they generate the Albert algebra. With positive pairwise overlaps,
+  the tetrahedron statistic times the product of the six overlaps equals that
+  polynomial. For bounded idempotents on a real Hilbert space the statistic
+  vanishes under the ordered pair, triangle and quadruple corner relations for
+  four distinct indices, with symmetric overlap and triangle data, positive
+  off-diagonal overlaps and a nonzero base. Every real-linear Jordan
+  homomorphism from the Albert algebra into a real associative algebra is zero,
+  including when the target has no unit.
+
+  For a generating quadruple from the maximally mixed state, a twelve-dimensional
+  complex projective model matches every word through length six. On words
+  through length seven beginning with yes on test 0 of the ordered quadruple, the largest absolute
+  probability discrepancy is bounded below by a positive constant that depends
+  only on the quadruple. This holds for every real, complex or quaternionic
+  Hilbert-space projective model. From any initial Albert state, exclusion
+  through length seven holds when all starting tests with first outcome yes
+  are allowed. The README states all fifteen comparisons and links to their Lean sources.
 references:
+  - type: software
+    title: "On sequential ideal measurements in the exceptional Jordan algebra: Lean 4 formalization (Palomar PALOMAR-2026-11-27-000005 v1)"
+    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    repository-code: "https://github.com/macgregor-sudo/albert-sequential-measurements"
+    version: "2.0.0"
+    commit: "10e5ca8ce341a1cb3a812569d3081005a40007c8"
+    license: Apache-2.0
+  - type: software
+    title: "On the planes of Cartan’s cubics and the missing seven (Palomar PALOMAR-2026-11-27-000073)"
+    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    repository-code: "https://github.com/macgregor-sudo/cartan-cubic-planes"
+    commit: "38a79db212924d3f85f38d86277330d833f8c83f"
+    license: Apache-2.0
   - type: software
     title: "Finite Observations and Recognition of the Compact Albert Algebra (Palomar PALOMAR-2026-10-16-000013)"
     authors: [{family-names: "MacGregor", given-names: "Robert R."}]
@@ -75,10 +89,13 @@ references:
     commit: "98d4437ce1bfd8d042b8383e0cfe28ec3e595eee"
     license: Apache-2.0
   - type: article
-    title: "Finite certificates for sequential measurements in the exceptional Jordan algebra"
-    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    title: "On sequential ideal measurements in the exceptional Jordan algebra"
+    authors:
+      - family-names: "MacGregor"
+        given-names: "Robert R."
+    url: "https://hexagonmath.org/2611.00620v2"
     version: "2"
-    notes: "Version 2. LaTeX source: companion/macgregor-finite-certificates.tex in the source archive of the Hexagon record hexagon:2611.00620; PDF attached to release v2.0.0 of the repository."
+    notes: "Earlier core paper, version 2. PDF also attached to software release v2.0.0."
     license: CC-BY-4.0
 preferred-citation:
   type: article
@@ -86,7 +103,7 @@ preferred-citation:
   authors:
     - family-names: "MacGregor"
       given-names: "Robert R."
-  url: "https://hexagonmath.org/abs/2611.00620"
-  version: "2"
-  notes: "Version 2; PDF also attached to release v2.0.0 of the repository."
+      orcid: "https://orcid.org/0009-0003-1734-8054"
+  version: "3"
+  notes: "Version 3 of the paper."
   license: CC-BY-4.0

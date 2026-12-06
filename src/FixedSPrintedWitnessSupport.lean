@@ -2,7 +2,7 @@
 module
 
 public import FixedSPrintedWitness
-public import Ends.PrintedElevenList
+public import Assembly.PrintedElevenList
 
 @[expose] public section
 namespace AlbertSequential

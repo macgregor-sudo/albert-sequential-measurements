@@ -2,7 +2,7 @@
 module
 
 public import SubalgebraCoordsAndLine
-public import AppF.ExactModel
+public import GlennieIdentity.ExactModel
 import ThreeAtomAndFourPoint
 
 public section

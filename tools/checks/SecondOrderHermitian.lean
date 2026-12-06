@@ -1,6 +1,6 @@
 module
 
-import AppF.SecondOrderHermitian
+import GlennieIdentity.SecondOrderHermitian
 
 open AlbertSequential AlbertSequential.AppF
 

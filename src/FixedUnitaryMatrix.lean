@@ -3,7 +3,7 @@ module
 public import FixedUnitaryHistories
 public import Bridge.Matrix
 public import ComplexPositiveFactor
-public import BlockB.ElevenSupport
+public import ElevenWords.ElevenSupport
 
 @[expose] public section
 noncomputable section

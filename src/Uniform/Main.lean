@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import TableModel.Main
+public import LengthSeven.ComparisonForm.Main
 public import LengthSeven.TableValues
 public import ThirteenTracesAndAform
 public import BoundedWordEffects

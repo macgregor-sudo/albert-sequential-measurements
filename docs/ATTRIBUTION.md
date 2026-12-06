@@ -23,7 +23,7 @@ Robert Hooke, 1676.
 |---|---|---|---|
 | `src/RealJordanFundamental.lean` | `PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Quadratic/Fundamental.lean` | `cyclic_mulLeft_commutator`, `innerDerivation_add_left`, `innerDerivation_mul`, `innerDerivation_comm`, `tripleOperator`, `triple_eq_V_apply`, `innerDerivation_sub_right`, `innerDerivation_mul_left`, `tripleOperator_comm`, `tripleOperator_quadRep_step`, `V_quadRep_eq_quadRep_triple`, and `quadRep_fundamental_apply`, `quadRep_fundamental` (renamed `quadraticRepresentation_fundamental_apply`, `quadraticRepresentation_fundamental`) | only the cyclic polarisation and the derivation and triple arguments for the fundamental formula of the quadratic representation are kept; ambient class weakened to `NonUnitalNonAssocCommRing`; local operator definitions; imports, namespace and two endpoint names changed; other proof bodies unchanged; no Physlib import remains |
 | `src/JordanPowerAssociativity.lean` | `PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Power/Associative.lean` | `commute_mulLeft_sq`, `commute_mulLeft_apply`, `linearized_mul_sq`, `square_mul_jpow`, `mulLeft_jpow_add_two`, `fundamental_mulLeft_commute_pow`, `commute_mulLeft_pow`, `pow_add` | stated for a concrete Jordan product structure instead of an abstract unital ring; explicit powers use that structure's unit through a wrapper, with no ambient multiplication or unit instance; `jpow_*` renamed `elementPower_*`; proof bodies otherwise unchanged; no Physlib import remains |
-| `src/RealJordanOperators.lean` | `PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Operator.lean` and `.../Quadratic/Triple.lean` | definitions `mulLeft`, `quadRep`, `innerDerivation`, `jordanTriple`; lemmas `mulLeft_apply`, `quadRep_apply`, `innerDerivation_apply`, `innerDerivation_swap`, `jordanTriple_outer_comm`, `jordanTriple_diag` | renamed (`mulLeft` as `leftMultiplication`, `quadRep` as `quadraticRepresentation`), with `a * a` in place of `a ^[2]` and the `_apply` lemmas proved by `rfl`; `innerDerivation_swap` and `jordanTriple_outer_comm` keep the upstream proofs; no Physlib import remains. Copies of these two files at the commit above are not kept; the comparison was made against a local Physlib snapshot of October 2026 with the same author header, and the file is attributed as adapted |
+| `src/RealJordanOperators.lean` | `PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Operator.lean` and `.../Quadratic/Triple.lean` | definitions `mulLeft`, `quadRep`, `innerDerivation`, `jordanTriple`; lemmas `mulLeft_apply`, `quadRep_apply`, `innerDerivation_apply`, `innerDerivation_swap`, `jordanTriple_outer_comm`, `jordanTriple_diag` | renamed (`mulLeft` as `leftMultiplication`, `quadRep` as `quadraticRepresentation`), with `a * a` in place of `a ^[2]` and the `_apply` lemmas proved by `rfl`; `innerDerivation_swap` and `jordanTriple_outer_comm` keep the upstream proofs; no Physlib import remains. Compared with both upstream files at the stated commit. The operator formulas retain their meaning with local names. The scalar-linearity proof of leftMultiplication is direct, and jordanTriple_diag uses the explicit square |
 
 All three files keep the upstream copyright notice and author line in their headers:
 
@@ -45,15 +45,15 @@ PALOMAR-2026-10-16-000013, version 1, by the same contributor:
 https://github.com/macgregor-sudo/compact-albert-recognition/tree/40d3b344180d9ddb78aaa2876873377c1e631515,
 licensed Apache-2.0.
 
-The fifteen modules under `src/Glennie/` are adapted from that entry: `Native`, `Native/AlgebraLaws`,
-`Native/LinearMaps`, `Native/RealConjugation`, `Native/Triality`, `BasicLaws`, `Obligations`,
+Fourteen of the modules under `src/Glennie/` have counterparts in that entry: `Native`,
+`Native/AlgebraLaws`, `Native/RealConjugation`, `Native/Triality`, `BasicLaws`, `Obligations`,
 `Automorphism`, `Hilbert`, `Compactness`, `ScalarRotation`, `Diagonalization`, `NativeSquareConeR01`,
-`NativeQuadraticPositiveR01` and `Compact/OperationalPhi`. They define the compact octonions and the
+`NativeQuadraticPositiveR01` and `Compact/OperationalPhi`. The fifteenth, `Native/LinearMaps`, was
+separated out in a later development of the same code. Together they define the compact octonions and the
 Albert algebra as pairs of quaternions, the product and trace, and prove elementary laws, real
 conjugation, triality transport, compactness of the automorphism maps, diagonalisation and the square
 cone. `src/Glennie/Native.lean` is that entry's `Glennie/Native.lean` with two `Nat` instances and the
-auxiliary declaration `Albert.extExplicit` removed, one proof shortened and the header replaced. The
-other fourteen descend from a later private version of the same code by the same contributor.
+auxiliary declaration `Albert.extExplicit` removed, its use replaced by `Albert.ext`, one proof shortened and the header replaced.
 None of that entry's compared conclusions is used as a hypothesis here.
 
 Two further Palomar entries by the same contributor are related but contribute no file, and are
@@ -70,20 +70,23 @@ Source: https://github.com/ehrlich-b/composition-algebras, commit
 registered in Palomar as PALOMAR-2026-08-29-000018 v1, licensed Apache-2.0, copyright Bryan Ehrlich
 (as stated in the retained upstream headers). Thanks to Bryan Ehrlich.
 
-The classification of the simple summands of rank three in core Theorem 4.11
+The classification of the simple summands of rank three in version 2, Theorem 4.11
 (`HurwitzRankThreeClassification`) uses `CompositionAlgebra.hurwitz_classification`, Hurwitz's
 classification of the finite-dimensional Euclidean composition algebras over `ℝ`, from these files. The upstream toolchain is Lean `v4.33.0`, with Mathlib at
 `db584cd6d46c92f209a44c0f1c829460d327499d`. The source archive SHA-256 is
 `707a08e715beb738eae294b87d67ffd06d530819e9f6038132a2d49a48fb0852`.
 
-The ten adapted `.lean` files mirror their upstream paths under `src/CompositionAlgebras/`:
+The ten adapted `.lean` files are in `CompositionAlgebras/` upstream and under
+`src/CompositionAlgebras/` here. The paths relative to those directories are
 `Composition/Defs`, `Composition/Doubling`, `Composition/CayleyDickson`, `Octonions`,
 `OctonionTrace`, `OctonionModule`, `Composition/Instances`, `Composition/Isomorphisms`,
 `Composition/Hurwitz`, and `Composition/Classification`. Each file is adapted whole, with all its
 declarations. Each keeps its original Apache-2.0 copyright and author header and identifies its
 changes. All ten were adapted to the Lean module system.
 `Octonions` imports the direct replacement of a deprecated Mathlib import. `Composition/Isomorphisms`
-removes redundant tactic combinators and simp arguments. The original Apache-2.0 text is included at
+removes redundant tactic combinators and simp arguments. The module documentation in
+`Composition/Doubling`, `Composition/Hurwitz`, `Composition/Instances` and `Octonions`
+was edited for this distribution. The original Apache-2.0 text is included at
 [`src/CompositionAlgebras/LICENSE`](../src/CompositionAlgebras/LICENSE); its SHA-256 is
 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`. Upstream has no `NOTICE` file.
 The project uses these files with its existing Lean and Mathlib 4.36.0 pins.

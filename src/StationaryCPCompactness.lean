@@ -1,3 +1,4 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
 module
 
 public import FixedDimensionCompactness
@@ -5,7 +6,7 @@ public import FiniteMenuExtension
 public import LocalFiniteErrorGap
 public import CPWordProbabilities
 
-/-! Exact paper-facing fixed-dimensional compactness: arbitrary complex-linear
+/-! Exact fixed-dimensional compactness: arbitrary complex-linear
 CP instruments, arbitrary labels, finite nonempty outcomes, all chronological
 unconditional words, and complex trace equality to the real target. The error
 gap applies to intrinsically local finite-menu models, not only global data.

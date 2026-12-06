@@ -12,7 +12,7 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 -- build order only: keeps large modules from compiling concurrently (memory)
-import BlockB.ElevenSupport
+import ElevenWords.ElevenSupport
 
 /-!
 # The Pentad, Arity, and Quaternionic/Special Helly Theorems

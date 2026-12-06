@@ -161,7 +161,7 @@ structure CohnReversibleTheorem : Prop where
   four : ∀ (σ : Equiv.Perm Test) (μ : Test → ℕ), ∀ y ∈ homogSpan μ, star y = y →
     ∃ K : JPoly (Option Test), IsHomog tetradWeight μ K ∧ tetradExpansion σ K = y
 
-/-! Trees, stated from scratch (no `SimpleGraph` library is used).  Vertices `V`,
+/-! Trees and their ordered vertex sets.  Vertices `V`,
 adjacency `adj`; a walk is a vertex list with consecutive vertices adjacent; it backtracks if some
 `x_k = x_{k+2}`.  A tree is a connected, loopless, symmetric graph with no closed
 non-backtracking walk of positive length. -/

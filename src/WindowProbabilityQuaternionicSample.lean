@@ -3,7 +3,7 @@ module
 
 public import WindowProbabilityPureState
 public import WindowProbabilityTransport
-public import BlockA.GlennieDefect
+public import GlennieIdentity.GlennieDefect
 
 /-! The actual two-complex-coordinate coupling for a quaternionic
 rank-one sample on the standard associative window. -/

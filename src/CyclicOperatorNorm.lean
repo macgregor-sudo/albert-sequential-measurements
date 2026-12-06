@@ -4,9 +4,9 @@ public import CyclicHilbertModel
 public import QuaternionicProjectiveData
 public import Robustness.BoundedOperatorOrderUnit
 
-/-! Exact ORIGINAL operator-norm domination for actual R/C and quaternionic
+/-! Exact operator-norm domination for actual R/C and quaternionic
 commutant states. The coefficient bound is only an earlier intermediate step.
-Canonical positivity is tested within the ORIGINAL self-adjoint state domain. -/
+Canonical positivity is tested within the self-adjoint state domain. -/
 @[expose] public section
 noncomputable section
 set_option autoImplicit false
@@ -60,7 +60,7 @@ variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
 
 /-- A reusable actual-operator specialization. Its positivity premise is about
 the input state's evaluation on actual positive self-adjoint operator images;
-the public R/C/Q corollaries derive it from their ORIGINAL state fields. -/
+the public R/C/Q corollaries derive it from their state fields. -/
 theorem cyclicHilbertRepresentation_norm_le_of_positive_operator_image
     (M : AlgebraicProjectiveData ι A) (J : A →+* (H →L[𝕜] H))
     (hreal : ∀ (r : ℝ) a, J (r • a)=(r : 𝕜) • J a)

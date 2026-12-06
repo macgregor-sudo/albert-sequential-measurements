@@ -3,17 +3,20 @@
   "solution_module": "Solution",
   "theorem_names": [
     "AlbertChallenge.no_representation_of_generates",
-    "AlbertChallenge.linear_separator_of_generates",
     "AlbertChallenge.seven_steps_exclude",
     "AlbertChallenge.six_step_model",
     "AlbertChallenge.least_separating_length",
     "AlbertChallenge.fourPoint_criterion",
-    "AlbertChallenge.quadrupleM_spec",
     "AlbertChallenge.quadrupleS_spec",
     "AlbertChallenge.three_atoms",
     "AlbertChallenge.zero_invariant_model",
     "AlbertChallenge.albert_criterion",
-    "AlbertChallenge.isAtom_iff_primitive"
+    "AlbertChallenge.isAtom_iff_primitive",
+    "AlbertChallenge.tetrahedron_identity",
+    "AlbertChallenge.tetrahedron_trace_identity",
+    "AlbertChallenge.albert_jordan_hom_eq_zero",
+    "AlbertChallenge.positive_seven_step_margin",
+    "AlbertChallenge.seven_steps_every_state"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -4,7 +4,7 @@ module
 public import FiveTest.Quad
 public import WindowProbabilityChart
 public import MatchingModels.FiveTestClifford
-import BlockB.StateSupport
+import LengthSeven.EveryStateSupport
 import Mathlib.Tactic.NormNum
 
 @[expose] public section

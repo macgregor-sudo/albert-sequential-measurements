@@ -5,7 +5,7 @@ public import MatchingModels.QuatPair
 public import MatchingModels.MatrixClassIBridge
 public import NativeWordSpan
 public import NativePeirceIdentities
-import BlockB.StateSupport
+import LengthSeven.EveryStateSupport
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

@@ -8,35 +8,19 @@ public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
-# Ideal measurements on the Albert algebra: the statements
+# Statements on sequential ideal measurements
 
-This file accompanies the paper "On sequential ideal measurements in the exceptional Jordan
-algebra". Every theorem below is stated with a deliberate `sorry` hole; the module `Solution`
-proves the same statements, with the same definitions, without importing this file. Only Mathlib is
-imported, so every object used in the statements is defined here.
+The comparison covers the Albert criterion, the four-point invariant, the tetrahedron
+identities and the seven-press bounds. Tests are on trace-one idempotents. Word probabilities
+come from the quadratic updates in the Albert algebra and the palindromic projection product
+in the real, complex and quaternionic models.
 
-The Albert algebra `J = H₃(𝕆)` is the 27-dimensional real Jordan algebra of 3×3 Hermitian matrices
-over the octonions, with product `x ∘ y = (xy + yx)/2`. A *test* is the ideal yes–no measurement of an
-atom `p` of `J` (the papers allow any idempotent; every test here is of an atom). From a state
-`ρ` the outcomes "yes" and "no" update `ρ` by the quadratic maps `U_p` and `U_{e-p}`; the probability
-of a finite word of outcomes is the trace of the updated, unnormalised state. A *sequential
-projective representation* replaces `J` by a real, complex or quaternionic Hilbert space of any
-dimension, each test by an orthogonal projection of any rank, and `ρ` by a state `φ`; it gives the
-word with projections `Q₁, …, Q_m` the value `φ(Q₁ ⋯ Q_m ⋯ Q₁)`. The exclusions are also stated for
-algebraic models (a real `*`-algebra with self-adjoint idempotents and a positive normalised
-functional).
-
-The theorems: no representation for generating atoms; a finite separating inequality; words of
-length seven exclude every representation from `e/3` for every generating quadruple (six from a
-pure state); a model on `ℂ¹²` reproduces every word of length six, so seven is least; the
-four-point invariant `𝒜` is nonnegative and positive exactly for generating quadruples; two
-explicit quadruples `M` (the maximiser) and `S`; three atoms are reproduced on `ℂ³` and never
-generate; four atoms with `𝒜 = 0` are reproduced on `ℂ⁶`; for every finite family of atoms, not
-generating `J` is equivalent to lying in a special subalgebra, to one family of projections on
-`ℂ⁶` or `ℂ²⁴` serving every state, and to a representation from one state; the atoms are exactly
-the primitive idempotents.
+Each theorem has an intentional proof hole. Solution imports matching definitions and proves
+the statements independently. The repository README describes the exact comparison scope.
 -/
 
 @[expose] public section
@@ -316,7 +300,7 @@ def doublePair (p : Fin 4 → Albert) : Fin 3 → ℝ :=
     tracePairing (jordanMul (p 0) (p 2)) (jordanMul (p 1) (p 3)),
     tracePairing (jordanMul (p 0) (p 3)) (jordanMul (p 1) (p 2))]
 
-/-- The four-point invariant `𝒜(p_A, p_B, p_C, p_D)` (paper eq. A:Acal52), with `ω_r` the sum of
+/-- The four-point invariant `𝒜(p_A, p_B, p_C, p_D)` (paper equation (4.4)), with `ω_r` the sum of
 the other two double-pair traces minus `t_r`. -/
 def fourPointInvariant (p : Fin 4 → Albert) : ℝ :=
   let o := overlap p
@@ -381,29 +365,104 @@ def ProjectiveRepresentation.HasDensityState {n d : ℕ}
     LinearMap.trace ℂ (EuclideanSpace ℂ (Fin d)) σ = 1 ∧
     ∀ T, M.state T = LinearMap.trace ℂ (EuclideanSpace ℂ (Fin d)) (σ * T)
 
+/-! ## Tetrahedron data and the trace polynomial -/
+
+/-- The pair-overlap scalars indexed by the four tests. -/
+abbrev OverlapData := Fin 4 → Fin 4 → ℝ
+/-- The triangle trace scalars indexed by triples of the four tests. -/
+abbrev TriangleData := Fin 4 → Fin 4 → Fin 4 → ℝ
+
+/-- The idempotence and corner identities used in the tetrahedron calculation. -/
+structure CornerRelationsAtOrder {A : Type*} [NonUnitalRing A] [Module ℝ A]
+    (X : Fin 4 → A) (o : OverlapData) (R : TriangleData)
+    (j k l m : Fin 4) (Q : Fin 3 → ℝ) : Prop where
+  distinct : Function.Injective (![j, k, l, m] : Fin 4 → Fin 4)
+  idempotent : ∀ a, X a * X a = X a
+  overlap_symmetric : ∀ a b, o a b = o b a
+  triangle_swap : ∀ a b c, R a b c = R b a c ∧ R a b c = R a c b
+  pair : ∀ a b, a ≠ b → X a * X b * X a = o a b • X a
+  triangle_jkl : X j * (X k * X l + X l * X k) * X j = (2 * R j k l) • X j
+  triangle_jlm : X j * (X l * X m + X m * X l) * X j = (2 * R j l m) • X j
+  triangle_jmk : X j * (X m * X k + X k * X m) * X j = (2 * R j m k) • X j
+  triangle_klm : X k * (X l * X m + X m * X l) * X k = (2 * R k l m) • X k
+  quadruple_klm : X j * (X k * X l * X m + X m * X l * X k) * X j = (2 * Q 0) • X j
+  quadruple_lmk : X j * (X l * X m * X k + X k * X m * X l) * X j = (2 * Q 1) • X j
+  quadruple_mkl : X j * (X m * X k * X l + X l * X k * X m) * X j = (2 * Q 2) • X j
+
+/-- Normalization by the square root of the overlap product. -/
+def tetrahedronTriangleRadius (o : OverlapData) (j k l : Fin 4) : ℝ :=
+  Real.sqrt (o j k * o k l * o l j)
+
+/-- Product of the three triangle radii at the selected base. -/
+def tetrahedronRadiusProduct (o : OverlapData) (j k l m : Fin 4) : ℝ :=
+  tetrahedronTriangleRadius o j k l * tetrahedronTriangleRadius o j l m *
+    tetrahedronTriangleRadius o j m k
+
+/-- The printed normalized statistic, for the actual three ordered
+quadruple scalars (Q_{j;klm},Q_{j;lmk},Q_{j;mkl}). -/
+def tetrahedronNormalizedAtOrder (o : OverlapData) (R : TriangleData)
+    (j k l m : Fin 4) (Q : Fin 3 → ℝ) : ℝ :=
+  let c1 := R j k l / tetrahedronTriangleRadius o j k l
+  let c2 := R j l m / tetrahedronTriangleRadius o j l m
+  let c3 := R j m k / tetrahedronTriangleRadius o j m k
+  let c4 := R k l m / tetrahedronTriangleRadius o k l m
+  let K12 := Q 0 / Real.sqrt (o j k * o k l * o l m * o m j)
+  let K23 := Q 1 / Real.sqrt (o j l * o l m * o m k * o k j)
+  let K31 := Q 2 / Real.sqrt (o j m * o m k * o k l * o l j)
+  let M11 := 1 - c1 ^ 2
+  let M22 := 1 - c2 ^ 2
+  let M33 := 1 - c3 ^ 2
+  let M12 := c1 * c2 - K12
+  let M23 := c2 * c3 - K23
+  let M13 := c3 * c1 - K31
+  let M : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of ![![M11,M12,M13],![M12,M22,M23],![M13,M23,M33]]
+  let S := c1 * c2 * c3 - c1 * M23 - c2 * M13 - c3 * M12
+  M.det - (c4 - S) ^ 2
+
+/-- The four-point polynomial in edge, triangle and double-pair data. -/
+def fourPointOmegaPoly
+    (oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD ω1 ω2 ω3 : ℝ) : ℝ :=
+  oAB * oAC * oAD * oBC * oBD * oCD
+    - (RABC ^ 2 * oAD * oBD * oCD + RABD ^ 2 * oAC * oBC * oCD
+        + RACD ^ 2 * oAB * oBC * oBD + RBCD ^ 2 * oAB * oAC * oAD)
+    - 4 * RABC * RABD * RACD * RBCD
+    - (oAB * oCD * ω1 ^ 2 + oAC * oBD * ω2 ^ 2 + oAD * oBC * ω3 ^ 2)
+    + 2 * ω1 * (RABC * RABD * oCD + RACD * RBCD * oAB)
+    + 2 * ω2 * (RABC * RACD * oBD + RABD * RBCD * oAC)
+    + 2 * ω3 * (RABC * RBCD * oAD + RABD * RACD * oBC)
+    - 2 * ω1 * ω2 * ω3
+
+/-- The four-point polynomial in the six overlaps, four triangle traces and three double-pair traces. -/
+def fourPointTracePoly
+    (oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD t1 t2 t3 : ℝ) : ℝ :=
+  fourPointOmegaPoly oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD
+    (t2 + t3 - t1) (t1 + t3 - t2) (t1 + t2 - t3)
+
+/-- For two distinct vertices, the index of the opposite-edge pair containing their edge. -/
+def unorderedPairClass (a b : Fin 4) : Fin 3 :=
+  if (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0) ∨ (a = 2 ∧ b = 3) ∨ (a = 3 ∧ b = 2) then 0
+  else if (a = 0 ∧ b = 2) ∨ (a = 2 ∧ b = 0) ∨ (a = 1 ∧ b = 3) ∨ (a = 3 ∧ b = 1) then 1
+  else 2
+
+/-- The ordered quadruple corner scalar recovered from the three double-pair traces. -/
+def tetraQOfTraces (t : Fin 3 → ℝ) (j k l m : Fin 4) : ℝ :=
+  t (unorderedPairClass j m) + t (unorderedPairClass j k) - t (unorderedPairClass j l)
+
+/-- The normalized statistic from the thirteen trace values. -/
+def tetrahedronStatisticOfTraces (σ : Equiv.Perm (Fin 4))
+    (o : OverlapData) (R : TriangleData) (t : Fin 3 → ℝ) : ℝ :=
+  tetrahedronNormalizedAtOrder o R (σ 0) (σ 1) (σ 2) (σ 3)
+    ![tetraQOfTraces t (σ 0) (σ 1) (σ 2) (σ 3),
+      tetraQOfTraces t (σ 0) (σ 2) (σ 3) (σ 1),
+      tetraQOfTraces t (σ 0) (σ 3) (σ 1) (σ 2)]
+
 /-! ## Theorems -/
 
-/-- **No representation for generating atoms** (thm:bridgeJ, no-go half; cor:fp:noideal).
+/-- **No representation for generating atoms** (Theorem 3.1 and Corollary 4.11).
 If atoms generate `J`, no representation reproduces all their word probabilities from any
 `ρ`. -/
 theorem no_representation_of_generates {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i))
     (hg : Generates p) (ρ : Albert) : NoRepresentationOn.{v} p ρ Set.univ := by
-  sorry
-
-/-- **A finite separating inequality** (thm:bridgeJ, last sentence). For generating atoms there
-are a length `L` and a linear inequality on words of length at most `L` that holds in every
-real, complex and quaternionic representation and fails by at least `γ > 0` from every state. -/
-theorem linear_separator_of_generates {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i))
-    (hg : Generates p) :
-    ∃ (L : ℕ) (W : Finset (Word n)) (c : Word n → ℝ) (γ : ℝ), 0 < γ ∧ (∀ w ∈ W, w.length ≤ L) ∧
-      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
-        (M : ProjectiveRepresentation n ℝ H), 0 ≤ ∑ w ∈ W, c w * M.probability w) ∧
-      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-        (M : ProjectiveRepresentation n ℂ H), 0 ≤ ∑ w ∈ W, c w * M.probability w) ∧
-      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
-        (S : RightQuaternionicStructure H) (M : QuaternionicRepresentation n S),
-        0 ≤ ∑ w ∈ W, c w * M.probability w) ∧
-      (∀ ρ, IsDensity ρ → ∑ w ∈ W, c w * wordProbability p ρ w ≤ -γ) := by
   sorry
 
 /-- **Seven steps suffice for every generating quadruple** (thm:cer:uniform (a)). From `e/3` no
@@ -440,12 +499,6 @@ theorem fourPoint_criterion (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) :
     0 ≤ fourPointInvariant p ∧ (0 < fourPointInvariant p ↔ Generates p) := by
   sorry
 
-/-- **The maximum** (prop:max, value part): `𝒜 ≤ 4/19683` for all atoms, attained at `M`. -/
-theorem quadrupleM_spec :
-    (∀ i, IsAtom (quadrupleM i)) ∧ fourPointInvariant quadrupleM = 4 / 19683 ∧
-      ∀ p : Fin 4 → Albert, (∀ i, IsAtom (p i)) → fourPointInvariant p ≤ 4 / 19683 := by
-  sorry
-
 /-- **The rational quadruple `S`**: four atoms with `𝒜 = 1/5832`. -/
 theorem quadrupleS_spec :
     (∀ i, IsAtom (quadrupleS i)) ∧ fourPointInvariant quadrupleS = 1 / 5832 := by
@@ -460,7 +513,7 @@ theorem three_atoms (p : Fin 3 → Albert) (hp : ∀ i, IsAtom (p i)) :
         ∀ w : Word 3, M.probability w = wordProbability p ρ w := by
   sorry
 
-/-- **Vanishing invariant** (the paragraph after cor:fp:noideal). If four atoms have `𝒜 = 0`, then
+/-- **Vanishing invariant** (after Corollary 4.11). If four atoms have `𝒜 = 0`, then
 from every state some representation on `ℂ⁶` reproduces every word of their tests. -/
 theorem zero_invariant_model (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (h0 : fourPointInvariant p = 0) :
@@ -468,7 +521,7 @@ theorem zero_invariant_model (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
       ∀ w : Word 4, M.probability w = wordProbability p ρ w := by
   sorry
 
-/-- **The Albert criterion** (thm:bridgeJ, (1) ⇔ (2) ⇔ (3), for every finite family of atoms).
+/-- **The Albert criterion** (Theorem 3.1, for every finite family of atoms).
 For atoms `p₁, …, p_n` of `J` each of the following is equivalent to `p₁, …, p_n` not generating
 `J`: some unital Jordan subalgebra containing them is special; one family of orthogonal
 projections on `ℂ^d`, with `d = 6` or `d = 24`, serves every state, that is, from every state a
@@ -492,6 +545,73 @@ theorem isAtom_iff_primitive (p : Albert) :
     IsAtom p ↔ jordanMul p p = p ∧ p ≠ 0 ∧
       ¬ ∃ q r : Albert, jordanMul q q = q ∧ jordanMul r r = r ∧ q ≠ 0 ∧ r ≠ 0 ∧
         jordanMul q r = 0 ∧ p = q + r := by
+  sorry
+
+/-- The normalized tetrahedron statistic vanishes for the real operator corner relations. -/
+theorem tetrahedron_identity
+    {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (P : Fin 4 → H →L[ℝ] H) (o : OverlapData) (R : TriangleData)
+    (j k l m : Fin 4) (Q : Fin 3 → ℝ)
+    (hR : CornerRelationsAtOrder P o R j k l m Q)
+    (hpos : ∀ x y, x ≠ y → 0 < o x y) (hP : P j ≠ 0) :
+    tetrahedronNormalizedAtOrder o R j k l m Q = 0 := by
+  sorry
+
+/-- The normalized statistic times the six overlaps equals the four-point polynomial. -/
+theorem tetrahedron_trace_identity (σ : Equiv.Perm (Fin 4))
+    (o : OverlapData) (ho : ∀ i j, o i j = o j i)
+    (hpos : ∀ i j, i ≠ j → 0 < o i j)
+    (R : TriangleData)
+    (hR12 : ∀ i j k, R i j k = R j i k) (hR23 : ∀ i j k, R i j k = R i k j)
+    (t : Fin 3 → ℝ) :
+    tetrahedronStatisticOfTraces σ o R t *
+        (o 0 1 * o 0 2 * o 0 3 * o 1 2 * o 1 3 * o 2 3) =
+      fourPointTracePoly (o 0 1) (o 0 2) (o 0 3) (o 1 2) (o 1 3) (o 2 3)
+        (R 0 1 2) (R 0 1 3) (R 0 2 3) (R 1 2 3) (t 0) (t 1) (t 2) := by
+  sorry
+
+/-- Any real-linear Jordan homomorphism into a possibly nonunital associative algebra is zero. -/
+theorem albert_jordan_hom_eq_zero
+    (A : Type v) [NonUnitalRing A] [Module ℝ A]
+    [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
+    (η : Albert →ₗ[ℝ] A)
+    (hη : ∀ x y, η (jordanMul x y) = (1 / 2 : ℝ) • (η x * η y + η y * η x)) :
+    η = 0 := by
+  sorry
+
+/-- A uniform positive probability gap on a word through seven presses beginning with A-yes. -/
+theorem positive_seven_step_margin (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
+    (hA : 0 < fourPointInvariant p) :
+    ∃ δ : ℝ, 0 < δ ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (M : ProjectiveRepresentation 4 ℝ H),
+        ∃ w ∈ yesFirstUpTo 7, δ ≤ |M.probability w - wordProbability p maximallyMixed w|) ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (M : ProjectiveRepresentation 4 ℂ H),
+        ∃ w ∈ yesFirstUpTo 7, δ ≤ |M.probability w - wordProbability p maximallyMixed w|) ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (S : RightQuaternionicStructure H) (M : QuaternionicRepresentation 4 S),
+        ∃ w ∈ yesFirstUpTo 7, δ ≤ |M.probability w - wordProbability p maximallyMixed w|) := by
+  sorry
+
+/-- Seven presses separate from every Albert state, and six can match the maximally mixed state. -/
+theorem seven_steps_every_state (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
+    (hA : 0 < fourPointInvariant p) :
+    (∀ ρ, IsDensity ρ →
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (M : ProjectiveRepresentation 4 ℝ H),
+        ¬ ∀ w : Word 4, w.length ≤ 7 → w.head?.map Prod.snd = some true →
+          M.probability w = wordProbability p ρ w) ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (M : ProjectiveRepresentation 4 ℂ H),
+        ¬ ∀ w : Word 4, w.length ≤ 7 → w.head?.map Prod.snd = some true →
+          M.probability w = wordProbability p ρ w) ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (S : RightQuaternionicStructure H) (M : QuaternionicRepresentation 4 S),
+        ¬ ∀ w : Word 4, w.length ≤ 7 → w.head?.map Prod.snd = some true →
+          M.probability w = wordProbability p ρ w)) ∧
+    (∃ M : ProjectiveRepresentation 4 ℂ (EuclideanSpace ℂ (Fin 12)),
+      ∀ w ∈ wordsUpTo 4 6, M.probability w = wordProbability p maximallyMixed w) := by
   sorry
 
 end AlbertChallenge

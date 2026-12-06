@@ -192,7 +192,7 @@ theorem nativeCornerQ_eq_om (p : Fin 4 → Albert) :
   · exact (nativeTraceData_om_eq_triple p 2 3 1 (by decide)).symm
   · exact (nativeTraceData_om_eq_triple p 3 1 2 (by decide)).symm
 
-/-- The interface contract `Pending.OmegaAsymmetricControl` (stated verbatim). -/
+/-- The error bounds for the asymmetric corner relations. -/
 theorem omegaAsymmetricControl :
     ∃ p : Fin 4 → Albert, (∀ i, IsAtom (p i)) ∧
       (nativeTraceData p).om 1 ≠ (nativeTraceData p).om 2 ∧

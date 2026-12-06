@@ -1,5 +1,5 @@
 /- SPDX-License-Identifier: Apache-2.0
-Original owner-directed Lean from the frozen 2026-11-17 ProjectiveTableClasses return. -/
+-/
 module
 public import FieldExtensionFiniteDimension
 public import QuaternionicClassIConstructor
@@ -28,7 +28,7 @@ def hilbertProjectiveTables (𝕜 : Type) [RCLike 𝕜] (n : ℕ) :
     ∃ M : HilbertProjectiveData (Fin n) 𝕜 H,
       ∀ w, M.toAlgebraic.probability w = f w}
 
-/-- Finite ORIGINAL source-field dimension; no preset dimension bound or
+/-- Finite source-field dimension; no preset dimension bound or
 normal/faithful state restriction is imposed. -/
 def finiteHilbertProjectiveTables (𝕜 : Type) [RCLike 𝕜] (n : ℕ) :
     Set (Word (Fin n) → ℝ) := {f |

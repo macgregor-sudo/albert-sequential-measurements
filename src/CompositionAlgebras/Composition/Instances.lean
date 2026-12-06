@@ -1,3 +1,4 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
 /-
 Copyright (c) 2026 Bryan Ehrlich. All rights reserved.
 Released under Apache 2.0 license.
@@ -9,6 +10,7 @@ commit 98d4437ce1bfd8d042b8383e0cfe28ec3e595eee (Palomar entry PALOMAR-2026-08-2
 CompositionAlgebras/Composition/Instances.lean. Adapted declarations: the whole file, all its declarations, under
 their upstream names. Copyright holder as stated in the upstream header above: Bryan Ehrlich.
 Modifications for Lean v4.36.0 and Mathlib v4.36.0 (upstream: Lean v4.33.0): ported to the Lean module system (module header, public imports and public declarations).
+The module documentation was edited for this distribution.
 Licence: Apache-2.0; the upstream licence text is src/CompositionAlgebras/LICENSE. See
 THIRD_PARTY_NOTICES and docs/ATTRIBUTION.md. Thanks to Bryan Ehrlich.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to
@@ -46,18 +48,11 @@ the class non-vacuous, and they are also the *targets* of the classification: th
 * `Octonion.instCompositionAlgebra` — Degen's eight-square identity, taken from the tree's
   `Octonion.norm_multiplicative`.
 
-★ The octonion instance is the sharpest cross-check available on `Composition/Defs.lean`:
-`norm_multiplicative` was proved in `Octonions.lean` from the hard-coded Fano multiplication
-table, with no reference to composition algebras at all, and it discharges `B_comp` after one
-rewrite — `octIp_self_eq_norm_sq`, which is `∑ xᵢxᵢ = ∑ xᵢ²` and nothing more. So the class
-field really is the composition property and not a mis-transcription of it.
-★ An earlier draft of this paragraph said "discharges `B_comp` **verbatim**". It does not: the
-`simp only [ipBilin_apply, octIp_self_eq_norm_sq]` in front of it is load-bearing, because the
-class is stated on the bilinear form and `Octonions.lean` states the identity on `norm_sq`.
-
-★ `𝕆` needs `NonAssocRing Octonion`, `One Octonion`, `IsScalarTower` and `SMulCommClass`,
-none of which were in the tree — `Octonions.lean` has a bare `Mul` instance and a `def one`.
-They are assembled here from the distributivity and unit lemmas already proved there.
+For octonions, `octIp_self_eq_norm_sq` identifies the squared norm
+from the bilinear form with the sum of coordinate squares.
+`norm_multiplicative` then gives the composition identity.
+The remaining instances follow from distributivity, the unit laws
+and compatibility with real scalar multiplication.
 
 ## Scope
 

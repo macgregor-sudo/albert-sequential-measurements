@@ -29,7 +29,7 @@ for module in ("Challenge", "Solution"):
 axioms = "import Solution\n" + "\n".join("#print axioms " + name for name in names)
 result = subprocess.run(["lake", "env", "lean", "--stdin"], text=True, input=axioms,
                         capture_output=True, check=True)
-(output / "twelve-axioms.log").write_text(result.stdout)
+(output / "compared-axioms.log").write_text(result.stdout)
 assert all(name in result.stdout for name in names)
 for label, solution, expected in [("positive","Solution",True),("negative","Challenge",False)]:
     proc = subprocess.run(["lake", "comparator", "--config", "comparator.json",

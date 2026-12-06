@@ -4,8 +4,8 @@ module
 public import FiveTest.Budget
 public import FiveTest.Compose
 public import LengthSeven.TableValues
-public import TableModel.Main
-public import LemmaB.Conclusion
+public import LengthSeven.ComparisonForm.Main
+public import LengthSeven.NegativeVectors.Conclusion
 public import Mathlib.Tactic.NormNum
 
 /-! # thm:five:refl and prop:five:short(a)

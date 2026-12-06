@@ -1,3 +1,4 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
 /-
 Copyright (c) 2026 Bryan Ehrlich. All rights reserved.
 Released under Apache 2.0 license.
@@ -9,6 +10,7 @@ commit 98d4437ce1bfd8d042b8383e0cfe28ec3e595eee (Palomar entry PALOMAR-2026-08-2
 CompositionAlgebras/Octonions.lean. Adapted declarations: the whole file, all its declarations, under
 their upstream names. Copyright holder as stated in the upstream header above: Bryan Ehrlich.
 Modifications for Lean v4.36.0 and Mathlib v4.36.0 (upstream: Lean v4.33.0): ported to the Lean module system (module header, public imports and public declarations); replaced a deprecated Mathlib import with its direct replacement.
+The module documentation was edited for this distribution.
 Licence: Apache-2.0; the upstream licence text is src/CompositionAlgebras/LICENSE. See
 THIRD_PARTY_NOTICES and docs/ATTRIBUTION.md. Thanks to Bryan Ehrlich.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to
@@ -53,12 +55,8 @@ algebra that:
 * `norm_multiplicative` -- |ab| = |a||b|
 * `alternative` -- octonions are alternative: a(ab) = a^2 b, (ab)b = a b^2
 
-Hurwitz's classification, `Aut(𝕆) = G₂`, and `S⁶ = G₂/SU(3)` are *not* stated here:
-they were carried as custom `axiom` declarations in the source tree and were dropped
-on the way in, since this tree admits no custom axioms and nothing consumed them.
-★ Of those three, Hurwitz's classification is since 2026-08-23 a *theorem* of this tree
-(`Composition/Classification.lean`, `hurwitz_classification`, axioms `[]`) rather than a
-dropped axiom. The other two remain unstated.
+`Composition/Classification.lean` proves Hurwitz's classification. The
+automorphism-group and homogeneous-space identifications lie outside these modules.
 
 ## References
 

@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import BlockB.RobustNativeMS
+public import RobustMargin.NativeMS
 import Mathlib.Tactic.NormNum
 
 @[expose] public section

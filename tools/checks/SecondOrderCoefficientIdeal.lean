@@ -1,6 +1,6 @@
 module
 
-import AppF.SecondOrderCoefficientIdeal
+import GlennieIdentity.SecondOrderCoefficientIdeal
 
 open AlbertSequential AlbertSequential.AppF
 

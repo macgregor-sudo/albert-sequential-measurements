@@ -3,7 +3,7 @@ module
 
 public import Bridge.UniverseCriterion
 public import Bridge.C12
-public import BlockB.EveryState
+public import LengthSeven.EveryState
 public import HilbertTraceComplex
 public import FiveTest.Main
 public import MatchingModels.FiveTestLowerBound

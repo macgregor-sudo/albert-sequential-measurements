@@ -2,8 +2,8 @@
 module
 public import Robustness.RealTraceProjectiveWords
 public import HilbertTraceModulus
-public import Ends.UniformB
-public import BlockB.StateSupport
+public import Assembly.UniformB
+public import LengthSeven.EveryStateSupport
 
 @[expose] public section
 noncomputable section

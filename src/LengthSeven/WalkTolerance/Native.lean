@@ -3,7 +3,7 @@ module
 
 public import LengthSeven.WalkTolerance.Main
 public import LengthSeven.TableValues
-public import Ends.UniformSevenMargin
+public import Assembly.UniformSevenMargin
 
 set_option autoImplicit false
 @[expose] public section

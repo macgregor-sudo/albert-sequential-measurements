@@ -4,7 +4,7 @@ public import RepeatableBinaryDilation
 public import ChoiCompletePositivity
 import DegenerateSharpDilation
 import RectangularKrausFamilies
-import BlockB.ElevenSupport
+import ElevenWords.ElevenSupport
 
 @[expose] public section
 noncomputable section

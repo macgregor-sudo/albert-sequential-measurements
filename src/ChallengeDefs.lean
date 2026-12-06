@@ -10,35 +10,19 @@ public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
-# Ideal measurements on the Albert algebra: the statements
+# Statements on sequential ideal measurements
 
-This file accompanies the paper "On sequential ideal measurements in the exceptional Jordan
-algebra". Every theorem below is stated with a deliberate `sorry` hole; the module `Solution`
-proves the same statements, with the same definitions, without importing this file. Only Mathlib is
-imported, so every object used in the statements is defined here.
+The comparison covers the Albert criterion, the four-point invariant, the tetrahedron
+identities and the seven-press bounds. Tests are on trace-one idempotents. Word probabilities
+come from the quadratic updates in the Albert algebra and the palindromic projection product
+in the real, complex and quaternionic models.
 
-The Albert algebra `J = H₃(𝕆)` is the 27-dimensional real Jordan algebra of 3×3 Hermitian matrices
-over the octonions, with product `x ∘ y = (xy + yx)/2`. A *test* is the ideal yes–no measurement of an
-atom `p` of `J` (the papers allow any idempotent; every test here is of an atom). From a state
-`ρ` the outcomes "yes" and "no" update `ρ` by the quadratic maps `U_p` and `U_{e-p}`; the probability
-of a finite word of outcomes is the trace of the updated, unnormalised state. A *sequential
-projective representation* replaces `J` by a real, complex or quaternionic Hilbert space of any
-dimension, each test by an orthogonal projection of any rank, and `ρ` by a state `φ`; it gives the
-word with projections `Q₁, …, Q_m` the value `φ(Q₁ ⋯ Q_m ⋯ Q₁)`. The exclusions are also stated for
-algebraic models (a real `*`-algebra with self-adjoint idempotents and a positive normalised
-functional).
-
-The theorems: no representation for generating atoms; a finite separating inequality; words of
-length seven exclude every representation from `e/3` for every generating quadruple (six from a
-pure state); a model on `ℂ¹²` reproduces every word of length six, so seven is least; the
-four-point invariant `𝒜` is nonnegative and positive exactly for generating quadruples; two
-explicit quadruples `M` (the maximiser) and `S`; three atoms are reproduced on `ℂ³` and never
-generate; four atoms with `𝒜 = 0` are reproduced on `ℂ⁶`; for every finite family of atoms, not
-generating `J` is equivalent to lying in a special subalgebra, to one family of projections on
-`ℂ⁶` or `ℂ²⁴` serving every state, and to a representation from one state; the atoms are exactly
-the primitive idempotents.
+Each theorem has an intentional proof hole. Solution imports matching definitions and proves
+the statements independently. The repository README describes the exact comparison scope.
 -/
 
 @[expose] public section
@@ -318,7 +302,7 @@ def doublePair (p : Fin 4 → Albert) : Fin 3 → ℝ :=
     tracePairing (jordanMul (p 0) (p 2)) (jordanMul (p 1) (p 3)),
     tracePairing (jordanMul (p 0) (p 3)) (jordanMul (p 1) (p 2))]
 
-/-- The four-point invariant `𝒜(p_A, p_B, p_C, p_D)` (paper eq. A:Acal52), with `ω_r` the sum of
+/-- The four-point invariant `𝒜(p_A, p_B, p_C, p_D)` (paper equation (4.4)), with `ω_r` the sum of
 the other two double-pair traces minus `t_r`. -/
 def fourPointInvariant (p : Fin 4 → Albert) : ℝ :=
   let o := overlap p
@@ -382,5 +366,96 @@ def ProjectiveRepresentation.HasDensityState {n d : ℕ}
   ∃ σ : EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d), σ.IsPositive ∧
     LinearMap.trace ℂ (EuclideanSpace ℂ (Fin d)) σ = 1 ∧
     ∀ T, M.state T = LinearMap.trace ℂ (EuclideanSpace ℂ (Fin d)) (σ * T)
+
+/-! ## Tetrahedron data and the trace polynomial -/
+
+/-- The pair-overlap scalars indexed by the four tests. -/
+abbrev OverlapData := Fin 4 → Fin 4 → ℝ
+/-- The triangle trace scalars indexed by triples of the four tests. -/
+abbrev TriangleData := Fin 4 → Fin 4 → Fin 4 → ℝ
+
+/-- The idempotence and corner identities used in the tetrahedron calculation. -/
+structure CornerRelationsAtOrder {A : Type*} [NonUnitalRing A] [Module ℝ A]
+    (X : Fin 4 → A) (o : OverlapData) (R : TriangleData)
+    (j k l m : Fin 4) (Q : Fin 3 → ℝ) : Prop where
+  distinct : Function.Injective (![j, k, l, m] : Fin 4 → Fin 4)
+  idempotent : ∀ a, X a * X a = X a
+  overlap_symmetric : ∀ a b, o a b = o b a
+  triangle_swap : ∀ a b c, R a b c = R b a c ∧ R a b c = R a c b
+  pair : ∀ a b, a ≠ b → X a * X b * X a = o a b • X a
+  triangle_jkl : X j * (X k * X l + X l * X k) * X j = (2 * R j k l) • X j
+  triangle_jlm : X j * (X l * X m + X m * X l) * X j = (2 * R j l m) • X j
+  triangle_jmk : X j * (X m * X k + X k * X m) * X j = (2 * R j m k) • X j
+  triangle_klm : X k * (X l * X m + X m * X l) * X k = (2 * R k l m) • X k
+  quadruple_klm : X j * (X k * X l * X m + X m * X l * X k) * X j = (2 * Q 0) • X j
+  quadruple_lmk : X j * (X l * X m * X k + X k * X m * X l) * X j = (2 * Q 1) • X j
+  quadruple_mkl : X j * (X m * X k * X l + X l * X k * X m) * X j = (2 * Q 2) • X j
+
+/-- Normalization by the square root of the overlap product. -/
+def tetrahedronTriangleRadius (o : OverlapData) (j k l : Fin 4) : ℝ :=
+  Real.sqrt (o j k * o k l * o l j)
+
+/-- Product of the three triangle radii at the selected base. -/
+def tetrahedronRadiusProduct (o : OverlapData) (j k l m : Fin 4) : ℝ :=
+  tetrahedronTriangleRadius o j k l * tetrahedronTriangleRadius o j l m *
+    tetrahedronTriangleRadius o j m k
+
+/-- The printed normalized statistic, for the actual three ordered
+quadruple scalars (Q_{j;klm},Q_{j;lmk},Q_{j;mkl}). -/
+def tetrahedronNormalizedAtOrder (o : OverlapData) (R : TriangleData)
+    (j k l m : Fin 4) (Q : Fin 3 → ℝ) : ℝ :=
+  let c1 := R j k l / tetrahedronTriangleRadius o j k l
+  let c2 := R j l m / tetrahedronTriangleRadius o j l m
+  let c3 := R j m k / tetrahedronTriangleRadius o j m k
+  let c4 := R k l m / tetrahedronTriangleRadius o k l m
+  let K12 := Q 0 / Real.sqrt (o j k * o k l * o l m * o m j)
+  let K23 := Q 1 / Real.sqrt (o j l * o l m * o m k * o k j)
+  let K31 := Q 2 / Real.sqrt (o j m * o m k * o k l * o l j)
+  let M11 := 1 - c1 ^ 2
+  let M22 := 1 - c2 ^ 2
+  let M33 := 1 - c3 ^ 2
+  let M12 := c1 * c2 - K12
+  let M23 := c2 * c3 - K23
+  let M13 := c3 * c1 - K31
+  let M : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of ![![M11,M12,M13],![M12,M22,M23],![M13,M23,M33]]
+  let S := c1 * c2 * c3 - c1 * M23 - c2 * M13 - c3 * M12
+  M.det - (c4 - S) ^ 2
+
+/-- The four-point polynomial in edge, triangle and double-pair data. -/
+def fourPointOmegaPoly
+    (oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD ω1 ω2 ω3 : ℝ) : ℝ :=
+  oAB * oAC * oAD * oBC * oBD * oCD
+    - (RABC ^ 2 * oAD * oBD * oCD + RABD ^ 2 * oAC * oBC * oCD
+        + RACD ^ 2 * oAB * oBC * oBD + RBCD ^ 2 * oAB * oAC * oAD)
+    - 4 * RABC * RABD * RACD * RBCD
+    - (oAB * oCD * ω1 ^ 2 + oAC * oBD * ω2 ^ 2 + oAD * oBC * ω3 ^ 2)
+    + 2 * ω1 * (RABC * RABD * oCD + RACD * RBCD * oAB)
+    + 2 * ω2 * (RABC * RACD * oBD + RABD * RBCD * oAC)
+    + 2 * ω3 * (RABC * RBCD * oAD + RABD * RACD * oBC)
+    - 2 * ω1 * ω2 * ω3
+
+/-- The four-point polynomial in the six overlaps, four triangle traces and three double-pair traces. -/
+def fourPointTracePoly
+    (oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD t1 t2 t3 : ℝ) : ℝ :=
+  fourPointOmegaPoly oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD
+    (t2 + t3 - t1) (t1 + t3 - t2) (t1 + t2 - t3)
+
+/-- For two distinct vertices, the index of the opposite-edge pair containing their edge. -/
+def unorderedPairClass (a b : Fin 4) : Fin 3 :=
+  if (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0) ∨ (a = 2 ∧ b = 3) ∨ (a = 3 ∧ b = 2) then 0
+  else if (a = 0 ∧ b = 2) ∨ (a = 2 ∧ b = 0) ∨ (a = 1 ∧ b = 3) ∨ (a = 3 ∧ b = 1) then 1
+  else 2
+
+/-- The ordered quadruple corner scalar recovered from the three double-pair traces. -/
+def tetraQOfTraces (t : Fin 3 → ℝ) (j k l m : Fin 4) : ℝ :=
+  t (unorderedPairClass j m) + t (unorderedPairClass j k) - t (unorderedPairClass j l)
+
+/-- The normalized statistic from the thirteen trace values. -/
+def tetrahedronStatisticOfTraces (σ : Equiv.Perm (Fin 4))
+    (o : OverlapData) (R : TriangleData) (t : Fin 3 → ℝ) : ℝ :=
+  tetrahedronNormalizedAtOrder o R (σ 0) (σ 1) (σ 2) (σ 3)
+    ![tetraQOfTraces t (σ 0) (σ 1) (σ 2) (σ 3),
+      tetraQOfTraces t (σ 0) (σ 2) (σ 3) (σ 1),
+      tetraQOfTraces t (σ 0) (σ 3) (σ 1) (σ 2)]
 
 end AlbertChallenge

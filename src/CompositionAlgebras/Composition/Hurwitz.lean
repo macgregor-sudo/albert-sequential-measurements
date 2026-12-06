@@ -1,3 +1,4 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
 /-
 Copyright (c) 2026 Bryan Ehrlich. All rights reserved.
 Released under Apache 2.0 license.
@@ -9,6 +10,7 @@ commit 98d4437ce1bfd8d042b8383e0cfe28ec3e595eee (Palomar entry PALOMAR-2026-08-2
 CompositionAlgebras/Composition/Hurwitz.lean. Adapted declarations: the whole file, all its declarations, under
 their upstream names. Copyright holder as stated in the upstream header above: Bryan Ehrlich.
 Modifications for Lean v4.36.0 and Mathlib v4.36.0 (upstream: Lean v4.33.0): ported to the Lean module system (module header, public imports and public declarations).
+The module documentation was edited for this distribution.
 Licence: Apache-2.0; the upstream licence text is src/CompositionAlgebras/LICENSE. See
 THIRD_PARTY_NOTICES and docs/ATTRIBUTION.md. Thanks to Bryan Ehrlich.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to
@@ -37,27 +39,16 @@ Start with `A₀ = ℝ ∙ 1` and double: while the current composition subalgeb
 make `A ⊕ A u` a composition subalgebra of twice the dimension. So `finrank C` is a power of
 two, and the whole content of the theorem is that the fourth doubling is impossible.
 
-★ The build plan said the doubling stops "because `CD D` composes only when `D` is
-associative", and flagged that it had not written this out to the level where a Lean gap would
-show. Written out, the mechanism is **not** the one the phrase suggests, and the difference
-matters:
+The doubling rules prove closure of `A ⊕ A u` for any composition
+subalgebra `A`. Applying multiplicativity of the norm to
+`x = a + bu` and `y = c + du` gives
+`⟪b, (da)c⟫ = ⟪b, d(ac)⟫` for all `b ∈ A`. Nondegeneracy of the form
+on `A` then forces associativity, as stated in `forced_assoc`.
 
-* Closure of `A ⊕ A u` is unconditional — `Doubling.lean` proves the three rules with no
-  associativity hypothesis. So the doubling never fails to *close*.
-* What fails is the *norm*. Inside `C` the norm form is multiplicative by hypothesis, so
-  expanding `N(xy) = N x N y` on `x = a + bu`, `y = c + du` yields, after both adjoint
-  identities, `⟪b, (da)c⟫ = ⟪b, d(ac)⟫` for all `b ∈ A` — and `A` is nondegenerate, so **`A`
-  is associative**. That is `forced_assoc`, and it is a *hypothesis* on `A` extracted from the
-  mere existence of `u`, not a property of a separately constructed `CD A`.
-
-★ Finite-dimensionality enters twice, and both times as *counting*: in
-`exists_unit_orthogonal`, to produce the normal at all, and in `finrank_double` and the chain of
-the main theorem, for the dimension bookkeeping. It does **not** enter the algebra: the three
-structural lemmas `forced_assoc`, `comm_of_assoc_double` and `le_span_one_of_comm_double` are
-proved without it, as the `omit [FiniteDimensional ℝ C]` lines above them record.
-★ An earlier draft of this paragraph said finite-dimensionality was used "in exactly one place".
-That was false — `finrank_double` uses `Submodule.finrank_sup_add_finrank_inf_eq` and
-`Submodule.equivMapOfInjective`, and its own `omit` line omits only `[Nontrivial C]`.
+Finite dimensionality supplies the orthogonal unit in
+`exists_unit_orthogonal` and the dimension calculation in
+`finrank_double`. The structural lemmas `forced_assoc`,
+`comm_of_assoc_double` and `le_span_one_of_comm_double` hold without it.
 
 So the bound is a contrapositive: a composition subalgebra that is not associative has no unit
 vector orthogonal to it, hence is everything. Two more steps localise the failure:

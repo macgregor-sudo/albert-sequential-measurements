@@ -2,7 +2,7 @@
 module
 
 public import LengthSeven.WalkReductionComplete
-public import LengthSeven.LemmaA.Main
+public import LengthSeven.GramTable.Main
 
 @[expose] public section
 noncomputable section

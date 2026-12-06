@@ -1,6 +1,6 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
-public import Ends.UniformB
+public import Assembly.UniformB
 public import Robustness.PositiveInstrumentStability
 
 @[expose] public section

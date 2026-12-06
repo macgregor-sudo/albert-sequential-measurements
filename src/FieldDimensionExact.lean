@@ -1,5 +1,5 @@
 /- SPDX-License-Identifier: Apache-2.0
-Original owner-directed Lean from the frozen 2026-11-17 FieldExtensionExactDimension return. -/
+-/
 module
 public import FieldExtensionFiniteDimension
 public import Mathlib.LinearAlgebra.Dimension.Free

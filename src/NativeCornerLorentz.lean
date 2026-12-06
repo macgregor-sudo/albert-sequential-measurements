@@ -6,7 +6,7 @@ public import FrameSlotNormalizers
 public import NativeDensityCompactness
 public import NativeWordDuality
 import NativeIdempotentClassification
-import AppF.ExactModel
+import GlennieIdentity.ExactModel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 

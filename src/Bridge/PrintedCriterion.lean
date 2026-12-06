@@ -71,7 +71,7 @@ theorem no_classI_of_generates {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsA
   · exact hn.1 ℂ _ M (fun w _ => h w)
   · exact hn.2.1 _ S M (fun w _ => h w)
 
-/-- Core Theorem 4.1, with the actual generated subalgebra and separate
+/-- Core Theorem 3.1, with the actual generated subalgebra and separate
 finite complex density models for each input state. -/
 theorem printed_albert_criterion {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i)) :
     let B := AlbertSequential.generatedSubalgebra (Set.range (fun i => toT (p i)))

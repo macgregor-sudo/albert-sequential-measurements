@@ -1,6 +1,6 @@
 module
 
-import BlockA.SecondOrderResidualLittleO
+import GlennieIdentity.SecondOrderResidualLittleO
 
 open Asymptotics AlbertSequential AlbertSequential.AppF
 open scoped Topology AlbertSequential.AppF

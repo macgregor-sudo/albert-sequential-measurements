@@ -1,6 +1,6 @@
 module
 
-import TableModel.CliffordWalkSpace
+import LengthSeven.ComparisonForm.CliffordWalkSpace
 
 open LemmaB AlbertSequential AlbertSequential.LengthSeven AlbertSequential.LengthSeven.TableModel
 

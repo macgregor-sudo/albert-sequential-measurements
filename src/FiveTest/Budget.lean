@@ -2,7 +2,7 @@
 module
 
 public import FiveTest.Transfer
-public import LengthSeven.LemmaA.Main
+public import LengthSeven.GramTable.Main
 public import LengthSeven.Adapters
 public import LengthSeven.NativeBinding
 import Mathlib.Tactic.FinCases

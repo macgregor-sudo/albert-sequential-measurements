@@ -9,9 +9,6 @@ public import JordanStateRiesz
 The measured effect is the Riesz representative for the canonical Jordan
 trace form. A positive-form copy of the carrier connects the operational
 conditions to the finite-dimensional Lüders classification.
-
-This file consolidates the five original owner-directed production modules
-from the 2026-11-17 formal-reality-bridge producer return.
 -/
 
 @[expose] public section

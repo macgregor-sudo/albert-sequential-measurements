@@ -10,7 +10,7 @@ from zipfile import ZipFile
 from replay_paper_certificates import bind_source
 
 SOURCE = "companion/macgregor-finite-certificates.tex"
-MODULE = Path(__file__).resolve().parents[1] / "src/Ends/PrintedElevenList.lean"
+MODULE = Path(__file__).resolve().parents[1] / "src/Assembly/PrintedElevenList.lean"
 START = "-- BEGIN deposited word codes"
 END = "-- END deposited word codes"
 

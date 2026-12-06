@@ -1,12 +1,10 @@
 # Statements
 
-This file accounts for each compared declaration of [`src/Challenge.lean`](../src/Challenge.lean) (namespace `AlbertChallenge`):
-what it says, which paper result it formalizes, the definitions it uses, and the known differences
-between the paper's statement and the Lean statement. Paper results are cited by their LaTeX label,
-prefixed "core" or "companion"; the [README](../README.md) gives their printed numbers and, in its
-status ledger, the declarations that prove every numbered statement, including the printed forms
-that the compared statements do not reach. [THEOREM-MAP.md](THEOREM-MAP.md) lists further
-declarations.
+The [README](../README.md#compared-theorems) states all fifteen version 3
+comparisons. The [theorem map](THEOREM-MAP.md) gives their declaration locators,
+and the [core coverage table](CORE-V3-COVERAGE.md) records how the Lean types
+relate to the numbered statements. Declaration names in this guide are in
+`AlbertChallenge`.
 
 ## Definitions used by the compared statements
 
@@ -50,7 +48,6 @@ All are defined in `Challenge.lean` with docstrings; Mathlib supplies the rest.
 | `overlap`, `triangle`, `doublePair` | the thirteen traces of four atoms: `o_ij = ⟨p_i, p_j⟩`, `R_ijk = ⟨p_i ∘ p_j, p_k⟩`, and `t_1, t_2, t_3` |
 | `fourPointInvariant` | the four-point invariant `𝒜`, the polynomial of core equation `eq:A:Acal52` in those traces, with `ω_r = t_1 + t_2 + t_3 − 2 t_r` |
 | `rankOne` | `v v†` for `v ∈ 𝕆³` |
-| `quadrupleM` | the maximiser `M`: `v_A = (1,0,0)`, `v_B = (1,√2,0)/√3`, `v_C = (1,i,1)/√3`, `v_D = (1,j,ℓ)/√3` |
 | `quadrupleS` | the rational configuration `S`, in coordinates (diagonal; upper entries): `p_A = diag(1,0,0)`, `p_B = ½(1,1,0; 1,0,0)`, `p_C = ⅓(1,1,1; −i,1,i)`, `p_D = ⅓(1,1,1; −j,−ℓ,−jℓ)` |
 
 ## The compared declarations
@@ -71,25 +68,6 @@ all bounded operators; for `𝕜 = ℝ` this admits states that are not Hermitia
 paper's. Algebraic models are an addition. Each of these strengthens the statement. The equivalence of
 conditions (1) to (3) of `thm:bridgeJ` is `albert_criterion`.
 
-### `linear_separator_of_generates`
-
-Meaning: for generating atoms there are `L`, a finite set `W` of words of length at most `L`,
-coefficients `c` and `γ > 0` such that `∑_{w ∈ W} c_w · value(w) ≥ 0` in every real, complex and
-quaternionic representation and `≤ −γ` for the Albert probabilities from every state.
-
-Paper: core `thm:bridgeJ`, last sentence; `cor:bri:finite`(a).
-
-Definitions: `IsAtom`, `Generates`, `ProjectiveRepresentation`, `QuaternionicRepresentation`,
-`IsDensity`, `wordProbability`.
-
-Gaps: algebraic models are not covered (the development proves the inequality for them,
-`wordFunctional_nonnegative_on_algebraic_models`). The existential sits inside the universe
-parameter `v`, so as stated the inequality may depend on `v`; the proof takes it from the
-universe-free `uniformMomentSeparator_generating_atoms`, so one inequality serves every universe. No value of `L`, `W`, `c` or `γ` is given; the paper
-gives none either. The real and complex cases name `ℝ` and `ℂ` rather than every `RCLike` field. Part
-(b) of `cor:bri:finite` is proved but not compared (`uniformHilbertSeparator_exceptionalWeight`,
-`exceptionalWeight_no_uniform_margin`).
-
 ### `seven_steps_exclude`
 
 Meaning: for four atoms generating `J`, no representation or algebraic model reproduces from `e/3`
@@ -101,8 +79,9 @@ Paper: core `thm:cer:uniform`(a).
 Definitions: `NoRepresentationOn`, `maximallyMixed`, `yesFirstUpTo`, `wordsUpTo`.
 
 Gaps: the paper's hypothesis is `𝒜 > 0`; the Lean statement uses `Generates p`, which is equivalent by
-`fourPoint_criterion`. Test `0` is the paper's `A`. Algebraic models are an addition. Part (b), a
-positive margin, is not compared. Words are all lists of outcomes, reduced or not, as in the paper.
+`fourPoint_criterion`. Test `0` is the paper's `A`. Algebraic models are an addition. Version 2 compared part (a). The version 3 comparator also
+includes the Hilbert-space margin in part (b) as `positive_seven_step_margin`. Words are all
+lists of outcomes, reduced or not, as in the paper.
 
 ### `six_step_model`
 
@@ -142,29 +121,17 @@ Paper: core `thm:fourpoint`, parts (i) and (iii).
 
 Definitions: `fourPointInvariant` and the thirteen traces, `Generates`.
 
-Gaps: parts (ii) (`𝒜 = 0` exactly when the atoms lie in a copy of `H₃(ℍ)`) and (iv) (normal form and
-the associator formula) are not compared; the development proves them (`thm_fourpoint`). `𝒜` is the
-polynomial of `eq:A:Acal52`, which the paper uses as the definition of `𝒜`.
-
-### `quadrupleM_spec`
-
-Meaning: the four elements of `quadrupleM` are atoms, `𝒜(M) = 4/19683`, and `𝒜 ≤ 4/19683` for all four
-atoms.
-
-Paper: core `prop:max`, the bound and the value at the maximiser.
-
-Definitions: `quadrupleM`, `rankOne`, `fourPointInvariant`.
-
-Gaps: the lower bound `0 ≤ 𝒜` is in `fourPoint_criterion`. Uniqueness of the maximiser up to an
-automorphism of `J` and the traces at `M` are not compared; the development proves them (`prop_max`,
-`maximizerConfig_traces`).
+The comparison covers parts (i) and (iii). In the library, `thm_fourpoint` also
+gives the quaternionic containment equivalence for copies of `H₃(ℍ)` with a
+trace-preserving identification, and records the normal form and associator
+formula. The strict signs in part (iv) are in `lemma_A_normal_nondegenerate`.
+The definition of `𝒜` is the polynomial in `eq:A:Acal52`.
 
 ### `quadrupleS_spec`
 
 Meaning: the four elements of `quadrupleS` are atoms and `𝒜(S) = 1/5832`.
 
-Paper: core, the paragraph on the configurations `M` and `S` in the section on finite certificates (no
-label of its own).
+Paper: Corollary 4.12, the rational quadruple in its proof.
 
 Definitions: `quadrupleS`, `fourPointInvariant`.
 
@@ -248,6 +215,11 @@ Gaps: orthogonality of two idempotents is stated as `q ∘ r = 0`, the standard 
 (for idempotents of `J` it is equivalent to `tr(q ∘ r) = 0`, which is not stated). The equivalent
 description of an atom as a minimal nonzero idempotent is not stated in that form.
 
+### Tetrahedron, homomorphism and seven-press comparisons
+
+The [core coverage table](CORE-V3-COVERAGE.md#compared-outcomes-added-for-version-3)
+gives the paper locations and scopes of the five version 3 additions.
+
 ### Gaps common to all compared statements
 
 - `IsAtom` is "trace-one idempotent". The paper defines an atom as a primitive idempotent; the two
@@ -261,4 +233,4 @@ description of an atom as a minimal nonzero idempotent is not stated in that for
 - Real and quaternionic representation states need not be symmetric on non-self-adjoint operators;
   word operators are self-adjoint, so this changes no word value.
 - The edge cases of each definition (zero spaces, `n = 0`, the empty word, `ρ` not a state) are
-  listed in the README under "Scope of the formal statements".
+  listed in the [version 2 scope notes](https://github.com/macgregor-sudo/albert-sequential-measurements/blob/2e2c3ee33cc970cff32d613af56a011942b0099c/README.md#scope-of-the-formal-statements).

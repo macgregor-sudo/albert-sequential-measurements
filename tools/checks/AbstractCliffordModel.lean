@@ -1,10 +1,10 @@
 module
 
-import TableModel.CliffordComparison
-import TableModel.CliffordNativeGram
-import TableModel.CliffordVolumeCoordinates
-import TableModel.CliffordVolumeDet
-import TableModel.WalkUpsilon
+import LengthSeven.ComparisonForm.CliffordComparison
+import LengthSeven.ComparisonForm.CliffordNativeGram
+import LengthSeven.ComparisonForm.CliffordVolumeCoordinates
+import LengthSeven.ComparisonForm.CliffordVolumeDet
+import LengthSeven.ComparisonForm.WalkUpsilon
 
 open LemmaB AlbertSequential AlbertSequential.LengthSeven AlbertSequential.LengthSeven.TableModel
 

@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import BlockA.SecondOrderResidual
+public import GlennieIdentity.SecondOrderResidual
 public import FieldDimensionTableEquivalence
 public import MatchingModels.UniversalSix
 import Mathlib.LinearAlgebra.Matrix.Reindex

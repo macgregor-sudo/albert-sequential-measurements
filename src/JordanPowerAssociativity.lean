@@ -1,3 +1,4 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
 /-
 Copyright (c) 2026 Tom Ole Diem. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE (the Apache-2.0 text, identical to Physlib's LICENSE).

@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import BlockB.ElevenTheorem
+public import ElevenWords.ElevenTheorem
 public import FixedSConstructedWitness
 
 @[expose] public section

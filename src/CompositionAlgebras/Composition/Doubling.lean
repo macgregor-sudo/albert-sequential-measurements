@@ -1,3 +1,4 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
 /-
 Copyright (c) 2026 Bryan Ehrlich. All rights reserved.
 Released under Apache 2.0 license.
@@ -9,6 +10,7 @@ commit 98d4437ce1bfd8d042b8383e0cfe28ec3e595eee (Palomar entry PALOMAR-2026-08-2
 CompositionAlgebras/Composition/Doubling.lean. Adapted declarations: the whole file, all its declarations, under
 their upstream names. Copyright holder as stated in the upstream header above: Bryan Ehrlich.
 Modifications for Lean v4.36.0 and Mathlib v4.36.0 (upstream: Lean v4.33.0): ported to the Lean module system (module header, public imports and public declarations).
+The module documentation was edited for this distribution.
 Licence: Apache-2.0; the upstream licence text is src/CompositionAlgebras/LICENSE. See
 THIRD_PARTY_NOTICES and docs/ATTRIBUTION.md. Thanks to Bryan Ehrlich.
 “If I have seen further it is by standing on the sholders of Giants.” — Isaac Newton, letter to
@@ -35,24 +37,11 @@ of `A`:
 
 together with the orthogonality `ip_mul_unit` (`⟪a u, b⟫ = 0`) that makes the sum direct.
 
-## Why this file is not the plan's `Composition/CayleyDickson.lean`
-
-The build plan proposed constructing `CD C := C × C` as a *new* algebra and then transporting
-it into `C`. That is not what Hurwitz's argument needs and it is the expensive half: it means
-building a second `NonAssocRing` instance, a second form, and an isomorphism onto a subalgebra.
-Everything downstream instead needs the doubling *inside* `C`, where the composition law is
-already available and where `A ⊕ A u` is a submodule rather than a new type. So the doubling
-is done internally, and no `CD` type former is built.
-
-★ **The rules need no associativity of `A`.** The plan's §6 flagged the termination step
-("the doubling stops at dimension 8 because `CD D` composes only when `D` is associative") as
-the one it had not written out to the level where a Lean gap would show. It was right to flag
-it, and the shape of the gap is this: the three rules above hold for *any* composition
-subalgebra `A`, associative or not, so **closure of `A ⊕ A u` is not where the dimension bound
-comes from**. What associativity actually gates is the *norm* on `A ⊕ A u`, and inside `C` the
-norm is multiplicative for free. The bound therefore arrives as a contrapositive — if `A` is
-not associative there is no unit vector orthogonal to it at all — which is
-`Composition/Hurwitz.lean`, not this file.
+The doubling takes place in the ambient composition algebra `C`.
+The three rules prove closure of `A ⊕ A u` for every composition subalgebra
+`A`. The multiplicativity of the norm in `C` forces associativity of `A`
+when there is a unit vector orthogonal to it. See `Composition/Hurwitz.lean`
+for that implication and the resulting dimension bound.
 
 ## Main statements
 

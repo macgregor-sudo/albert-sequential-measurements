@@ -1,6 +1,6 @@
 module
 
-import TableModel.WalkUpsilon
+import LengthSeven.ComparisonForm.WalkUpsilon
 
 open AlbertSequential AlbertSequential.LengthSeven AlbertSequential.LengthSeven.TableModel
 

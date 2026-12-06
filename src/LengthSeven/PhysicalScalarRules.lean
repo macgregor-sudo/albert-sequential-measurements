@@ -2,7 +2,7 @@
 module
 
 public import LengthSeven.AlgebraicWalkSpace
-public import LengthSeven.LemmaA.Walks
+public import LengthSeven.GramTable.Walks
 public import Uniform.Main
 
 /-! The scalar reduction rules on the conditioned walk form of a matching model. -/

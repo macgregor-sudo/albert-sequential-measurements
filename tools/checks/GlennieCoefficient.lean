@@ -1,7 +1,7 @@
 module
 
-import AppF.GlennieCoefficient
-import BlockA.GlennieGeneral
+import GlennieIdentity.GlennieCoefficient
+import GlennieIdentity.GlennieGeneral
 
 open AlbertSequential AlbertSequential.AppF
 

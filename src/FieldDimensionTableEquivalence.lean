@@ -1,5 +1,5 @@
 /- SPDX-License-Identifier: Apache-2.0
-Original owner-directed Lean from the frozen 2026-11-17 ProjectiveTableFieldEquivalence return. -/
+-/
 module
 public import FieldDimensionTableClasses
 public import CyclicFiniteDimension
@@ -60,7 +60,7 @@ theorem mem_finiteQuaternionicProjectiveTables_of_model (S : RightQuaternionicHi
   ⟨H, inferInstance, inferInstance, inferInstance, S, hfinite, M, hf⟩
 
 /-- The finite RIGHT-quaternionic premise is the literal accepted source module.
-It supplies the real-finite premise of the frozen GNS corollary without replacing it. -/
+It supplies the real-finite premise of the GNS corollary without replacing it. -/
 theorem RightQuaternionicHilbertStructure.cyclicHilbert_finite
     (S : RightQuaternionicHilbertStructure H)
     (hfinite : letI := S.oppositeModule

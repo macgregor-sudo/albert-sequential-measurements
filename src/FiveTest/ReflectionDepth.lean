@@ -2,7 +2,7 @@
 module
 
 public import FiveTest.Budget
-public import BlockB.ElevenTheorem
+public import ElevenWords.ElevenTheorem
 
 /-! The finite reflection-depth obstruction for arbitrary atom menus.
 A signed orbit corner costs at most twice its reflection depth plus one. -/

@@ -1,6 +1,5 @@
 /- Apache-2.0. Proofs of the statements of `Challenge`, which accompanies the paper "On sequential
-ideal measurements in the exceptional Jordan algebra". Generated mechanically: the theorem
-statements and docstrings are copied verbatim from Challenge.lean; only the proofs differ. -/
+ideal measurements in the exceptional Jordan algebra". The statements match Challenge.lean. -/
 module
 
 public import ChallengeDefs
@@ -12,13 +11,15 @@ public import Bridge.Least
 public import Bridge.Matrix
 public import Bridge.Criterion
 public import Bridge.Atoms
+public import Bridge.VersionThreeWordBounds
+public import TetrahedronHilbert
+public import CoreResults
+public import AlbertExceptionality
 
 /-!
 # Solution: proofs of the statements of `Challenge`
 
-The definitions are those of `ChallengeDefs` (the Challenge's definition prefix, verbatim). Every
-proof below is a one-line appeal to the bridge layer (`Bridge/*.lean`), which proves the statements
-from the development's compiled theorems.
+The definitions are those of `ChallengeDefs` (the Challenge's definition prefix, verbatim). The proofs use the bridge layer and the development's tetrahedron and exceptionality theorems.
 -/
 
 @[expose] public section
@@ -36,22 +37,6 @@ If atoms generate `J`, no representation reproduces all their word probabilities
 theorem no_representation_of_generates {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i))
     (hg : Generates p) (ρ : Albert) : NoRepresentationOn.{v} p ρ Set.univ := by
   exact Bridge.no_representation_bridge p hp hg ρ
-
-/-- **A finite separating inequality** (thm:bridgeJ, last sentence). For generating atoms there
-are a length `L` and a linear inequality on words of length at most `L` that holds in every
-real, complex and quaternionic representation and fails by at least `γ > 0` from every state. -/
-theorem linear_separator_of_generates {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i))
-    (hg : Generates p) :
-    ∃ (L : ℕ) (W : Finset (Word n)) (c : Word n → ℝ) (γ : ℝ), 0 < γ ∧ (∀ w ∈ W, w.length ≤ L) ∧
-      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
-        (M : ProjectiveRepresentation n ℝ H), 0 ≤ ∑ w ∈ W, c w * M.probability w) ∧
-      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-        (M : ProjectiveRepresentation n ℂ H), 0 ≤ ∑ w ∈ W, c w * M.probability w) ∧
-      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
-        (S : RightQuaternionicStructure H) (M : QuaternionicRepresentation n S),
-        0 ≤ ∑ w ∈ W, c w * M.probability w) ∧
-      (∀ ρ, IsDensity ρ → ∑ w ∈ W, c w * wordProbability p ρ w ≤ -γ) := by
-  exact Bridge.linear_separator_bridge p hp hg
 
 /-- **Seven steps suffice for every generating quadruple** (thm:cer:uniform (a)). From `e/3` no
 representation reproduces every word of length at most seven beginning with "yes" on test `0`;
@@ -86,12 +71,6 @@ exactly when the four atoms generate `J`. -/
 theorem fourPoint_criterion (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) :
     0 ≤ fourPointInvariant p ∧ (0 < fourPointInvariant p ↔ Generates p) := by
   exact Bridge.fourPoint_criterion_bridge p hp
-
-/-- **The maximum** (prop:max, value part): `𝒜 ≤ 4/19683` for all atoms, attained at `M`. -/
-theorem quadrupleM_spec :
-    (∀ i, IsAtom (quadrupleM i)) ∧ fourPointInvariant quadrupleM = 4 / 19683 ∧
-      ∀ p : Fin 4 → Albert, (∀ i, IsAtom (p i)) → fourPointInvariant p ≤ 4 / 19683 := by
-  exact Bridge.quadrupleM_spec_bridge
 
 /-- **The rational quadruple `S`**: four atoms with `𝒜 = 1/5832`. -/
 theorem quadrupleS_spec :
@@ -140,5 +119,75 @@ theorem isAtom_iff_primitive (p : Albert) :
       ¬ ∃ q r : Albert, jordanMul q q = q ∧ jordanMul r r = r ∧ q ≠ 0 ∧ r ≠ 0 ∧
         jordanMul q r = 0 ∧ p = q + r := by
   exact Bridge.isAtom_iff_primitive_bridge p
+
+/-- The normalized tetrahedron statistic vanishes for the real operator corner relations. -/
+theorem tetrahedron_identity
+    {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    (P : Fin 4 → H →L[ℝ] H) (o : OverlapData) (R : TriangleData)
+    (j k l m : Fin 4) (Q : Fin 3 → ℝ)
+    (hR : CornerRelationsAtOrder P o R j k l m Q)
+    (hpos : ∀ x y, x ≠ y → 0 < o x y) (hP : P j ≠ 0) :
+    tetrahedronNormalizedAtOrder o R j k l m Q = 0 := by
+  exact AlbertSequential.hilbert_tetrahedronNormalized_eq_zero P o R j k l m Q
+    ⟨hR.distinct, hR.idempotent, hR.overlap_symmetric, hR.triangle_swap, hR.pair,
+      hR.triangle_jkl, hR.triangle_jlm, hR.triangle_jmk, hR.triangle_klm,
+      hR.quadruple_klm, hR.quadruple_lmk, hR.quadruple_mkl⟩ hpos hP
+
+/-- The normalized statistic times the six overlaps equals the four-point polynomial. -/
+theorem tetrahedron_trace_identity (σ : Equiv.Perm (Fin 4))
+    (o : OverlapData) (ho : ∀ i j, o i j = o j i)
+    (hpos : ∀ i j, i ≠ j → 0 < o i j)
+    (R : TriangleData)
+    (hR12 : ∀ i j k, R i j k = R j i k) (hR23 : ∀ i j k, R i j k = R i k j)
+    (t : Fin 3 → ℝ) :
+    tetrahedronStatisticOfTraces σ o R t *
+        (o 0 1 * o 0 2 * o 0 3 * o 1 2 * o 1 3 * o 2 3) =
+      fourPointTracePoly (o 0 1) (o 0 2) (o 0 3) (o 1 2) (o 1 3) (o 2 3)
+        (R 0 1 2) (R 0 1 3) (R 0 2 3) (R 1 2 3) (t 0) (t 1) (t 2) := by
+  exact AlbertSequential.prop_Dacal_poly σ o ho hpos R hR12 hR23 t
+
+/-- Any real-linear Jordan homomorphism into a possibly nonunital associative algebra is zero. -/
+theorem albert_jordan_hom_eq_zero
+    (A : Type v) [NonUnitalRing A] [Module ℝ A]
+    [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
+    (η : Albert →ₗ[ℝ] A)
+    (hη : ∀ x y, η (jordanMul x y) = (1 / 2 : ℝ) • (η x * η y + η y * η x)) :
+    η = 0 := by
+  exact AlbertSequential.albertJordanHom_eq_zero A η hη
+
+/-- A uniform positive probability gap on a word through seven presses beginning with A-yes. -/
+theorem positive_seven_step_margin (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
+    (hA : 0 < fourPointInvariant p) :
+    ∃ δ : ℝ, 0 < δ ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (M : ProjectiveRepresentation 4 ℝ H),
+        ∃ w ∈ yesFirstUpTo 7, δ ≤ |M.probability w - wordProbability p maximallyMixed w|) ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (M : ProjectiveRepresentation 4 ℂ H),
+        ∃ w ∈ yesFirstUpTo 7, δ ≤ |M.probability w - wordProbability p maximallyMixed w|) ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (S : RightQuaternionicStructure H) (M : QuaternionicRepresentation 4 S),
+        ∃ w ∈ yesFirstUpTo 7, δ ≤ |M.probability w - wordProbability p maximallyMixed w|) := by
+  exact Bridge.positive_seven_step_margin_bridge p hp hA
+
+/-- Seven presses separate from every Albert state, and six can match the maximally mixed state. -/
+theorem seven_steps_every_state (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
+    (hA : 0 < fourPointInvariant p) :
+    (∀ ρ, IsDensity ρ →
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (M : ProjectiveRepresentation 4 ℝ H),
+        ¬ ∀ w : Word 4, w.length ≤ 7 → w.head?.map Prod.snd = some true →
+          M.probability w = wordProbability p ρ w) ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (M : ProjectiveRepresentation 4 ℂ H),
+        ¬ ∀ w : Word 4, w.length ≤ 7 → w.head?.map Prod.snd = some true →
+          M.probability w = wordProbability p ρ w) ∧
+      (∀ (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+        (S : RightQuaternionicStructure H) (M : QuaternionicRepresentation 4 S),
+        ¬ ∀ w : Word 4, w.length ≤ 7 → w.head?.map Prod.snd = some true →
+          M.probability w = wordProbability p ρ w)) ∧
+    (∃ M : ProjectiveRepresentation 4 ℂ (EuclideanSpace ℂ (Fin 12)),
+      ∀ w ∈ wordsUpTo 4 6, M.probability w = wordProbability p maximallyMixed w) := by
+  exact Bridge.seven_steps_every_state_bridge p hp hA
 
 end AlbertChallenge

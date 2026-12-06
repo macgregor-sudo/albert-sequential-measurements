@@ -1,8 +1,8 @@
 module
 
-import AppF.HigherJetUniversalKernels
-import AppF.HigherJetNativeOrthogonality
-import AppF.SecondOrderDimensions
+import GlennieIdentity.HigherJetUniversalKernels
+import GlennieIdentity.HigherJetNativeOrthogonality
+import GlennieIdentity.SecondOrderDimensions
 import OctonionGeometry
 
 open AlbertSequential AlbertSequential.AppF HigherJetCoefficients

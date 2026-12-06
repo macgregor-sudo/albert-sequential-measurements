@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import BlockB.ElevenSupport
+public import ElevenWords.ElevenSupport
 public import CyclicHilbertModel
 public import AcceptedRootAtomAdapter
 public import NativeAutomorphisms

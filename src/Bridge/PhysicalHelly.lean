@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 public import Bridge.UniverseCriterion
-public import Joins.Helly
+public import Assembly.Helly
 
 @[expose] public section
 noncomputable section

@@ -1,3 +1,4 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
 /- Apache-2.0. Part of the proofs in `Solution`: transfer of the development's theorems to the
 definitions of `Challenge`. -/
 module

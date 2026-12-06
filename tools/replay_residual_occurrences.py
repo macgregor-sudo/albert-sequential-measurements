@@ -14,7 +14,7 @@ def word(text):
 
 def load(configuration):
     entries, pairs = {}, []
-    for path in sorted(Path("src/RobustCert").glob(f"Data{configuration}*.lean")):
+    for path in sorted(Path("src/RobustMargin").glob(f"Data{configuration}*.lean")):
         text = path.read_text()
         headers = rf"^def e{configuration}_(\d+) : Entry :=\s+mkE \[([^]]*)\] \[([^]]*)\](.*?)^theorem"
         for index, left, right, body in re.findall(headers, text, re.M | re.S):

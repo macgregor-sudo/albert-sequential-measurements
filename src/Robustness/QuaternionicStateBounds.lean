@@ -1,8 +1,9 @@
+/- SPDX-License-Identifier: Apache-2.0 -/
 module
 public import QuaternionicClassIConstructor
 public import Robustness.OperatorSubalgebraStates
 
-/-! Ordinary-source quaternionic positivity and the ORIGINAL commutant state.
+/-! Ordinary-source quaternionic positivity and the commutant state.
 The right-Hilbert/operator model is reused without a state extension. -/
 @[expose] public section
 noncomputable section

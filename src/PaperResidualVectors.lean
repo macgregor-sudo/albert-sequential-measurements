@@ -2,7 +2,7 @@
 module
 
 public import FiniteVectorTetrahedronPaper
-public import BlockB.ElevenCore
+public import ElevenWords.ElevenCore
 
 @[expose] public section
 

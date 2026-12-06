@@ -118,7 +118,7 @@ theorem tetrahedronRadiusProduct_pos
 
 universe u
 
-/-- Core Theorem 5.9 on the bounded real operators of any real Hilbert space.
+/-- Core Theorem 4.9 (Theorem 5.9 in version 2) on the bounded real operators of any real Hilbert space.
 The supplied R1–R3 bundle records the four idempotents, four triangles, and
 three ordered quadruples. The proof applies even without self-adjointness. -/
 theorem hilbert_tetrahedronNormalized_eq_zero

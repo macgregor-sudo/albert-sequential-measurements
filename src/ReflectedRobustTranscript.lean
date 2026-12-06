@@ -1,8 +1,8 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import RobustCert.Assembly
-public import LengthSeven.LemmaA.Main
+public import RobustMargin.Assembly
+public import LengthSeven.GramTable.Main
 
 /-! Exact trace data and checks for the reflected four-test residual transcript. -/
 
@@ -14,7 +14,7 @@ namespace AlbertSequential.FiveTest
 open LengthSeven LengthSeven.LemmaA LengthSeven.Robust
 
 /-- The six overlaps, four triangles and three middle-letter traces in the
-frozen companion's reflected quadruple. -/
+companion paper's reflected quadruple. -/
 def reflectedTraceTable : TraceTable :=
   ⟨1/2, 5/18, 5/18, 5/18, 5/18, 1/2, 5/36, 5/36, 5/36, 5/36, 41/648, 5/72, 5/72⟩
 

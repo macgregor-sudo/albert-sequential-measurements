@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import BlockB.ElevenSupport
+public import ElevenWords.ElevenSupport
 import Std.Data.TreeSet.Lemmas
 
 /-! Distinct raw `(t, q, v)` keys of the purity applications in companion Appendix A.4. -/

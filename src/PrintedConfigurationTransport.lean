@@ -4,8 +4,8 @@ module
 public import AssociativeDyadOverlap
 public import ScheduleMatchingSectors
 import FiveTest.PentadContinuousCoordinates
-import BlockA.SecondOrderResidual
-import AppF.ExactModel
+import GlennieIdentity.SecondOrderResidual
+import GlennieIdentity.ExactModel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
@@ -172,7 +172,7 @@ private theorem printedCertificateAtoms_eq_sparse (a b c : ℝ) (j l : Octonion)
     funext k
     fin_cases k <;> simp [octOne, ← octonionScalar_smul]
 
-/-- The frozen maximal configuration is the literal normalized four columns. -/
+/-- The maximal configuration is the literal normalized four columns. -/
 theorem printedCertificate_maximizer_eq :
     printedCertificateAtoms (Real.sqrt 2) octI octJ octL = maximizerConfig := by
   have h₃ : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)

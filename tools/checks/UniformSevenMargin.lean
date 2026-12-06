@@ -1,6 +1,6 @@
 module
 
-import Ends.UniformSevenMargin
+import Assembly.UniformSevenMargin
 
 open AlbertSequential AlbertSequential.Ends
 open scoped Matrix

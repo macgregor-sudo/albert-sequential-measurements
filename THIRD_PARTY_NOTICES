@@ -2,8 +2,8 @@ Third-party and earlier code in this repository
 
 Physlib, https://github.com/leanprover-community/physlib, commit 08a6c1b5b8e6db340547142c3f7047635128c786,
 Apache-2.0. The full licence text is the file LICENSE of this repository (the Apache-2.0 text, byte-identical to
-Physlib's LICENSE at that commit); Physlib has no NOTICE file. Copyright holder as evidenced by the headers of the
-upstream files: Tom Ole Diem ("Copyright (c) 2026 Tom Ole Diem. All rights reserved.", "Authors: Tom Ole Diem").
+Physlib's LICENSE at that commit). Its root has no NOTICE file, and its handbook-alignment skill notice concerns
+that skill. Copyright holder as evidenced by the headers of the upstream files: Tom Ole Diem ("Copyright (c) 2026 Tom Ole Diem. All rights reserved.", "Authors: Tom Ole Diem").
 The upstream copyright notice and a statement of the changes are kept in the header of each adapted file.
 
 - RealJordanFundamental.lean adapts 13 declarations of
@@ -17,8 +17,8 @@ The upstream copyright notice and a statement of the changes are kept in the hea
   mulLeft_apply, quadRep_apply, innerDerivation_apply, innerDerivation_swap, jordanTriple_outer_comm,
   jordanTriple_diag of PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/Operator.lean and Quadratic/Triple.lean
   (definitions identical up to names and notation; innerDerivation_swap and jordanTriple_outer_comm with
-  token-identical proofs). The comparison was made against an October 2026 Physlib snapshot with the same author
-  header, not against the files at the commit above.
+  token-identical proofs). Both upstream files were checked at the stated Physlib commit. The local scalar-linearity
+  and diagonal proofs use the local operator formulation.
 - UnitalJordanProduct.lean, JordanProductQuadratic.lean and EuclideanJordanForm.lean follow Physlib's conventions;
   a declaration-body scan of every development file against the Physlib sources found matching bodies only in the
   three files above.
@@ -32,12 +32,14 @@ Earlier registered code by the same contributor: Palomar entry PALOMAR-2026-10-1
 https://github.com/macgregor-sudo/compact-albert-recognition, commit 40d3b344180d9ddb78aaa2876873377c1e631515,
 Apache-2.0. Glennie/Native.lean is that entry's Glennie/Native.lean with two Nat instances and Albert.extExplicit
 removed, one proof shortened and the header replaced; the other fourteen Glennie/ modules descend from a later
-version of the same code.
+version of the same code. Glennie/Native/LinearMaps.lean was separated out later. The other thirteen have
+counterparts at the registered commit.
 
 Composition algebras, https://github.com/ehrlich-b/composition-algebras, commit
 98d4437ce1bfd8d042b8383e0cfe28ec3e595eee (Palomar entry PALOMAR-2026-08-29-000018), Apache-2.0. Copyright holder as
 stated in the retained upstream headers: Bryan Ehrlich ("Copyright (c) 2026 Bryan Ehrlich. All rights
-reserved.", "Authors: Bryan Ehrlich"). The ten files under src/CompositionAlgebras (Composition/Defs, Composition/Doubling,
+reserved.", "Authors: Bryan Ehrlich"). The ten files in upstream CompositionAlgebras/ are adapted to src/CompositionAlgebras/ here
+(Composition/Defs, Composition/Doubling,
 Composition/CayleyDickson, Composition/Instances, Composition/Isomorphisms, Composition/Hurwitz,
 Composition/Classification, Octonions, OctonionTrace, OctonionModule) are adapted whole. The upstream archive SHA-256 is
 707a08e715beb738eae294b87d67ffd06d530819e9f6038132a2d49a48fb0852. The upstream copyright and author
@@ -45,7 +47,9 @@ headers remain in all ten adapted Lean files under src/CompositionAlgebras. The 
 src/CompositionAlgebras/LICENSE, SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.
 Upstream has no NOTICE file. Upstream used Lean v4.33.0 and Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
 The port uses Lean's module system, updates one deprecated Mathlib import in Octonions.lean and removes unused
-tactic combinators and simp arguments in Composition/Isomorphisms.lean. The project pins remain at v4.36.0.
+tactic combinators and simp arguments in Composition/Isomorphisms.lean. The module documentation
+in Composition/Doubling.lean, Composition/Hurwitz.lean, Composition/Instances.lean and Octonions.lean
+was edited for this distribution. The project pins remain at v4.36.0.
 Thanks to Bryan Ehrlich.
 
 Mathlib v4.36.0 (commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842, Apache-2.0) is a package dependency pinned in

@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 public import NativeScalarAccess
-public import BlockB.StateSupport
+public import LengthSeven.EveryStateSupport
 public import ThirteenTracesAndAform
 
 @[expose] public section

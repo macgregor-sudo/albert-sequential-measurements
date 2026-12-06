@@ -2,7 +2,7 @@
 module
 
 public import CyclicGeneratedPurity
-public import BlockB.ElevenCore
+public import ElevenWords.ElevenCore
 
 @[expose] public section
 noncomputable section

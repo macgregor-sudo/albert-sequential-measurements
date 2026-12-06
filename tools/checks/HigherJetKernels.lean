@@ -1,6 +1,6 @@
 module
 
-import AppF.HigherJetNativeOrthogonality
+import GlennieIdentity.HigherJetNativeOrthogonality
 
 open AlbertSequential AlbertSequential.AppF HigherJetCoefficients
 

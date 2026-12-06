@@ -1,8 +1,8 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import BlockA.SecondOrderResidual
-public import BlockA.GlennieGeneral
+public import GlennieIdentity.SecondOrderResidual
+public import GlennieIdentity.GlennieGeneral
 public import FixedSBinding
 public import NativeReachableDensity
 import Mathlib.Tactic.Module

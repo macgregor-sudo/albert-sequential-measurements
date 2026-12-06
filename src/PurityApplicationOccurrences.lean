@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0 -/
 module
 
-public import BlockB.ElevenSupport
+public import ElevenWords.ElevenSupport
 public import Mathlib.Data.List.Nodup
 
 /-! Occurrences in the purity application ledger of companion Appendix A.4. -/

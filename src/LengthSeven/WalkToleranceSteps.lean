@@ -2,7 +2,7 @@
 module
 
 public import LengthSeven.WalkToleranceRules
-public import LengthSeven.LemmaA.Main
+public import LengthSeven.GramTable.Main
 
 set_option autoImplicit false
 @[expose] public section
