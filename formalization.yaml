@@ -52,8 +52,10 @@ sources:
     relationship: formalizes
     authors: ["Robert R. MacGregor"]
     author_endorsement: participated
+    id: "https://hexagonmath.org/2611.00620v3"
     note: >-
-      Version 3. The core coverage table in docs/CORE-V3-COVERAGE.md
+      Version 3, public at the address above; its PDF and TeX source are attached to release
+      v3.0.0 of the software repository. The core coverage table in docs/CORE-V3-COVERAGE.md
       maps the 45 numbered items and records the scope of the corresponding Lean declarations.
       The fifteen comparator targets carry forward ten from version 2 and add the tetrahedron
       identity, the trace polynomial identity, the nonunital Albert homomorphism theorem, the

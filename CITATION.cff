@@ -7,7 +7,7 @@ authors:
     given-names: "Robert R."
     orcid: "https://orcid.org/0009-0003-1734-8054"
 repository-code: "https://github.com/macgregor-sudo/albert-sequential-measurements"
-version: "3.0.0"
+version: "3.0.1"
 license: Apache-2.0
 keywords:
   - Lean 4
@@ -105,5 +105,6 @@ preferred-citation:
       given-names: "Robert R."
       orcid: "https://orcid.org/0009-0003-1734-8054"
   version: "3"
+  url: "https://hexagonmath.org/2611.00620v3"
   notes: "Version 3 of the paper."
   license: CC-BY-4.0
