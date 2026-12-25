@@ -17,7 +17,7 @@ abbrev comparisonParams : Params ℝ := (toTraces τ).toParams
 
 local notation "p" => comparisonParams τ
 
-/-- The paper's projection onto a single comparison frame, as a linear map. -/
+/-- The paper's projection onto a single component of the comparison space, as a linear map. -/
 def comparisonProjection (x : Letter) : V ℝ →ₗ[ℝ] V ℝ where
   toFun := P p x
   map_add' F G := by simp [P, src_add, smul_add, Pi.single_add]
@@ -43,7 +43,7 @@ theorem comparison_form_single (x y : Letter) (a b : C8 ℝ) :
     exact (Wl p _).map_zero
   · simp
 
-/-- The literal comparison form and projections on four eight-coordinate frames. -/
+/-- The literal comparison form and projections on four eight-coordinate components. -/
 def comparisonWalkSpace (hB : τ.o 0 1 ≠ 0) (hC : τ.o 0 2 ≠ 0) (hD : τ.o 0 3 ≠ 0) :
     AlgebraicWalkSpace (V ℝ) where
   form := Ql p

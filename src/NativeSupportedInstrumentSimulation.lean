@@ -5,8 +5,9 @@ public import NativeFiniteInstrumentSimulation
 public import NativeTaggedCertaintySupport
 public import FiniteKrausSupportTransport
 
-/-! The same real finite-menu simulators can be chosen with certainty-supported
-outputs. This is the construction-level premise for a separate sharp dilation. -/
+/-! The same real completely positive realizations of a finite set of tests can be
+chosen with certainty-supported outputs. This is the construction-level premise for a separate sharp
+dilation. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

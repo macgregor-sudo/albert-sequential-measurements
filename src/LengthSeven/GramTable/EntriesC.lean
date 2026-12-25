@@ -5,11 +5,11 @@ module
 public import LengthSeven.GramTable.Walks
 public import LengthSeven.GramTable.Table
 
-/-! # Lemma A: Gram entries (frame C rows)
+/-! # Lemma A (lem:cer:gram28): Gram entries (rows of the words ending in C)
 
-Each entry: `⟨[w_i], [w_j]⟩ = L(w_i w̄_j)` (`form_pathVec`), `canon` of that walk equals `canon`
-of an instance of a walk lemma at concrete letters (`decide`), then the walk lemma and the
-evaluation of the table polynomial. -/
+Each entry: `⟨[w_i], [w_j]⟩ = L(w_i w_j^rev)` (`form_pathVec`), where `w^rev` is `w` reversed;
+`canon` of that walk equals `canon` of an instance of a walk lemma at concrete letters (`decide`),
+then the walk lemma and the evaluation of the Gram-entry polynomial. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -19,7 +19,7 @@ namespace AlbertSequential.LengthSeven.LemmaA
 open AlbertSequential AlbertSequential.LengthSeven
 
 set_option hygiene false in
-/-- Evaluate a table polynomial and sort the arguments of the trace atoms. -/
+/-- Evaluate a Gram-entry polynomial and sort the arguments of the symbols `o`, `R`, `ω`. -/
 local macro "gram_nf" : tactic =>
   `(tactic| (simp only [TracePoly.eval, monoEval, traceVars,
     τ.o_symm 1 0,

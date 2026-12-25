@@ -8,7 +8,8 @@ noncomputable section
 
 namespace AlbertSequential
 
-/-- Cone and trace data with an attained minimum positive-decomposition mass. -/
+/-- Cone and trace data in which the minimum of `tr p + tr n`, over decompositions `x = p - n` into
+positive parts, is attained. -/
 structure SignedTraceMassData (E : Type*) [AddCommGroup E] [Module ℝ E] where
   positive : Set E
   trace : E →ₗ[ℝ] ℝ
@@ -114,7 +115,7 @@ theorem mass_smul (r : ℝ) (x : E) : T.mass (r • x) = ‖r‖ * T.mass x := b
   · rw [abs_of_nonneg h, T.mass_smul_of_nonneg h]
   · rw [abs_of_nonpos h, ← T.mass_smul_of_nonneg (neg_nonneg.mpr h), neg_smul, T.mass_neg]
 
-/-- The same additive/module carrier with its trace norm. -/
+/-- The same real vector space with its trace norm. -/
 def WithNorm (_T : SignedTraceMassData E) := E
 
 instance : AddCommGroup T.WithNorm := inferInstanceAs (AddCommGroup E)

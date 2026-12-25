@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-! Exact real finite-dimensional canonical-trace Riesz representation. All
 functional positivity tests actual squares, not a selected set of effects.
-No norm is exported on the original algebraic carrier. -/
+No norm is exported on the original algebra. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.UnitalJordanProduct

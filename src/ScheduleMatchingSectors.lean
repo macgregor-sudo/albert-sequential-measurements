@@ -23,8 +23,8 @@ def horizonB (b : ℝ) : ℝ := (Real.sqrt (1 + b ^ 2))⁻¹
 
 def horizonCD : ℝ := (Real.sqrt 3)⁻¹
 
-/-- The normalized quaternionic columns from Proposition 6.11. The unnormalized third
-coordinate of D is `d i + d j`. -/
+/-- The normalized quaternionic columns from Proposition 6.11 of version 2. The unnormalized
+third coordinate of D is `d i + d j`. -/
 def horizonQuaternionicColumns (b d : ℝ) : Fin 4 → Fin 3 → Quaternion ℝ :=
   let a := horizonB b
   let c := horizonCD
@@ -123,7 +123,7 @@ private theorem horizonB_square (b : ℝ) : horizonB b ^ 2 = 1 / (1 + b ^ 2) := 
   have hn : 1 + b ^ 2 ≠ 0 := by positivity
   exact (eq_div_iff hn).2 (horizonB_square_mul b)
 
-/-- The coordinates of the thirteen shared-trace calculation in Proposition 6.11. -/
+/-- The coordinates of the thirteen shared-trace calculation in Proposition 6.11 of version 2. -/
 theorem horizonQuaternionicSector_traces (b d : ℝ) (hd : d ^ 2 = 1 / 2) :
     let q := horizonQuaternionicSector b d
     let n := 1 + b ^ 2

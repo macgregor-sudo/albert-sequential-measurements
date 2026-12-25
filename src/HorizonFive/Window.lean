@@ -4,17 +4,18 @@ module
 public import HorizonFive.Contraction
 public import ThreeAtomAndFourPoint
 
-/-! # Complex windows: Jordan expressions in three letters transfer (prop:three step)
+/-! # Complex subalgebras: Jordan expressions in three variables (prop:three step)
 
 The paper uses Proposition `prop:three` (three atoms lie in a complex subalgebra `W ≅ H₃(ℂ)`) in
-lem:cer:h5:refl(a) and in Step 2 of lem:cer:h5:seven: there, a Jordan polynomial in the letters of
-a three-element set is evaluated with `3 × 3` complex matrices of square one, so its Albert value
-is the image of its special value.  This file proves that step in Lean from
-`complexTripleContract_holds`:
+lem:cer:h5:refl(a) and in Step 2 of lem:cer:h5:seven (labels of the companion paper of version 2):
+there, a Jordan polynomial in three of the variables is evaluated with `3 × 3` complex matrices of
+square one, so its Albert value is the image of its special value.  This file proves that step in
+Lean from `complexTripleContract_holds`:
 
-* `window_eval`: in a complex window `W`, any Jordan expression in window elements is the image
+* `window_eval`: in a complex subalgebra `W` (`ComplexWindow`, given by its embedding of
+  `H₃(ℂ)`), any Jordan expression in elements of `W` is the image
   of the symmetrized-product (special) evaluation of the same expression in `M₃(ℂ)`;
-* `transfer_free_letter`: for any four atoms, if `F` does not involve the letter `x_j` and
+* `transfer_free_letter`: for any four atoms, if `F` does not involve the variable `x_j` and
   `σ̂(F) = 0`, then `ν̂(F) = 0`.
 
 (No degree bound is needed; this is the part of Step 2 that does not use Cohn's theorem.) -/
@@ -26,7 +27,7 @@ namespace AlbertSequential.HorizonFive
 
 open AlbertSequential AlbertSequential.NativeAnalysis
 
-/-- Evaluation only depends on the letters that occur. -/
+/-- Evaluation only depends on the variables that occur. -/
 theorem JTarget.eval_congr_free {E : Type*} [AddCommGroup E] [Module ℝ E] (T : JTarget E)
     {X : Type} (v v' : X → E) (j : X) (h : ∀ x, x ≠ j → v x = v' x) (F : JPoly X)
     (hF : F.FreeOf j) : T.eval v F = T.eval v' F := by
@@ -60,7 +61,8 @@ theorem specialTarget_eval_hom {A B : Type*} [Ring A] [Algebra ℝ A] [Ring B] [
     show φ ((specialTarget A).mul _ _) = (specialTarget B).mul _ _
     rw [specialTarget_mul, specialTarget_mul, map_smul, map_add, map_mul, map_mul, ha, hb]
 
-/-- Jordan expressions in window elements are images of their special evaluation in `M₃(ℂ)`. -/
+/-- Jordan expressions in elements of a complex subalgebra are images of their special evaluation in
+`M₃(ℂ)`. -/
 theorem window_eval (W : ComplexWindow) {X : Type} (Y : X → Hermitian3) (F : JPoly X) :
     ∃ Z : Hermitian3,
       (Z : ComplexMatrix3) = (specialTarget ComplexMatrix3).eval (fun x => (Y x : ComplexMatrix3)) F ∧
@@ -106,7 +108,7 @@ theorem transfer_free_letter (p : Test → Albert) (hp : ∀ i, IsAtom (p i)) (j
     (fun k => hp _)
   have hW' : ∀ k, ∃ x : Hermitian3, W.embedding x = p (j.succAbove k) := hW
   choose X hX using hW'
-  -- the window matrices of the atoms are idempotent
+  -- the matrices of the atoms in `W` are idempotent
   have hidem : ∀ k, (X k : ComplexMatrix3) * X k = X k := by
     intro k
     obtain ⟨Z, hZ⟩ := W.product_closed (X k) (X k)
@@ -119,7 +121,7 @@ theorem transfer_free_letter (p : Test → Albert) (hp : ∀ i, IsAtom (p i)) (j
       norm_num
     rw [← h3]
     exact hZ.symm
-  -- letter values
+  -- values of the variables
   let kOf : Test → Fin 3 := fun i => if h : i = j then 0 else Classical.choose (succAbove_surj j i h)
   have hkOf : ∀ i, i ≠ j → j.succAbove (kOf i) = i := by
     intro i hi

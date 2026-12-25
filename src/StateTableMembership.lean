@@ -4,8 +4,8 @@ module
 public import SelfAdjointFiniteModel
 public import CanonicalGramTables
 
-/-! Exact membership in the complete finite-real table set for the stated
-algebraic and self-adjoint state interfaces. No concrete R/C/H operator
+/-! Exact membership in the complete finite-real table set, for algebraic
+models and for states on self-adjoint elements. No concrete R/C/H operator
 instance is supplied by these abstract real-star-algebra corollaries. -/
 
 set_option autoImplicit false

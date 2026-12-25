@@ -4,17 +4,18 @@ module
 
 public import LengthSeven.GramTable.Rules
 
-/-! # Lemma A: the rule instances used, and the rule package `UsedRules`
+/-! # Lemma A (lem:cer:gram28): the rule instances used, and the list of rules `UsedRules`
 
 `usedInsts` lists every pattern rule instance used by the walk lemmas (generated from the
 derivations; (R3_0) is the separate field `r3`).  `UsedRules W τ` asks for these instances at
 every assignment `(x, y, z)` (an ordering of `B, C, D`) and for (R3_0).
 
-* `usedRules_of_gram28Rules`: the interface rule package `Gram28Rules` implies `UsedRules`
+* `usedRules_of_gram28Rules`: the list of rules `Gram28Rules` implies `UsedRules`
   (side conditions of each instance by `decide`, `usedInsts_ok`).
-* `usedRules_of_table`: a table on a word set `S` gives `UsedRules` as soon as the forcing words
-  of the used instances lie in `S` (for (R2) either sandwiched letter) and (P3) holds for the
-  orderings `BCD`, `CDB`, `DCB`; this is the finite-route form `lemmaA_on`. -/
+* `usedRules_of_table`: a table on a word set `S` gives `UsedRules` as soon as `S` contains
+  the words whose probabilities imply the used instances (for (R2) either choice of the letter that
+  appears twice) and those for (P3), the relation for a pair of orderings `(x,y,z)`, `(x,z,y)`, at
+  the orderings `BCD`, `CDB`, `DCB`; `lemmaA_on` uses this form. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -68,7 +69,7 @@ def usedInsts : List PatInst :=
   .r2 [] .X .Y .Z,
   .r2 [.X] .Y .A .Z]
 
-/-- The rule package consumed by the walk lemmas. -/
+/-- The rules used by the walk lemmas. -/
 structure UsedRules {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm V) (τ : TraceData) :
     Prop where
   inst : ∀ x y z : Letter, IsOrderingBCD x y z → ∀ π ∈ usedInsts, (π.toRule x y z).Holds W τ
@@ -92,7 +93,7 @@ theorem PatInst.holds_of_ok (h : Gram28Rules W τ) {x y z : Letter} (hxyz : IsOr
   | .delete u a n r, hok => h.delete _ _ _ _ (by simpa [PatInst.ok] using hok)
   | .chain u, hok => h.chain _ (by simpa [PatInst.ok] using hok)
 
-/-- The interface rule package implies the one consumed by the walk lemmas. -/
+/-- The rules `Gram28Rules` imply those used by the walk lemmas. -/
 theorem usedRules_of_gram28Rules (h : Gram28Rules W τ) : UsedRules W τ where
   inst x y z hxyz π hπ := PatInst.holds_of_ok h hxyz π (usedInsts_ok π hπ)
   r3 := h.r3
@@ -106,8 +107,8 @@ theorem PatInst.holds_of_covered {S : Set (Word Letter)} {f : Word Letter → �
   | .delete _ _ _ _, hc => RuleInstance.holds_of_table hrep hT _ trivial hc
   | .chain _, hc => RuleInstance.holds_of_table hrep hT _ trivial hc
 
-/-- Finite-route form: the table on `S`, coverage of the used forcing words and (P3) for the
-orderings `BCD`, `CDB`, `DCB` give the rule package. -/
+/-- The table on `S` gives `UsedRules` when `S` contains the words that imply the used instances
+and those for (P3) at the orderings `BCD`, `CDB`, `DCB`. -/
 theorem usedRules_of_table {S : Set (Word Letter)} {f : Word Letter → ℝ}
     (hrep : W.Reproduces S f) (hT : TableValues τ f)
     (hcov : ∀ x y z : Letter, IsOrderingBCD x y z → ∀ π ∈ usedInsts, π.Covered S x y z)

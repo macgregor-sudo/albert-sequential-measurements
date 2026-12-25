@@ -18,8 +18,8 @@ theorem wordMap_eq_chronologicalState (F : I → E →ₗ[ℝ] E) (w : List I) (
   | nil => rfl
   | cons _ _ ih => exact ih _
 
-/-- Six hybrid replacements suffice. The final press has the same trace for the two
-instruments. No normalization of a zero-mass history is used. -/
+/-- Six replacements, one test at a time, suffice. The final press has the same trace for the two
+instruments. No normalization of a history of trace zero is used. -/
 theorem exists_disturbance {C : Set E} (τ : E →ₗ[ℝ] ℝ)
     (hn : ∀ x ∈ C, 0 ≤ τ x) (hz : ∀ x ∈ C, τ x = 0 → x = 0)
     (hnorm : ∀ x ∈ C, ∀ t : ℝ, 0 ≤ t → t • x ∈ C)
@@ -90,7 +90,7 @@ theorem word_trace_bounds {C : Set E} (τ : E →ₗ[ℝ] ℝ) (hn : ∀ x ∈ C
     obtain ⟨ha,hb⟩ := ih (hp q x hx)
     exact ⟨ha,hb.trans (hd q x hx)⟩
 
-/-- Two equal trace masses in a Jordan decomposition give the sharp factor 1/2
+/-- Two parts of equal trace in a Jordan decomposition give the sharp factor 1/2
 for the distinguishability of a trace-zero increment. -/
 theorem word_trace_zero_half_bound {C : Set E} (τ : E →ₗ[ℝ] ℝ)
     (hn : ∀ x ∈ C, 0 ≤ τ x) (F : I → E →ₗ[ℝ] E) (hp : ∀ q x, x ∈ C → F q x ∈ C)

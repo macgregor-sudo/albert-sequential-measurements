@@ -197,8 +197,8 @@ private theorem generated_not_primitive_of_split {I : Type*} (m : I → Space) (
   · exact ha0 (congrArg Subtype.val hzero)
   · exact hb0 (congrArg Subtype.val hzero)
 
-/-- The two signs of every paired atom test are nonprimitive in the actual
-generated carrier if the menu generates both full factors. -/
+/-- The two outcomes of every paired atom test are nonprimitive in the actual
+generated subalgebra if the tests generate both full factors. -/
 theorem paired_test_not_BPrimitive {I : Type*} (p q : I → Albert)
     (hp : ∀ i, IsAtom (p i)) (hq : ∀ i, IsAtom (q i))
     (hg : product.GeneratesMenu (pair p q)) (i : I) :
@@ -263,7 +263,7 @@ theorem mix_all_words {I : Type*} (p q : I → Albert) (weight : ℝ) (ρ σ : A
 universe u
 
 /-- The paired Albert table is an actual direct-sum density table. Each original
-generating table is outside class (I). No membership conclusion for the mixture
+generating table is outside the complex case of class (I). No membership conclusion for the mixture
 follows from these statements. -/
 theorem paired_albert_mixture {n : ℕ} (p q : Fin n → Albert)
     (hp : ∀ i, IsAtom (p i)) (hq : ∀ i, IsAtom (q i))

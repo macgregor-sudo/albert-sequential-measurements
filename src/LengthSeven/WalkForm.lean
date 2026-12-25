@@ -5,13 +5,16 @@ public import LengthSeven.Basic
 
 /-! # The walk form
 
-The carrier of Lemma A (paper hypothesis (H) of core `sec:cer`, with "real Hilbert space"
-weakened to a real module with a symmetric positive semidefinite bilinear form):
+The space in which Lemma A, that is Lemma 5.7 of the paper (`lem:cer:gram28`), is proved.
+It is the space of hypothesis (H) of the paper (`sec:cer`) with "real Hilbert space" weakened
+to a real module with a symmetric positive semidefinite bilinear form, and without the matching of
+probabilities, which is a separate hypothesis:
 four form-self-adjoint idempotents `P A, …, P D` and a vector `ξ` with
-`⟨ξ, ξ⟩ = 1`, `P A ξ = ξ`.  No completion, GNS construction or definiteness is
+`⟨ξ, ξ⟩ = 1`, `P A ξ = ξ`.  A walk form is the paper's walk space with a semidefinite form.
+No completion, GNS construction or definiteness is
 used.  Because the form is only semidefinite, the paper's vector identities are
 stated as `Eqv` (equality after pairing with every vector); every use in the
-paper pairs them with a path vector, so nothing is lost.
+paper pairs them with a history vector, so nothing is lost.
 
 Conventions.
 * `op (i, true) = P i`, `op (i, false) = 1 − P i` ("no").
@@ -106,7 +109,7 @@ end Eqv
 theorem eqv_zero_of_null {z : V} (hz : W.form z z = 0) : W.Eqv z 0 :=
   fun y => by rw [W.null_pair z hz y]; simp
 
-/-! ## Outcome operators and path vectors -/
+/-! ## Outcome operators and history vectors -/
 
 /-- Outcome operator: `P i` for yes, `1 − P i` for no. -/
 def op (a : Outcome Letter) : V →ₗ[ℝ] V :=
@@ -185,10 +188,10 @@ theorem Eqv.map_seqL {x y : V} (u : Word Letter) (h : W.Eqv x y) :
 
 end
 
-/-- Path vector of an outcome word, `P_{u_k} ⋯ P_{u_1} ξ` (no-outcomes as `1 − P`). -/
+/-- History vector of an outcome word, `P_{u_k} ⋯ P_{u_1} ξ` (no-outcomes as `1 − P`). -/
 def vec (u : Word Letter) : V := W.seqL u W.ξ
 
-/-- Path vector `[u] = P_{u_k} ⋯ P_{u_1} ξ` of a letter word (all outcomes yes). -/
+/-- History vector `[u] = P_{u_k} ⋯ P_{u_1} ξ` of a letter word (all outcomes yes). -/
 def pathVec (u : List Letter) : V := W.vec (yesWord u)
 
 /-- Square of a vector. -/
@@ -222,13 +225,13 @@ theorem vec_merge (u : Word Letter) (a : Outcome Letter) (v : Word Letter) :
   rw [vec_append, vec_append, seqL_cons, seqL_cons]
   simp only [LinearMap.comp_apply, W.op_idem]
 
-/-- A yes immediately followed by a no on the same test kills the path vector. -/
+/-- A yes immediately followed by a no on the same test kills the history vector. -/
 theorem vec_yes_no (u : Word Letter) (i : Letter) (v : Word Letter) :
     W.vec (u ++ (i, true) :: (i, false) :: v) = 0 := by
   rw [vec_append, seqL_cons_apply, seqL_cons_apply, op_yes_apply, op_no_apply, W.idem, sub_self,
     map_zero]
 
-/-- A no immediately followed by a yes on the same test kills the path vector. -/
+/-- A no immediately followed by a yes on the same test kills the history vector. -/
 theorem vec_no_yes (u : Word Letter) (i : Letter) (v : Word Letter) :
     W.vec (u ++ (i, false) :: (i, true) :: v) = 0 := by
   rw [vec_append, seqL_cons_apply, seqL_cons_apply, op_no_apply, op_yes_apply, map_sub, W.idem,
@@ -271,7 +274,7 @@ def L (w : List Letter) : ℝ := W.form W.ξ (W.prodL w W.ξ)
 theorem pathVec_eq (u : List Letter) : W.pathVec u = W.prodL u.reverse W.ξ := by
   simp only [pathVec, vec, seqL_yesWord]
 
-/-- eq:cer:walkrule: `⟨[u], [v]⟩ = L(u v̄)`. -/
+/-- eq:cer:walkrule: `⟨[u], [v]⟩ = L(u v^rev)`. -/
 theorem form_pathVec (u v : List Letter) :
     W.form (W.pathVec u) (W.pathVec v) = W.L (u ++ v.reverse) := by
   rw [pathVec_eq, pathVec_eq, prodL_adjoint, List.reverse_reverse, L, prodL_append]
@@ -336,12 +339,12 @@ theorem L_canon (w : List Letter) : W.L (canon w) = W.L w := by
   · rw [L_stripTrail, L_stripLead, L_mergeAdj]
   · rw [L_reverse, L_stripTrail, L_stripLead, L_mergeAdj]
 
-/-- Entries of a path-vector Gram matrix by computable normalisation. -/
+/-- Entries of a Gram matrix of history vectors by computable normalization. -/
 theorem form_pathVec_canon (u v : List Letter) :
     W.form (W.pathVec u) (W.pathVec v) = W.L (canon (u ++ v.reverse)) := by
   rw [form_pathVec, L_canon]
 
-/-! ## Polarisation (the identity behind Lemma D) -/
+/-! ## Polarization (the identity behind the deletion rule of `TableRules`, "Lemma D") -/
 
 /-- `2⟨X P_a J, X J⟩ = ‖X P_a J‖² + ‖X J‖² − ‖X (1 − P_a) J‖²` with `J = vec s`,
 `X = seqL r`. -/
@@ -372,8 +375,8 @@ theorem form_seqL_dropLast (v : Word Letter) (η : V) :
       W.op_selfAdj, W.op_selfAdj, W.op_idem]
 
 /-- The three-word purity residual.  With `η = vec (t ++ [q])` and
-`z = vec (t ++ [q] ++ v ++ v̄ ++ [q]) − c • η`,
-`‖z‖² = ‖[t,q,v,v̄,q]‖² − 2c ‖[t,q,v]‖² + c² ‖[t,q]‖²`. -/
+`z = vec (t ++ [q] ++ v ++ v̌ ++ [q]) − c • η`,
+`‖z‖² = ‖[t,q,v,v̌,q]‖² − 2c ‖[t,q,v]‖² + c² ‖[t,q]‖²`. -/
 theorem purity_residual (t : Word Letter) (q : Outcome Letter) (v : Word Letter) (c : ℝ) :
     W.normSq (W.vec (t ++ [q] ++ v ++ purityMirror v ++ [q]) - c • W.vec (t ++ [q])) =
       W.normSq (W.vec (t ++ [q] ++ v ++ purityMirror v ++ [q]))

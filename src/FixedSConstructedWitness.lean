@@ -5,9 +5,9 @@ public import FixedSNativeLeaves
 public import FixedSCornerDiscriminants
 public import FixedSSumBounds
 
-/-! The explicit fixed-S separating functional built by the constructor. This is a
-proved eleven-letter upper bound for the literal constructor, with all-state
-native margin. It is not identified with any array or word count of the paper. -/
+/-! The explicit fixed-S separating functional built from the literal constructed list. Its words
+are proved to have length at most eleven, and its margin on the Albert side holds for all states.
+It is not identified with any array or word count of the paper. -/
 @[expose] public section
 set_option autoImplicit false
 noncomputable section
@@ -71,7 +71,7 @@ theorem fixedSConstructedWitness_native_le (ρ : Albert) (hρ : IsDensity ρ) :
   exact h
 
 /-- A uniform finite-table error lower bound using the actual merged coefficient
-norm of this literal witness. No numerical norm or optimality claim is made. -/
+norm of this literal separating functional. No numerical norm or optimality claim is made. -/
 theorem fixedSConstructedWitness_forces_error
     {A : Type*} [Ring A] [StarRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]

@@ -15,7 +15,7 @@ namespace AlbertSequential.AppF
 open scoped Matrix
 universe u
 
-/-- Validity on all three actual Class-I Hilbert table classes in a fixed, arbitrary universe. -/
+/-- Validity on all three actual class (I) Hilbert table classes in a fixed, arbitrary universe. -/
 def IsClassIProjectiveEquality {n : ℕ} (c : Word (Fin n) →₀ ℝ) : Prop :=
   ∀ f : Word (Fin n) → ℝ,
     (f ∈ hilbertProjectiveTables.{u} ℝ n ∨ f ∈ hilbertProjectiveTables.{u} ℂ n ∨
@@ -74,8 +74,8 @@ private theorem finiteVectorReadout_positive {N : ℕ} (v : Fin N → ℝ) (X : 
   rw [hstar, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
   exact Finset.sum_nonneg fun i _ => mul_self_nonneg ((X *ᵥ v) i)
 
-/-- Every finite real vector-state table occurs in the finite Class-I real class in any
-chosen carrier universe. Reindexing is a star-algebra equivalence. -/
+/-- Every finite real vector-state table occurs in the finite real part of class (I), for
+Hilbert spaces in any chosen Lean universe. Reindexing is a star-algebra equivalence. -/
 theorem finiteRealVectorTable_mem {n N : ℕ} (p : Fin n → Matrix (Fin N) (Fin N) ℝ)
     (hp : ∀ i, (p i)ᵀ = p i ∧ p i * p i = p i)
     (v : Fin N → ℝ) (hv : dotProduct v v = 1) :
@@ -137,8 +137,8 @@ theorem freeProductZero_implies_classIEquality {n : ℕ} {c : Word (Fin n) →�
   · obtain ⟨H, _, _, _, S, M, he⟩ := hf
     simpa only [← he] using algebraic_wordSum_eq_zero_of_freeProductZero M.toAlgebraic c hc
 
-/-- Proposition 6.17(a), for actual real, complex and quaternionic Class-I models in
-any carrier universe. Testing finite real vector states is sufficient. -/
+/-- Proposition 6.17(a) of version 2, for actual real, complex and quaternionic models in class (I)
+on Hilbert spaces in any Lean universe. Testing finite real vector states is sufficient. -/
 theorem classIEquality_iff_finiteRealVectorStates {n : ℕ} (c : Word (Fin n) →₀ ℝ) :
     IsClassIProjectiveEquality.{u} c ↔ IsProjectiveEquality c := by
   constructor
@@ -153,8 +153,8 @@ theorem classIEquality_iff_freeProductZero {n : ℕ} (c : Word (Fin n) →₀ �
     IsClassIProjectiveEquality.{u} c ↔ freeProductImage c = 0 :=
   (classIEquality_iff_finiteRealVectorStates c).trans (isProjectiveEquality_iff_freeProductZero c)
 
-/-- Proposition 6.17(d), for a genuine finite-support equality at all Class-I models
-in any carrier universe. -/
+/-- Proposition 6.17(d) of version 2, for a genuine finite-support equality at all class (I)
+models on Hilbert spaces in any Lean universe. -/
 theorem classIEquality_native_le_six (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) (c : Word (Fin 4) →₀ ℝ)
     (hlen : ∀ w ∈ c.support, w.length ≤ 6) (hc : IsClassIProjectiveEquality.{u} c) :

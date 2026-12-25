@@ -101,7 +101,7 @@ theorem measurable_sortedSpectrumAtCoords_on_region (Ω : Set (Fin 3 → ℝ)) (
   exact measurable_subtype_coe (measurableSet_spectralFlagCoordinateRegion (Ω ∩ t) (hΩ.inter ht)
     (fun c hc => hOrder c hc.1))
 
-/-- No change to the spectrum function is needed for a measure carried by the simple region. -/
+/-- The ordered spectrum is almost everywhere measurable for a measure carried by this region. -/
 theorem aemeasurable_sortedSpectrumAtCoords_of_ae_mem (Ω : Set (Fin 3 → ℝ)) (hΩ : MeasurableSet Ω)
     (hOrder : ∀ c ∈ Ω, StrictAnti c) (μ : Measure (Fin 9 → ℝ))
     (hμ : ∀ᵐ x ∂μ, x ∈ spectralFlagCoordinateRegion Ω) : AEMeasurable sortedSpectrumAtCoords μ := by

@@ -20,8 +20,8 @@ open scoped Topology
 
 variable {I : Type*}
 
-/-- A generating atomic menu admits 27 actual word readouts which linearly determine the
-entire native operator. -/
+/-- A family of atoms that generates the Albert algebra has 27 actual words whose probabilities
+linearly determine the entire native operator. -/
 theorem exists_native_word_coordinates (p : I → Albert) (hp : ∀ i, IsAtom (p i))
     (hg : GeneratesAlbert p) :
     ∃ w : Fin 27 → Word I, ∃ e : Albert ≃ₗ[ℝ] (Fin 27 → ℝ),
@@ -76,7 +76,7 @@ local instance : IsTopologicalAddGroup Albert :=
 local instance : ContinuousSMul ℝ Albert :=
   inferInstanceAs (ContinuousSMul ℝ ((Fin 3 → ℝ) × (Fin 3 → Octonion)))
 
-/-- Convergence of matching physical preparations in trace norm implies convergence of their
+/-- Convergence of matching Hilbert-space preparations in trace norm implies convergence of their
 native representatives, by the finite actual word coordinates. -/
 theorem native_representative_tendsto_of_traceNorm {E : Type*} [AddCommGroup E] [Module ℝ E]
     (p : I → Albert) (w : Fin 27 → Word I) (e : Albert ≃ₗ[ℝ] (Fin 27 → ℝ))

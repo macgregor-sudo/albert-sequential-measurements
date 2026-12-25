@@ -6,7 +6,7 @@ public import DefaultChoiModel
 
 /-! Ordinary finite matrix complete positivity, proved by all finite ancillas.
 This explicit coordinate definition avoids importing a broader C*-algebra
-framework or assuming the Choi theorem as an uninterpreted interface.
+framework or assuming the Choi theorem without proof.
 -/
 @[expose] public section
 noncomputable section

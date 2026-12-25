@@ -5,10 +5,12 @@ module
 public import LengthSeven.ComparisonForm.GaugeAC
 public import LengthSeven.ComparisonForm.Defs
 
-/-! # Table-model identity, part 3 (frames A, C): the entries
+/-! # Comparison-form identity (lem:cer:tablemodel), part 3 (components A, C): the entries
 
-`tm_i_j`: Lemma A's table entry `gram28 τ i j` equals Lemma B's model value
-`𝒬(û(w_i), û(w_j))` at the parameters of the traces, for `o_AB o_AC o_AD ≠ 0`. -/
+`tm_i_j`: the Gram entry `gram28 τ i j` of Lemma A (lem:cer:gram28) equals the value
+`𝒬(û(w_i), û(w_j))` of the comparison form of Lemma B (lem:cer:negative) at the parameters of the
+traces, for `o_AB o_AC o_AD ≠ 0`. The component of a word is its last
+letter (`A` for the empty word). -/
 
 @[expose] public section
 

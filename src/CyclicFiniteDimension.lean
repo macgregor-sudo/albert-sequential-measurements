@@ -79,7 +79,7 @@ local instance : Module ℝ (HilbertOperatorAlgebra 𝕜 H) :=
 omit [CompleteSpace H] in
 theorem hilbertOperatorAlgebra_finiteReal : FiniteDimensional ℝ (HilbertOperatorAlgebra 𝕜 H) := by
   -- Native basis coordinates give a real-linear injection without installing
-  -- a second scalar-module instance on the real operator carrier.
+  -- a second scalar-module instance on the real space of operators.
   let b := Module.finBasis 𝕜 H
   let F : HilbertOperatorAlgebra 𝕜 H →ₗ[ℝ]
       (Fin (Module.finrank 𝕜 H) × Fin (Module.finrank 𝕜 H) → 𝕜) :=

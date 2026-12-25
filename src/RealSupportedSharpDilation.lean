@@ -101,7 +101,7 @@ theorem exists_real_supported_sharpDilation {d : ℕ} {X : Type*}
   intro u Y hY
   exact hsupport x Y hY
 
-/-- All three clauses concern this ONE chosen dilation. No nonzero-effect or
+/-- All three clauses concern this one chosen dilation. No nonzero-effect or
 finite-setting assumption is used to select it. -/
 theorem exists_same_choice_sharpDilation {d : ℕ} {X : Type*}
     (r : BinaryKrausRealization d X) :

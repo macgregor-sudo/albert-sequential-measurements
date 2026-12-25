@@ -14,7 +14,7 @@ has length at most seven, so `Bridge.seven_steps_bridge` (at universe `0`) exclu
 complex and quaternionic representations. Nothing below seven belongs to it: the ℂ¹² model of
 `Bridge.six_step_model_bridge` reproduces every word of length at most six, hence at most `L`.
 (The development states the same fact as `MatchingModels.LMinSeven.lMin_e3_eq_seven` for its own
-model classes; it is not used here.)
+kinds of model; it is not used here.)
 -/
 
 @[expose] public section

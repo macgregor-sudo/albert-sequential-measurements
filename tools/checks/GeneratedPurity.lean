@@ -17,7 +17,8 @@ variable {I E A : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
 local notation "hfr" => P.formallyReal_of_associative_inner hinner
 local notation "τ" => P.canonicalTraceOfFormallyReal hfr
 
-/-- The negative outcome is primitive in the actual generated carrier.
+/-- If the no outcome is primitive in the generated subalgebra, the purity operator of a model
+with the three listed word probabilities annihilates the history vector.
 No ambient primitivity or nonzero history premise is used. -/
 example (hp : ∀ i, P.product (p i) (p i) = p i) (i : I) (v t : Word I) (ρ : E)
     (hq : (P.generatedMenuProduct p).IsPrimitive (P.generatedMenuOutcome p (i,false)))

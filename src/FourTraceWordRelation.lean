@@ -9,12 +9,13 @@ noncomputable section
 namespace AlbertSequential
 open NativeAnalysis
 
-/-- Conditional word values read from an arbitrary mixed-state table. -/
+/-- Conditional word probabilities read from an arbitrary table for the maximally mixed state. -/
 def conditionalFour (f : Word (Fin 4) → ℝ) (i : Fin 4) (w : Word (Fin 4)) : ℝ :=
   3 * f ((i,true)::w)
 
 /-- The quadratic trace relation holds on every table agreeing with the
-mixed Albert table through length four, including nontracial representations. -/
+Albert word probabilities from the maximally mixed state through length four,
+including nontracial representations. -/
 theorem matching_four_words_trace_relation (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (f : Word (Fin 4) → ℝ) (hm : ∀ w : Word (Fin 4), w.length ≤ 4 →
       f w = nativeWordProbability p ((1 / 3 : ℝ) • albertUnit) w) :

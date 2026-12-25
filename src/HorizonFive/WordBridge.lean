@@ -5,21 +5,26 @@ public import HorizonFive.JordanPoly
 
 /-! # From words to operator words (companion `app:cert:h5`, "From words to symbols", first half)
 
+In this file "the paper", and the labels beginning lem:cer:h5 and eq:cer:h5, refer to the
+companion paper of version 2.
+
 For a word `w = (q_1, …, q_k)` the paper writes `f(w) = U_{q_1} ⋯ U_{q_k} 1` (first measurement
-outermost) and `q = (1 ± x)/2` in the symmetry letters.  Here:
+outermost) and `q = (1 ± x)/2`, with a variable `x` for each symmetry.  Here:
 
 * `wordPoly w` is that Jordan expression; its special value is the Lüders effect
   `wordOperator P w` (`specialEval_wordPoly`) and its Albert value is
   `nativeWordEffect p w` (`albertEval_wordPoly`);
 * `expand w` is the expansion `U_{(e±s)/2} = (id ± A_s + C_s)/4` of every factor, a combination
   of operator words `X_1 ⋯ X_m 1`, `X_t ∈ {A_{x_i}, C_{x_i}}`, `m ≤ |w|`; it has the same value as
-  `wordPoly w` in every unital commutative target in which the letters are symmetries
+  `wordPoly w` in every unital commutative target in which the variables are symmetries
   (`eval_wordPoly_eq_expand`), in particular in both targets.
 
-Consequently (`horizonFive_of_operatorTransfer`) the horizon-five clause follows from the kernel
+Consequently (`horizonFive_of_operatorTransfer`) `HorizonFiveClause`, the statement for words of
+length at most five, follows from the kernel
 inclusion for combinations of operator words with at most five operators,
 `OperatorWordTransfer5`.  The paper then shortens these operator words to canonical symbols by
-(eq:cer:h5:canon); that step and the kernel inclusion for symbols are in `HorizonFive.Lemmas`. -/
+(eq:cer:h5:canon); that step and the statement of the kernel inclusion for symbols are in
+`HorizonFive.Symbols`. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -28,7 +33,7 @@ namespace AlbertSequential.HorizonFive
 
 open AlbertSequential AlbertSequential.NativeAnalysis
 
-/-- The letter `q = (1 + x_i)/2` (yes) or `(1 - x_i)/2` (no) of an outcome. -/
+/-- The expression `q = (1 + x_i)/2` (yes) or `(1 - x_i)/2` (no) of an outcome. -/
 def outcomeLetter : Outcome Test → JPoly Test
   | (i, true) => .smul (1 / 2) (.add .one (.var i))
   | (i, false) => .smul (1 / 2) (.add .one (.smul (-1) (.var i)))
@@ -191,7 +196,8 @@ theorem eval_opPoly_C (v : Test → E) (i : Test) (l : List Op) :
   change T.eval v (JPoly.U _ _) = _
   rw [T.eval_U]; rfl
 
-/-- The expansion has the same value as the word, whenever the letters are symmetries. -/
+/-- The expansion has the same value as the word, whenever the variables take symmetries as
+values. -/
 theorem eval_wordPoly_eq_expand (v : Test → E) (hv : ∀ i, T.mul (v i) (v i) = T.one)
     (w : Word Test) :
     T.eval v (wordPoly w) = T.evalOps v (expand w) := by
@@ -277,7 +283,8 @@ theorem expandC_mem_supported (c : WordCombination) (hc : SupportedWithin c 5) :
     have := hc w hw
     simp only [Set.mem_ofPred_eq]; omega) (expand_mem_supported w)
 
-/-- **Reduction proved**: the horizon-five clause follows from the operator-word kernel inclusion. -/
+/-- **Reduction proved**: `HorizonFiveEffectClause`, the effect form of the statement for words
+of length at most five, follows from the operator-word kernel inclusion. -/
 theorem horizonFiveEffect_of_operatorTransfer (h : OperatorWordTransfer5) :
     HorizonFiveEffectClause := by
   intro p hp c hc hE

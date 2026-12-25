@@ -8,10 +8,11 @@ public import FiniteCornerWitness
 
 /-! # Generic eleven-step corner data, scalar conditions, discriminant, and native leaves
 
-Generalizes the fixed-S constructor infrastructure (`FixedSCornerScalars`,
+Generalizes the constructions for the quadruple `fixedS` (`FixedSCornerScalars`,
 `FixedSCornerConditions`, `FixedSCornerDiscriminants`, `FixedSNativeLeaves`,
 `FixedSConstructedWitness`) to arbitrary four atoms `p : Fin 4 → Albert` with
-`∀ i, IsAtom (p i)` and `0 < fourPointInvariant p`.
+`∀ i, IsAtom (p i)` and `0 < fourPointInvariant p`. The discriminant is the four-point
+invariant divided by the product of the six overlaps (`atomCorner_discriminant_eq`).
 
 Public exports (`AlbertSequential.BlockB`):
 - Permutation symmetry & overlap bounds: `fourPointInvariant_swapBase_eq`,
@@ -20,7 +21,7 @@ Public exports (`AlbertSequential.BlockB`):
 - Base-0 corner data and scalar access: `atomCornerData`, `atomCornerScalar`,
   `atomCorner_conditions`, `atomCorner_discriminant_eq`, `atomCorner_discriminant_pos`,
   `atomCorner_discriminant_swapBase`;
-- Native leaf vanishing & telescope witnesses: `atomCorner_leaf_native_zero`,
+- Native leaf vanishing & separating functionals: `atomCorner_leaf_native_zero`,
   `atomCorner_constructor_native_zero`, `atomCorner_combined_leaves_native_zero`,
   `atomCornerSingleBaseWitness*`, `atomCornerWitness*`. -/
 
@@ -35,7 +36,7 @@ open AlbertSequential.NativeAnalysis
 open AlbertSequential.ConstructorCalibration
 open scoped BigOperators
 
-/- Lean 4.36 / Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in this non-module file
+/- Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in a non-module file (not this one)
 defeq checks of `0 < fourPointInvariant p` would evaluate the invariant. No proof here needs its body. -/
 attribute [local irreducible] fourPointInvariant
 
@@ -444,7 +445,7 @@ end NativeLeaves
 
 section Witnesses
 
-/-- Single-base (base `0`) explicit residual-telescope separator for arbitrary four atoms `p`. -/
+/-- Single-base (base `0`) explicit separating functional for arbitrary four atoms `p`. -/
 def atomCornerSingleBaseWitness (p : Fin 4 → Albert) (m : ℝ) : FiniteRealWordFunctional 4 :=
   constructiveResidualSeparator
     (cornerBaseFunctional (atomCornerData p))
@@ -478,7 +479,7 @@ theorem atomCornerSingleBaseWitness_native_le
   · rw [cornerBaseFunctional_evaluate]
     exact hmargin
 
-/-- Four-base combined residual-telescope witness for arbitrary four atoms `p`,
+/-- Four-base combined separating functional for arbitrary four atoms `p`,
 obtained by relabelling base `0` at `p ∘ Equiv.swap 0 j` back along `Equiv.swap 0 j`. -/
 def atomCornerWitness (p : Fin 4 → Albert) (m : ℝ) : FiniteRealWordFunctional 4 :=
   combinedCornerWitness

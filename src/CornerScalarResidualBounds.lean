@@ -4,7 +4,7 @@ module
 public import CornerScalarResiduals
 
 /-! Structural eleven-letter bounds for the literal scalar residual lists.
-No hypothesis supplies their horizons, ranks or prescribed word census. -/
+No hypothesis supplies their word lengths, ranks or a count of the words. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

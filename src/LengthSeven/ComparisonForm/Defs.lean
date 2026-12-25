@@ -4,14 +4,15 @@ module
 public import LengthSeven.ComparisonForm.Amps
 public import LengthSeven.GramTable.Main
 
-/-! # Table-model identity: the trace dictionary and the word-list bridge
+/-! # Comparison-form identity (lem:cer:tablemodel): the trace dictionary and the word-list bridge
 
-* `toTraces τ`: the interface's `TraceData` (ω by middle letter, `om 1 = ω_B`, …) read as Lemma B's
-  `Traces` (`t_1, t_2, t_3` double pairings); `t_1 = (ω_C + ω_D)/2 = dpair 2 3`, etc., so that
-  Lemma B's `ω_r = t_1 + t_2 + t_3 - 2 t_r` is `om r` (`toTraces_ω1/2/3`).
+* `toTraces τ`: `TraceData` (ω by middle letter, `om 1 = ω_B`, …) read as the `Traces` of Lemma B
+  (lem:cer:negative), with `t_1, t_2, t_3` the double-pair traces;
+  `t_1 = (ω_C + ω_D)/2 = dpair 2 3`, etc., so that Lemma B's `ω_r = t_1 + t_2 + t_3 - 2 t_r` is
+  `om r` (`toTraces_ω1/2/3`).
 * `toParams_toTraces`: Lemma B's comparison parameters at `toTraces τ` are `paramsN` at
   `n_x = o_Ax⁻¹` and `ω = om`.
-* `word28_bridge`: Lemma B's `word28` (flattened `wordFI`) is the interface's `word28`.
+* `word28_bridge`: Lemma B's `word28` (flattened `wordFI`) is the `word28` of `Basic`.
 -/
 
 @[expose] public section
@@ -20,7 +21,7 @@ namespace AlbertSequential.LengthSeven.TableModel
 
 open AlbertSequential AlbertSequential.LengthSeven
 
-/-- The interface trace data as Lemma B's thirteen traces. -/
+/-- A `TraceData` as Lemma B's thirteen traces. -/
 noncomputable def toTraces (τ : TraceData) : LemmaB.Traces where
   oAB := τ.o 0 1
   oAC := τ.o 0 2
@@ -52,7 +53,7 @@ theorem toParams_toTraces (τ : TraceData) :
   rw [LemmaB.TableModel.toParams_eq, toTraces_ω1, toTraces_ω2, toTraces_ω3]
   rfl
 
-/-- Lemma B's word list is the interface's (same order, chronological lists, `A = 0`). -/
+/-- Lemma B's word list is that of `Basic` (same order, chronological lists, `A = 0`). -/
 theorem word28_bridge : ∀ k : Fin 28, LemmaB.word28 k = word28 k := by decide
 
 end AlbertSequential.LengthSeven.TableModel

@@ -9,7 +9,7 @@ import Assembly.ElevenConclusion
 /-! # Route data for S, ordered pairs 81 .. 161 of the certificate vector
 
 Each `eS_n` is the defect decomposition of `⟨[u_i],[u_j]⟩` for the n-th ordered pair `(i, j)`,
-along the printed derivation of lem:cer:gram7; `eS_n_ok` is checked by the kernel. -/
+along the derivation of lem:cer:gram7 of version 2; `eS_n_ok` is checked by the kernel. -/
 
 set_option autoImplicit false
 set_option maxRecDepth 100000

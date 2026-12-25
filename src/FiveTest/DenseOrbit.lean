@@ -67,7 +67,7 @@ local instance : NormedSpace ℝ Albert := inferInstanceAs (NormedSpace ℝ ((Fi
 local instance : FiniteDimensional ℝ Albert := recoveredCoordinateEquiv.symm.finiteDimensional
 
 /-- A dense range of finite reflection words gives four actual finite orbit
-labels with positive invariant, from just one seed in the generating menu. -/
+labels with positive invariant, from just one seed in the generating family. -/
 theorem exists_positive_reflection_quad_of_dense {I : Type*} (p : I → Albert) (hp : ∀ i, IsAtom (p i))
     (i : I) (hd : DenseRange (X := AlbertAutomorphismGroup) (fun w : List I =>
       (nativeAutoToCompactAuto (nativeReflectionWordAutomorphism p hp w) : AlbertAutomorphismGroup))) :

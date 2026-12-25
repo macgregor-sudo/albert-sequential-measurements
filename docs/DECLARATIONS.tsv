@@ -1,165 +1,165 @@
 paper	statement	cited name	Lean name	module
-core-v3	2.1. Support	quadraticSupport_of_canonicalTrace_pairing_zero	AlbertSequential.UnitalJordanProduct.quadraticSupport_of_canonicalTrace_pairing_zero	CanonicalSupport
-core-v3	2.2. Ideal test	IsIdealTest	AlbertSequential.PositiveInstruments.IsIdealTest	IdealTestFoundations
-core-v3	2.2. Ideal test	IsIdealTest	AlbertSequential.CanonicalInstruments.IsIdealTest	CanonicalIdealInstruments
-core-v3	2.2. Ideal test	IsIdealTest	AlbertSequential.HilbertTrace.RealInstrument.IsIdealTest	HilbertTraceRealInstrument
-core-v3	2.2. Ideal test	IsIdealTest	AlbertSequential.HilbertTrace.ComplexInstrument.IsIdealTest	HilbertTraceComplexInstrument
-core-v3	2.2. Ideal test	IsIdealTest	AlbertSequential.HilbertTrace.QuaternionicInstrument.IsIdealTest	HilbertTraceQuaternionicInstrument
-core-v3	2.3. Ideal tests are Lüders instruments	idealTest_iff_quadraticRepresentation	AlbertSequential.CanonicalInstruments.idealTest_iff_quadraticRepresentation	CanonicalIdealInstruments
-core-v3	2.3. Ideal tests are Lüders instruments	measuredEffect_of_quadraticRepresentation	AlbertSequential.CanonicalInstruments.measuredEffect_of_quadraticRepresentation	CanonicalIdealInstruments
-core-v3	2.3. Ideal tests are Lüders instruments	idealTest_iff_projection	AlbertSequential.HilbertTrace.ComplexInstrument.idealTest_iff_projection	HilbertTraceComplexIdeal
-core-v3	2.3. Ideal tests are Lüders instruments	idealTest_iff_projection	AlbertSequential.HilbertTrace.QuaternionicInstrument.idealTest_iff_projection	HilbertTraceQuaternionicIdeal
-core-v3	2.3. Ideal tests are Lüders instruments	idealTest_iff_projection	AlbertSequential.HilbertTrace.RealInstrument.idealTest_iff_projection	HilbertTraceRealIdeal
-core-v3	2.4. Sequential projective representation; class (I)	HilbertProjectiveData	AlbertSequential.HilbertProjectiveData	HilbertProjectiveData
-core-v3	2.4. Sequential projective representation; class (I)	QuaternionicProjectiveData	AlbertSequential.QuaternionicProjectiveData	QuaternionicProjectiveData
-core-v3	2.4. Sequential projective representation; class (I)	AlgebraicProjectiveData	AlbertSequential.AlgebraicProjectiveData	Interfaces.WordsAndCertificates
-core-v3	2.4. Sequential projective representation; class (I)	ProjectiveRepresentation	AlbertChallenge.ProjectiveRepresentation	ChallengeDefs
-core-v3	2.4. Sequential projective representation; class (I)	QuaternionicRepresentation	AlbertChallenge.QuaternionicRepresentation	ChallengeDefs
-core-v3	2.4. Sequential projective representation; class (I)	ofProjectiveRepresentation_probability	AlbertChallenge.Bridge.ofProjectiveRepresentation_probability	Bridge.Models
-core-v3	2.4. Sequential projective representation; class (I)	ofQuaternionicRepresentation_probability	AlbertChallenge.Bridge.ofQuaternionicRepresentation_probability	Bridge.Models
-core-v3	2.5. Completely positive realization; class (II)	IsNormalizedFiniteCPModel	AlbertSequential.IsNormalizedFiniteCPModel	Interfaces.InstrumentsAndCompactness
-core-v3	2.5. Completely positive realization; class (II)	MatchesAllWords	AlbertSequential.MatchesAllWords	Interfaces.InstrumentsAndCompactness
-core-v3	2.5. Completely positive realization; class (II)	RealFiniteKrausModel	AlbertSequential.RealFiniteKrausModel	RealFiniteKrausModel
-core-v3	3.1. The Albert algebra	printed_albert_criterion	AlbertChallenge.Bridge.printed_albert_criterion	Bridge.PrintedCriterion
-core-v3	3.1. The Albert algebra	proper_iff_hasClassIModel	AlbertChallenge.Bridge.proper_iff_hasClassIModel	Bridge.UniverseCriterion
-core-v3	3.1. The Albert algebra	nativeOperatorSpecial_iff_proper	AlbertSequential.nativeOperatorSpecial_iff_proper	Bridge.UniverseCriterion
-core-v3	3.1. The Albert algebra	no_classI_of_generates	AlbertChallenge.Bridge.no_classI_of_generates	Bridge.PrintedCriterion
-core-v3	3.1. The Albert algebra	albertJordanHom_eq_zero	AlbertSequential.albertJordanHom_eq_zero	AlbertExceptionality
-core-v3	3.1. The Albert algebra	albert_criterion	AlbertChallenge.albert_criterion	Solution
-core-v3	3.1. The Albert algebra	no_representation_of_generates	AlbertChallenge.no_representation_of_generates	Solution
-core-v3	3.2. Real cyclic representation	cyclicHilbertModel	AlbertSequential.cyclicHilbertModel	CyclicHilbertModel
-core-v3	3.2. Real cyclic representation	cyclicHilbertModel_probability	AlbertSequential.cyclicHilbertModel_probability	CyclicHilbertModel
-core-v3	3.2. Real cyclic representation	cyclicHilbertRepresentation	AlbertSequential.cyclicHilbertRepresentation	CyclicHilbertCompletion
-core-v3	3.2. Real cyclic representation	cyclicHilbert_cyclic	AlbertSequential.cyclicHilbert_cyclic	CyclicWordVectors
-core-v3	3.3. Vanishing moments give null vectors on every history	cyclic_null_on_histories_of_effect_recursion	AlbertSequential.cyclic_null_on_histories_of_effect_recursion	FiniteHistoryNullity
-core-v3	3.3. Vanishing moments give null vectors on every history	cyclic_null_operator_of_effect_recursion	AlbertSequential.cyclic_null_operator_of_effect_recursion	FiniteHistoryNullity
-core-v3	3.4. Purity	cyclic_generatedPurity_null_history	AlbertSequential.UnitalJordanProduct.cyclic_generatedPurity_null_history	CyclicGeneratedPurity
-core-v3	3.4. Purity	cyclic_generatedPurity_zero_operator	AlbertSequential.UnitalJordanProduct.cyclic_generatedPurity_zero_operator	CyclicGeneratedPurity
-core-v3	3.4. Purity	cyclicPurity_threeWords	AlbertSequential.cyclicPurity_threeWords	CyclicGeneratedPurity
-core-v3	3.4. Purity	generatedPurity_probability_residual	AlbertSequential.UnitalJordanProduct.generatedPurity_probability_residual	GeneratedPurityEffects
-core-v3	3.5. Lifts of conjugated products	hasSequentialEffectLift_orbit_corner	AlbertSequential.hasSequentialEffectLift_orbit_corner	SequentialEffectLifts
-core-v3	3.5. Lifts of conjugated products	hasSequentialEffectLift_reflection	AlbertSequential.hasSequentialEffectLift_reflection	SequentialEffectLifts
-core-v3	3.5. Lifts of conjugated products	hasSequentialEffectLift_orbit_reflection	AlbertSequential.hasSequentialEffectLift_orbit_reflection	SequentialEffectLifts
-core-v3	3.6. Orbit span	generatedMenu_reflection_span	AlbertSequential.UnitalJordanProduct.generatedMenu_reflection_span	GeneratedReflectionOrbit
-core-v3	3.7. The reconstructed homomorphism	generated_cyclicHilbertJordanMap	AlbertSequential.UnitalJordanProduct.generated_cyclicHilbertJordanMap	GeneratedCyclicHilbertMap
-core-v3	3.8. Explicit state	explicit_state_all_words	AlbertSequential.FaithfulHermitianJordanEmbedding.explicit_state_all_words	ExplicitJordanState
-core-v3	3.8. Explicit state	explicit_state_subalgebra_words	AlbertSequential.FaithfulHermitianJordanEmbedding.explicit_state_subalgebra_words	ExplicitJordanState
-core-v3	3.8. Explicit state	exists_unique_trace_representative	AlbertSequential.FaithfulHermitianJordanEmbedding.exists_unique_trace_representative	HermitianStateTransport
-core-v3	4.1. Three atoms	complexTripleContract_holds	AlbertSequential.complexTripleContract_holds	ThreeAtomAndFourPoint
-core-v3	4.1. Three atoms	three_atoms	AlbertChallenge.three_atoms	Solution
-core-v3	4.2. The thirteen traces	fpOverlap	AlbertSequential.fpOverlap	ThirteenTracesAndAform
-core-v3	4.2. The thirteen traces	fpTriangle	AlbertSequential.fpTriangle	ThirteenTracesAndAform
-core-v3	4.2. The thirteen traces	fpDoublePair1	AlbertSequential.fpDoublePair1	ThirteenTracesAndAform
-core-v3	4.2. The thirteen traces	fpOmega1	AlbertSequential.fpOmega1	ThirteenTracesAndAform
-core-v3	4.2. The thirteen traces	fpDoublePair2	AlbertSequential.fpDoublePair2	ThirteenTracesAndAform
-core-v3	4.2. The thirteen traces	fpDoublePair3	AlbertSequential.fpDoublePair3	ThirteenTracesAndAform
-core-v3	4.2. The thirteen traces	fpOmega2	AlbertSequential.fpOmega2	ThirteenTracesAndAform
-core-v3	4.2. The thirteen traces	fpOmega3	AlbertSequential.fpOmega3	ThirteenTracesAndAform
-core-v3	4.3. The trace relation	canonical_fourPrimitive_trace_relation	AlbertSequential.UnitalJordanProduct.canonical_fourPrimitive_trace_relation	RankThreeCanonicalTrace
-core-v3	4.4. Four-point criterion	thm_fourpoint	AlbertSequential.thm_fourpoint	ThreeAtomAndFourPoint
-core-v3	4.4. Four-point criterion	lemma_A_normal_nondegenerate	AlbertSequential.lemma_A_normal_nondegenerate	ThreeAtomAndFourPoint
-core-v3	4.4. Four-point criterion	fourPoint_criterion	AlbertChallenge.fourPoint_criterion	Solution
-core-v3	4.4. Four-point criterion	sparseFourConfigOct_fourPointInvariant	AlbertSequential.sparseFourConfigOct_fourPointInvariant	ThirteenTracesAndAform
-core-v3	4.5. The invariant as a determinant in a complex subalgebra	prop_windowdet	AlbertSequential.prop_windowdet	ComplexWindowDeterminantAndMax
-core-v3	4.5. The invariant as a determinant in a complex subalgebra	prop_windowdet_zero	AlbertSequential.prop_windowdet_zero	ComplexWindowDeterminantAndMax
-core-v3	4.5. The invariant as a determinant in a complex subalgebra	lemma_A_window_generated	AlbertSequential.lemma_A_window_generated	ComplexWindowDeterminantAndMax
-core-v3	4.6. Rank trichotomy	cor_fp_rank	AlbertSequential.cor_fp_rank	ComplexWindowDeterminantAndMax
-core-v3	4.7. Relations forced by the statistics	cyclic_native_corner_relations	AlbertSequential.cyclic_native_corner_relations	CyclicNativeCornerRelations
-core-v3	4.8. Volume element	expand	AlbertSequential.AlternativeCliffordVolume.expand	AlternativeCliffordVolume
-core-v3	4.8. Volume element	changeBasis	AlbertSequential.AlternativeCliffordVolume.changeBasis	AlternativeCliffordVolume
-core-v3	4.8. Volume element	square	AlbertSequential.AlternativeCliffordVolume.square	AlternativeCliffordVolume
-core-v3	4.8. Volume element	octonion	AlbertSequential.AlternativeCliffordVolume.octonion	AlternativeCliffordVolume
-core-v3	4.9. Tetrahedron identity	hilbert_tetrahedronNormalized_eq_zero	AlbertSequential.hilbert_tetrahedronNormalized_eq_zero	TetrahedronHilbert
-core-v3	4.9. Tetrahedron identity	hilbert_fpTetraDtet_eq_zero	AlbertSequential.hilbert_fpTetraDtet_eq_zero	TetrahedronHilbert
-core-v3	4.9. Tetrahedron identity	tetrahedron_identity	AlbertChallenge.tetrahedron_identity	Solution
-core-v3	4.10. The tetrahedron statistic is the invariant	prop_Dacal_poly	AlbertSequential.prop_Dacal_poly	ThirteenTracesAndAform
-core-v3	4.10. The tetrahedron statistic is the invariant	tetrahedronDiscriminant_eq_overlap_mul_fourPointInvariant	AlbertSequential.tetrahedronDiscriminant_eq_overlap_mul_fourPointInvariant	ThirteenTracesAndAform
-core-v3	4.10. The tetrahedron statistic is the invariant	fpTetraDtet_perm_invariant	AlbertSequential.fpTetraDtet_perm_invariant	ThirteenTracesAndAform
-core-v3	4.10. The tetrahedron statistic is the invariant	tetrahedron_trace_identity	AlbertChallenge.tetrahedron_trace_identity	Solution
-core-v3	4.11. No sequential projective representation	noideal_algebraic	AlbertSequential.LengthSeven.Uniform.noideal_algebraic	Uniform.Corollaries
-core-v3	4.11. No sequential projective representation	noideal_hilbert	AlbertSequential.LengthSeven.Uniform.noideal_hilbert	Uniform.Corollaries
-core-v3	4.11. No sequential projective representation	noideal_rightQuaternionic	AlbertSequential.LengthSeven.Uniform.noideal_rightQuaternionic	Uniform.Corollaries
-core-v3	4.11. No sequential projective representation	cor_fp_noideal	AlbertSequential.FiveTest.cor_fp_noideal	FiveTest.Compose
-core-v3	4.12. Albert's theorem	albertJordanHom_eq_zero	AlbertSequential.albertJordanHom_eq_zero	AlbertExceptionality
-core-v3	4.12. Albert's theorem	albert_jordan_hom_eq_zero	AlbertChallenge.albert_jordan_hom_eq_zero	Solution
-core-v3	5.1. Words of length seven suffice for every generating quadruple	seven_steps_exclude	AlbertChallenge.seven_steps_exclude	Solution
-core-v3	5.1. Words of length seven suffice for every generating quadruple	least_separating_length_all_universes	AlbertChallenge.Bridge.least_separating_length_all_universes	Bridge.UniverseHorizon
-core-v3	5.1. Words of length seven suffice for every generating quadruple	uniformSevenMargin_physical_minima	AlbertSequential.Ends.uniformSevenMargin_physical_minima	Assembly.UniformSevenMargin
-core-v3	5.1. Words of length seven suffice for every generating quadruple	uniformSevenMargin_physical_witness	AlbertSequential.Ends.uniformSevenMargin_physical_witness	Assembly.UniformSevenMargin
-core-v3	5.1. Words of length seven suffice for every generating quadruple	seven_steps_bridge	AlbertChallenge.Bridge.seven_steps_bridge	Bridge.Seven
-core-v3	5.1. Words of length seven suffice for every generating quadruple	positive_seven_step_margin	AlbertChallenge.positive_seven_step_margin	Solution
-core-v3	5.1. Words of length seven suffice for every generating quadruple	positive_seven_step_margin_bridge	AlbertChallenge.Bridge.positive_seven_step_margin_bridge	Bridge.VersionThreeWordBounds
-core-v3	5.1. Words of length seven suffice for every generating quadruple	yesFirstUpTo	AlbertChallenge.yesFirstUpTo	ChallengeDefs
-core-v3	5.1. Words of length seven suffice for every generating quadruple	least_separating_bridge	AlbertChallenge.Bridge.least_separating_bridge	Bridge.Least
-core-v3	5.2. Six-step models for every generating quadruple	prop_cer_universalsix_witness	AlbertSequential.MatchingModels.prop_cer_universalsix_witness	MatchingModels.UniversalSix
-core-v3	5.2. Six-step models for every generating quadruple	prop_cer_universalsix_c12	AlbertSequential.MatchingModels.prop_cer_universalsix_c12	MatchingModels.UniversalSix
-core-v3	5.2. Six-step models for every generating quadruple	least_separating_length_all_universes	AlbertChallenge.Bridge.least_separating_length_all_universes	Bridge.UniverseHorizon
-core-v3	5.2. Six-step models for every generating quadruple	six_step_model	AlbertChallenge.six_step_model	Solution
-core-v3	5.2. Six-step models for every generating quadruple	least_separating_length	AlbertChallenge.least_separating_length	Solution
-core-v3	5.2. Six-step models for every generating quadruple	no_classI_linearEq_le_six	AlbertSequential.MatchingModels.no_classI_linearEq_le_six	MatchingModels.UniversalSix
-core-v3	5.2. Six-step models for every generating quadruple	classIEquality_native_le_six	AlbertSequential.AppF.classIEquality_native_le_six	EqualityClassIUniverses
-core-v3	5.3. Seven steps from every state	cor_cer_everystate	AlbertSequential.BlockB.cor_cer_everystate	LengthSeven.EveryState
-core-v3	5.3. Seven steps from every state	everystate_lengthSeven_algebraic	AlbertSequential.BlockB.everystate_lengthSeven_algebraic	LengthSeven.EveryState
-core-v3	5.3. Seven steps from every state	everystate_lengthSeven_hilbert	AlbertSequential.BlockB.everystate_lengthSeven_hilbert	LengthSeven.EveryState
-core-v3	5.3. Seven steps from every state	everystate_lengthSeven_quaternionic	AlbertSequential.BlockB.everystate_lengthSeven_quaternionic	LengthSeven.EveryState
-core-v3	5.3. Seven steps from every state	seven_steps_every_state	AlbertChallenge.seven_steps_every_state	Solution
-core-v3	5.3. Seven steps from every state	seven_steps_every_state_bridge	AlbertChallenge.Bridge.seven_steps_every_state_bridge	Bridge.VersionThreeWordBounds
-core-v3	5.4. Relations at short histories	r3_of_prescribed_words	AlbertSequential.LengthSeven.WalkForm.r3_of_prescribed_words	LengthSeven.PrescribedShortHistories
-core-v3	5.4. Relations at short histories	shortRules_of_table	AlbertSequential.LengthSeven.WalkForm.shortRules_of_table	LengthSeven.ShortRules
-core-v3	5.4. Relations at short histories	r3PrescribedWords_length	AlbertSequential.LengthSeven.r3PrescribedWords_length	LengthSeven.PrescribedShortHistories
-core-v3	5.4. Relations at short histories	lengthSeven_e3_rules	AlbertSequential.LengthSeven.lengthSeven_e3_rules	LengthSeven.TableValues
-core-v3	5.5. Reduction of walks	walkValue	AlbertSequential.LengthSeven.ShortHistoryRelations.walkValue	LengthSeven.ShortHistoryReduction
-core-v3	5.5. Reduction of walks	historyGram	AlbertSequential.LengthSeven.ShortHistoryRelations.historyGram	LengthSeven.ShortHistoryReduction
-core-v3	5.5. Reduction of walks	toWalkHypotheses	AlbertSequential.LengthSeven.ShortHistoryRelations.toWalkHypotheses	LengthSeven.ShortHistoryReduction
-core-v3	5.6. The comparison form satisfies the relations	native_tablemodel	AlbertSequential.OctonionicWalkComparison.native_tablemodel	OctonionicWalkGram
-core-v3	5.6. The comparison form satisfies the relations	exists_chart_native_traces_with_ghost	AlbertSequential.OctonionicWalkComparison.exists_chart_native_traces_with_ghost	OctonionicChartBinding
-core-v3	5.7. The words fix the Gram matrix	native_gram28	AlbertSequential.OctonionicWalkComparison.native_gram28	OctonionicWalkGram
-core-v3	5.7. The words fix the Gram matrix	Gram28Hyp	AlbertSequential.LengthSeven.Gram28Hyp	LengthSeven.ShortRules
-core-v3	5.7. The words fix the Gram matrix	gram28Hyp_of_lengthSix	AlbertSequential.LengthSeven.WalkForm.gram28Hyp_of_lengthSix	LengthSeven.ShortRules
-core-v3	5.7. The words fix the Gram matrix	gram_eq_upsilon_of_gram28Hyp	AlbertSequential.LengthSeven.WalkForm.gram_eq_upsilon_of_gram28Hyp	LengthSeven.Gram28ScalarRules
-core-v3	5.8. Three vectors with negative Gram determinant	native_negative	AlbertSequential.OctonionicWalkComparison.native_negative	OctonionicWalkGram
-core-v3	5.8. Three vectors with negative Gram determinant	HasNegativeGram	AlbertSequential.OctonionicWalkComparison.Chart.HasNegativeGram	OctonionicWalkGram
-core-v3	A.1. Slots	cyclicSlot_product	AlbertSequential.cyclicSlot_product	PrintedSlotLaws
-core-v3	A.1. Slots	cyclicSlot_extract	AlbertSequential.cyclicSlot_extract	PrintedSlotLaws
-core-v3	A.1. Slots	cyclicSlot_coefficientSubalgebra	AlbertSequential.cyclicSlot_coefficientSubalgebra	PrintedSlotLaws
-core-v3	A.1. Slots	quadraticMap_diagAtom	AlbertSequential.quadraticMap_diagAtom	DiagPeirceAnchor
-core-v3	A.2. Restriction to a complex subalgebra	complexRestrictionContract_holds	AlbertSequential.complexRestrictionContract_holds	ThreeAtomAndFourPoint
-core-v3	A.2. Restriction to a complex subalgebra	windowProj_tracePairing	AlbertSequential.windowProj_tracePairing	ThreeAtomAndFourPoint
-core-v3	A.3. Three points	lemma_A_three	AlbertSequential.lemma_A_three	ThreeAtomAndFourPoint
-core-v3	A.4. Four points	lemma_A_normal	AlbertSequential.lemma_A_normal	ThreeAtomAndFourPoint
-core-v3	A.4. Four points	lemma_A_normal_nondegenerate	AlbertSequential.lemma_A_normal_nondegenerate	ThreeAtomAndFourPoint
-core-v3	A.5. An octonionic dyad against complex matrices	hermitian_pairing	AlbertSequential.ComplexDyad.hermitian_pairing	ComplexDyadPairing
-core-v3	A.5. An octonionic dyad against complex matrices	projection_eq_Q	AlbertSequential.ComplexDyad.projection_eq_Q	ComplexDyadPairing
-core-v3	A.5. An octonionic dyad against complex matrices	matrix_coefficient	AlbertSequential.ComplexDyad.matrix_coefficient	ComplexDyadPairing
-core-v3	A.5. An octonionic dyad against complex matrices	two_complex_associate	AlbertSequential.ComplexDyad.two_complex_associate	ComplexDyadPairing
-core-v3	A.5. An octonionic dyad against complex matrices	dyad_traces	AlbertSequential.ComplexDyad.dyad_traces	ComplexDyadPairing
-core-v3	A.6. The normal-form identity	sparseFourConfigOct_traces	AlbertSequential.sparseFourConfigOct_traces	ThirteenTracesAndAform
-core-v3	A.6. The normal-form identity	sparseFourConfigOct_signedGram	AlbertSequential.sparseFourConfigOct_signedGram	PaperNormalFormGram
-core-v3	A.6. The normal-form identity	invariant_eq_delta	AlbertSequential.ComplexDyad.invariant_eq_delta	ComplexDyadPairing
-core-v3	A.6. The normal-form identity	delta_eq_associator	AlbertSequential.ComplexDyad.delta_eq_associator	ComplexDyadPairing
-core-v3	A.6. The normal-form identity	projected_normal_form	AlbertSequential.ComplexDyad.projected_normal_form	ComplexDyadPairing
-core-v3	A.6. The normal-form identity	normal_form_polynomial_delta	AlbertSequential.ComplexDyad.normal_form_polynomial_delta	ComplexDyadPairing
-core-v3	A.6. The normal-form identity	delta_quaternionic	AlbertSequential.ComplexDyad.delta_quaternionic	ComplexDyadPairing
-core-v3	A.6. The normal-form identity	delta_normal_shape	AlbertSequential.ComplexDyad.delta_normal_shape	ComplexDyadPairing
-core-v3	A.7. Degenerate pairs	lemma_A_degenerate	AlbertSequential.lemma_A_degenerate	ThreeAtomAndFourPoint
-core-v3	A.8. The zero set	lemma_A_zero_quaternionic_normal_form	AlbertSequential.lemma_A_zero_quaternionic_normal_form	QuaternionicFourAtomNormalForm
-core-v3	A.8. The zero set	lemma_A_zero_of_factor	AlbertSequential.lemma_A_zero_of_factor	ThreeAtomAndFourPoint
-core-v3	A.8. The zero set	lemma_A_zero_of_quat	AlbertSequential.lemma_A_zero_of_quat	ThreeAtomAndFourPoint
-core-v3	A.9. Generation	lemma_A_generate_three	AlbertSequential.lemma_A_generate_three	ThreeAtomAndFourPoint
-core-v3	A.9. Generation	lemma_A_generate_four	AlbertSequential.lemma_A_generate_four	ThreeAtomAndFourPoint
-core-v3	A.10. Triangles in the normal form	paperWindowTriangle_a	AlbertSequential.paperWindowTriangle_a	PaperComplexWindowNormalForm
-core-v3	A.10. Triangles in the normal form	paperWindowTriangle_b	AlbertSequential.paperWindowTriangle_b	PaperComplexWindowNormalForm
-core-v3	A.10. Triangles in the normal form	paperWindowTriangle_c	AlbertSequential.paperWindowTriangle_c	PaperComplexWindowNormalForm
-core-v3	B.1. Repeatable and ideal, but not sharp	not_projective_luders	AlbertSequential.UnsharpQutrit.not_projective_luders	UnsharpQutritExample
-core-v3	B.1. Repeatable and ideal, but not sharp	certainty_face	AlbertSequential.UnsharpQutrit.certainty_face	UnsharpQutritExample
-core-v3	B.1. Repeatable and ideal, but not sharp	repeatable	AlbertSequential.UnsharpQutrit.repeatable	UnsharpQutritExample
-core-v3	B.1. Repeatable and ideal, but not sharp	middle_distinguishes	AlbertSequential.UnsharpQutrit.middle_distinguishes	UnsharpQutritExample
-core-v3	B.1. Repeatable and ideal, but not sharp	branch_printed	AlbertSequential.UnsharpQutrit.branch_printed	UnsharpQutritExample
-core-v3	B.1. Repeatable and ideal, but not sharp	trace_preserved	AlbertSequential.UnsharpQutrit.trace_preserved	UnsharpQutritExample
-core-v3	C.1. Two quaternionic quadruples through the shadow of the fourth atom	prop_cer_quatpair_c_line	AlbertSequential.MatchingModels.prop_cer_quatpair_c_line	MatchingModels.QuatPair
-core-v3	C.1. Two quaternionic quadruples through the shadow of the fourth atom	prop_cer_universalsix_witness	AlbertSequential.MatchingModels.prop_cer_universalsix_witness	MatchingModels.UniversalSix
-core-v3	C.1. Two quaternionic quadruples through the shadow of the fourth atom	prop_cer_quatpair_c	AlbertSequential.MatchingModels.prop_cer_quatpair_c	MatchingModels.QuatPair
-core-v3	C.1. Two quaternionic quadruples through the shadow of the fourth atom	prop_cer_quatpair_b	AlbertSequential.MatchingModels.prop_cer_quatpair_b	MatchingModels.QuatPair
-core-v3	Corollary 4.12, rational quadruple in the proof	quadrupleS_spec	AlbertChallenge.quadrupleS_spec	Solution
-core-v3	After Corollary 4.11	zero_invariant_model	AlbertChallenge.zero_invariant_model	Solution
-core-v3	Section 2, atoms	isAtom_iff_primitive	AlbertChallenge.isAtom_iff_primitive	Solution
+2611.00620v4	2.1. Support	quadraticSupport_of_canonicalTrace_pairing_zero	AlbertSequential.UnitalJordanProduct.quadraticSupport_of_canonicalTrace_pairing_zero	CanonicalSupport
+2611.00620v4	2.2. Ideal test	IsIdealTest	AlbertSequential.PositiveInstruments.IsIdealTest	IdealTestFoundations
+2611.00620v4	2.2. Ideal test	IsIdealTest	AlbertSequential.CanonicalInstruments.IsIdealTest	CanonicalIdealInstruments
+2611.00620v4	2.2. Ideal test	IsIdealTest	AlbertSequential.HilbertTrace.RealInstrument.IsIdealTest	HilbertTraceRealInstrument
+2611.00620v4	2.2. Ideal test	IsIdealTest	AlbertSequential.HilbertTrace.ComplexInstrument.IsIdealTest	HilbertTraceComplexInstrument
+2611.00620v4	2.2. Ideal test	IsIdealTest	AlbertSequential.HilbertTrace.QuaternionicInstrument.IsIdealTest	HilbertTraceQuaternionicInstrument
+2611.00620v4	2.3. Ideal tests are Lüders instruments	idealTest_iff_quadraticRepresentation	AlbertSequential.CanonicalInstruments.idealTest_iff_quadraticRepresentation	CanonicalIdealInstruments
+2611.00620v4	2.3. Ideal tests are Lüders instruments	measuredEffect_of_quadraticRepresentation	AlbertSequential.CanonicalInstruments.measuredEffect_of_quadraticRepresentation	CanonicalIdealInstruments
+2611.00620v4	2.3. Ideal tests are Lüders instruments	idealTest_iff_projection	AlbertSequential.HilbertTrace.ComplexInstrument.idealTest_iff_projection	HilbertTraceComplexIdeal
+2611.00620v4	2.3. Ideal tests are Lüders instruments	idealTest_iff_projection	AlbertSequential.HilbertTrace.QuaternionicInstrument.idealTest_iff_projection	HilbertTraceQuaternionicIdeal
+2611.00620v4	2.3. Ideal tests are Lüders instruments	idealTest_iff_projection	AlbertSequential.HilbertTrace.RealInstrument.idealTest_iff_projection	HilbertTraceRealIdeal
+2611.00620v4	2.4. Sequential projective representation; class (I)	HilbertProjectiveData	AlbertSequential.HilbertProjectiveData	HilbertProjectiveData
+2611.00620v4	2.4. Sequential projective representation; class (I)	QuaternionicProjectiveData	AlbertSequential.QuaternionicProjectiveData	QuaternionicProjectiveData
+2611.00620v4	2.4. Sequential projective representation; class (I)	AlgebraicProjectiveData	AlbertSequential.AlgebraicProjectiveData	Interfaces.WordsAndCertificates
+2611.00620v4	2.4. Sequential projective representation; class (I)	ProjectiveRepresentation	AlbertChallenge.ProjectiveRepresentation	ChallengeDefs
+2611.00620v4	2.4. Sequential projective representation; class (I)	QuaternionicRepresentation	AlbertChallenge.QuaternionicRepresentation	ChallengeDefs
+2611.00620v4	2.4. Sequential projective representation; class (I)	ofProjectiveRepresentation_probability	AlbertChallenge.Bridge.ofProjectiveRepresentation_probability	Bridge.Models
+2611.00620v4	2.4. Sequential projective representation; class (I)	ofQuaternionicRepresentation_probability	AlbertChallenge.Bridge.ofQuaternionicRepresentation_probability	Bridge.Models
+2611.00620v4	2.5. Completely positive realization; class (II)	IsNormalizedFiniteCPModel	AlbertSequential.IsNormalizedFiniteCPModel	Interfaces.InstrumentsAndCompactness
+2611.00620v4	2.5. Completely positive realization; class (II)	MatchesAllWords	AlbertSequential.MatchesAllWords	Interfaces.InstrumentsAndCompactness
+2611.00620v4	2.5. Completely positive realization; class (II)	RealFiniteKrausModel	AlbertSequential.RealFiniteKrausModel	RealFiniteKrausModel
+2611.00620v4	3.1. The Albert algebra	printed_albert_criterion	AlbertChallenge.Bridge.printed_albert_criterion	Bridge.PrintedCriterion
+2611.00620v4	3.1. The Albert algebra	proper_iff_hasClassIModel	AlbertChallenge.Bridge.proper_iff_hasClassIModel	Bridge.UniverseCriterion
+2611.00620v4	3.1. The Albert algebra	nativeOperatorSpecial_iff_proper	AlbertSequential.nativeOperatorSpecial_iff_proper	Bridge.UniverseCriterion
+2611.00620v4	3.1. The Albert algebra	no_classI_of_generates	AlbertChallenge.Bridge.no_classI_of_generates	Bridge.PrintedCriterion
+2611.00620v4	3.1. The Albert algebra	albertJordanHom_eq_zero	AlbertSequential.albertJordanHom_eq_zero	AlbertExceptionality
+2611.00620v4	3.1. The Albert algebra	albert_criterion	AlbertChallenge.albert_criterion	Solution
+2611.00620v4	3.1. The Albert algebra	no_representation_of_generates	AlbertChallenge.no_representation_of_generates	Solution
+2611.00620v4	3.2. Real cyclic representation	cyclicHilbertModel	AlbertSequential.cyclicHilbertModel	CyclicHilbertModel
+2611.00620v4	3.2. Real cyclic representation	cyclicHilbertModel_probability	AlbertSequential.cyclicHilbertModel_probability	CyclicHilbertModel
+2611.00620v4	3.2. Real cyclic representation	cyclicHilbertRepresentation	AlbertSequential.cyclicHilbertRepresentation	CyclicHilbertCompletion
+2611.00620v4	3.2. Real cyclic representation	cyclicHilbert_cyclic	AlbertSequential.cyclicHilbert_cyclic	CyclicWordVectors
+2611.00620v4	3.3. Vanishing moments give null vectors on every history	cyclic_null_on_histories_of_effect_recursion	AlbertSequential.cyclic_null_on_histories_of_effect_recursion	FiniteHistoryNullity
+2611.00620v4	3.3. Vanishing moments give null vectors on every history	cyclic_null_operator_of_effect_recursion	AlbertSequential.cyclic_null_operator_of_effect_recursion	FiniteHistoryNullity
+2611.00620v4	3.4. Purity	cyclic_generatedPurity_null_history	AlbertSequential.UnitalJordanProduct.cyclic_generatedPurity_null_history	CyclicGeneratedPurity
+2611.00620v4	3.4. Purity	cyclic_generatedPurity_zero_operator	AlbertSequential.UnitalJordanProduct.cyclic_generatedPurity_zero_operator	CyclicGeneratedPurity
+2611.00620v4	3.4. Purity	cyclicPurity_threeWords	AlbertSequential.cyclicPurity_threeWords	CyclicGeneratedPurity
+2611.00620v4	3.4. Purity	generatedPurity_probability_residual	AlbertSequential.UnitalJordanProduct.generatedPurity_probability_residual	GeneratedPurityEffects
+2611.00620v4	3.5. Lifts of conjugated products	hasSequentialEffectLift_orbit_corner	AlbertSequential.hasSequentialEffectLift_orbit_corner	SequentialEffectLifts
+2611.00620v4	3.5. Lifts of conjugated products	hasSequentialEffectLift_reflection	AlbertSequential.hasSequentialEffectLift_reflection	SequentialEffectLifts
+2611.00620v4	3.5. Lifts of conjugated products	hasSequentialEffectLift_orbit_reflection	AlbertSequential.hasSequentialEffectLift_orbit_reflection	SequentialEffectLifts
+2611.00620v4	3.6. Orbit span	generatedMenu_reflection_span	AlbertSequential.UnitalJordanProduct.generatedMenu_reflection_span	GeneratedReflectionOrbit
+2611.00620v4	3.7. The reconstructed homomorphism	generated_cyclicHilbertJordanMap	AlbertSequential.UnitalJordanProduct.generated_cyclicHilbertJordanMap	GeneratedCyclicHilbertMap
+2611.00620v4	3.8. Explicit state	explicit_state_all_words	AlbertSequential.FaithfulHermitianJordanEmbedding.explicit_state_all_words	ExplicitJordanState
+2611.00620v4	3.8. Explicit state	explicit_state_subalgebra_words	AlbertSequential.FaithfulHermitianJordanEmbedding.explicit_state_subalgebra_words	ExplicitJordanState
+2611.00620v4	3.8. Explicit state	exists_unique_trace_representative	AlbertSequential.FaithfulHermitianJordanEmbedding.exists_unique_trace_representative	HermitianStateTransport
+2611.00620v4	4.1. Three atoms	complexTripleContract_holds	AlbertSequential.complexTripleContract_holds	ThreeAtomAndFourPoint
+2611.00620v4	4.1. Three atoms	three_atoms	AlbertChallenge.three_atoms	Solution
+2611.00620v4	4.2. The thirteen traces	fpOverlap	AlbertSequential.fpOverlap	ThirteenTracesAndAform
+2611.00620v4	4.2. The thirteen traces	fpTriangle	AlbertSequential.fpTriangle	ThirteenTracesAndAform
+2611.00620v4	4.2. The thirteen traces	fpDoublePair1	AlbertSequential.fpDoublePair1	ThirteenTracesAndAform
+2611.00620v4	4.2. The thirteen traces	fpOmega1	AlbertSequential.fpOmega1	ThirteenTracesAndAform
+2611.00620v4	4.2. The thirteen traces	fpDoublePair2	AlbertSequential.fpDoublePair2	ThirteenTracesAndAform
+2611.00620v4	4.2. The thirteen traces	fpDoublePair3	AlbertSequential.fpDoublePair3	ThirteenTracesAndAform
+2611.00620v4	4.2. The thirteen traces	fpOmega2	AlbertSequential.fpOmega2	ThirteenTracesAndAform
+2611.00620v4	4.2. The thirteen traces	fpOmega3	AlbertSequential.fpOmega3	ThirteenTracesAndAform
+2611.00620v4	4.3. The trace relation	canonical_fourPrimitive_trace_relation	AlbertSequential.UnitalJordanProduct.canonical_fourPrimitive_trace_relation	RankThreeCanonicalTrace
+2611.00620v4	4.4. Four-point criterion	thm_fourpoint	AlbertSequential.thm_fourpoint	ThreeAtomAndFourPoint
+2611.00620v4	4.4. Four-point criterion	lemma_A_normal_nondegenerate	AlbertSequential.lemma_A_normal_nondegenerate	ThreeAtomAndFourPoint
+2611.00620v4	4.4. Four-point criterion	fourPoint_criterion	AlbertChallenge.fourPoint_criterion	Solution
+2611.00620v4	4.4. Four-point criterion	sparseFourConfigOct_fourPointInvariant	AlbertSequential.sparseFourConfigOct_fourPointInvariant	ThirteenTracesAndAform
+2611.00620v4	4.5. The invariant as a determinant in a complex subalgebra	prop_windowdet	AlbertSequential.prop_windowdet	ComplexWindowDeterminantAndMax
+2611.00620v4	4.5. The invariant as a determinant in a complex subalgebra	prop_windowdet_zero	AlbertSequential.prop_windowdet_zero	ComplexWindowDeterminantAndMax
+2611.00620v4	4.5. The invariant as a determinant in a complex subalgebra	lemma_A_window_generated	AlbertSequential.lemma_A_window_generated	ComplexWindowDeterminantAndMax
+2611.00620v4	4.6. Rank trichotomy	cor_fp_rank	AlbertSequential.cor_fp_rank	ComplexWindowDeterminantAndMax
+2611.00620v4	4.7. Relations forced by the statistics	cyclic_native_corner_relations	AlbertSequential.cyclic_native_corner_relations	CyclicNativeCornerRelations
+2611.00620v4	4.8. Volume element	expand	AlbertSequential.AlternativeCliffordVolume.expand	AlternativeCliffordVolume
+2611.00620v4	4.8. Volume element	changeBasis	AlbertSequential.AlternativeCliffordVolume.changeBasis	AlternativeCliffordVolume
+2611.00620v4	4.8. Volume element	square	AlbertSequential.AlternativeCliffordVolume.square	AlternativeCliffordVolume
+2611.00620v4	4.8. Volume element	octonion	AlbertSequential.AlternativeCliffordVolume.octonion	AlternativeCliffordVolume
+2611.00620v4	4.9. Tetrahedron identity	hilbert_tetrahedronNormalized_eq_zero	AlbertSequential.hilbert_tetrahedronNormalized_eq_zero	TetrahedronHilbert
+2611.00620v4	4.9. Tetrahedron identity	hilbert_fpTetraDtet_eq_zero	AlbertSequential.hilbert_fpTetraDtet_eq_zero	TetrahedronHilbert
+2611.00620v4	4.9. Tetrahedron identity	tetrahedron_identity	AlbertChallenge.tetrahedron_identity	Solution
+2611.00620v4	4.10. The tetrahedron statistic is the invariant	prop_Dacal_poly	AlbertSequential.prop_Dacal_poly	ThirteenTracesAndAform
+2611.00620v4	4.10. The tetrahedron statistic is the invariant	tetrahedronDiscriminant_eq_overlap_mul_fourPointInvariant	AlbertSequential.tetrahedronDiscriminant_eq_overlap_mul_fourPointInvariant	ThirteenTracesAndAform
+2611.00620v4	4.10. The tetrahedron statistic is the invariant	fpTetraDtet_perm_invariant	AlbertSequential.fpTetraDtet_perm_invariant	ThirteenTracesAndAform
+2611.00620v4	4.10. The tetrahedron statistic is the invariant	tetrahedron_trace_identity	AlbertChallenge.tetrahedron_trace_identity	Solution
+2611.00620v4	4.11. No sequential projective representation	noideal_algebraic	AlbertSequential.LengthSeven.Uniform.noideal_algebraic	Uniform.Corollaries
+2611.00620v4	4.11. No sequential projective representation	noideal_hilbert	AlbertSequential.LengthSeven.Uniform.noideal_hilbert	Uniform.Corollaries
+2611.00620v4	4.11. No sequential projective representation	noideal_rightQuaternionic	AlbertSequential.LengthSeven.Uniform.noideal_rightQuaternionic	Uniform.Corollaries
+2611.00620v4	4.11. No sequential projective representation	cor_fp_noideal	AlbertSequential.FiveTest.cor_fp_noideal	FiveTest.Compose
+2611.00620v4	4.12. Albert's theorem	albertJordanHom_eq_zero	AlbertSequential.albertJordanHom_eq_zero	AlbertExceptionality
+2611.00620v4	4.12. Albert's theorem	albert_jordan_hom_eq_zero	AlbertChallenge.albert_jordan_hom_eq_zero	Solution
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	seven_steps_exclude	AlbertChallenge.seven_steps_exclude	Solution
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	least_separating_length_all_universes	AlbertChallenge.Bridge.least_separating_length_all_universes	Bridge.UniverseHorizon
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	uniformSevenMargin_physical_minima	AlbertSequential.Ends.uniformSevenMargin_physical_minima	Assembly.UniformSevenMargin
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	uniformSevenMargin_physical_witness	AlbertSequential.Ends.uniformSevenMargin_physical_witness	Assembly.UniformSevenMargin
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	seven_steps_bridge	AlbertChallenge.Bridge.seven_steps_bridge	Bridge.Seven
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	positive_seven_step_margin	AlbertChallenge.positive_seven_step_margin	Solution
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	positive_seven_step_margin_bridge	AlbertChallenge.Bridge.positive_seven_step_margin_bridge	Bridge.VersionThreeWordBounds
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	yesFirstUpTo	AlbertChallenge.yesFirstUpTo	ChallengeDefs
+2611.00620v4	5.1. Words of length seven suffice for every generating quadruple	least_separating_bridge	AlbertChallenge.Bridge.least_separating_bridge	Bridge.Least
+2611.00620v4	5.2. Models for words of length six, for every generating quadruple	prop_cer_universalsix_witness	AlbertSequential.MatchingModels.prop_cer_universalsix_witness	MatchingModels.UniversalSix
+2611.00620v4	5.2. Models for words of length six, for every generating quadruple	prop_cer_universalsix_c12	AlbertSequential.MatchingModels.prop_cer_universalsix_c12	MatchingModels.UniversalSix
+2611.00620v4	5.2. Models for words of length six, for every generating quadruple	least_separating_length_all_universes	AlbertChallenge.Bridge.least_separating_length_all_universes	Bridge.UniverseHorizon
+2611.00620v4	5.2. Models for words of length six, for every generating quadruple	six_step_model	AlbertChallenge.six_step_model	Solution
+2611.00620v4	5.2. Models for words of length six, for every generating quadruple	least_separating_length	AlbertChallenge.least_separating_length	Solution
+2611.00620v4	5.2. Models for words of length six, for every generating quadruple	no_classI_linearEq_le_six	AlbertSequential.MatchingModels.no_classI_linearEq_le_six	MatchingModels.UniversalSix
+2611.00620v4	5.2. Models for words of length six, for every generating quadruple	classIEquality_native_le_six	AlbertSequential.AppF.classIEquality_native_le_six	EqualityClassIUniverses
+2611.00620v4	5.3. Words of length seven from every state	cor_cer_everystate	AlbertSequential.BlockB.cor_cer_everystate	LengthSeven.EveryState
+2611.00620v4	5.3. Words of length seven from every state	everystate_lengthSeven_algebraic	AlbertSequential.BlockB.everystate_lengthSeven_algebraic	LengthSeven.EveryState
+2611.00620v4	5.3. Words of length seven from every state	everystate_lengthSeven_hilbert	AlbertSequential.BlockB.everystate_lengthSeven_hilbert	LengthSeven.EveryState
+2611.00620v4	5.3. Words of length seven from every state	everystate_lengthSeven_quaternionic	AlbertSequential.BlockB.everystate_lengthSeven_quaternionic	LengthSeven.EveryState
+2611.00620v4	5.3. Words of length seven from every state	seven_steps_every_state	AlbertChallenge.seven_steps_every_state	Solution
+2611.00620v4	5.3. Words of length seven from every state	seven_steps_every_state_bridge	AlbertChallenge.Bridge.seven_steps_every_state_bridge	Bridge.VersionThreeWordBounds
+2611.00620v4	5.4. Relations at short histories	r3_of_prescribed_words	AlbertSequential.LengthSeven.WalkForm.r3_of_prescribed_words	LengthSeven.PrescribedShortHistories
+2611.00620v4	5.4. Relations at short histories	shortRules_of_table	AlbertSequential.LengthSeven.WalkForm.shortRules_of_table	LengthSeven.ShortRules
+2611.00620v4	5.4. Relations at short histories	r3PrescribedWords_length	AlbertSequential.LengthSeven.r3PrescribedWords_length	LengthSeven.PrescribedShortHistories
+2611.00620v4	5.4. Relations at short histories	lengthSeven_e3_rules	AlbertSequential.LengthSeven.lengthSeven_e3_rules	LengthSeven.TableValues
+2611.00620v4	5.5. Reduction of walks	walkValue	AlbertSequential.LengthSeven.ShortHistoryRelations.walkValue	LengthSeven.ShortHistoryReduction
+2611.00620v4	5.5. Reduction of walks	historyGram	AlbertSequential.LengthSeven.ShortHistoryRelations.historyGram	LengthSeven.ShortHistoryReduction
+2611.00620v4	5.5. Reduction of walks	toWalkHypotheses	AlbertSequential.LengthSeven.ShortHistoryRelations.toWalkHypotheses	LengthSeven.ShortHistoryReduction
+2611.00620v4	5.6. The comparison form satisfies the relations	native_tablemodel	AlbertSequential.OctonionicWalkComparison.native_tablemodel	OctonionicWalkGram
+2611.00620v4	5.6. The comparison form satisfies the relations	exists_chart_native_traces_with_ghost	AlbertSequential.OctonionicWalkComparison.exists_chart_native_traces_with_ghost	OctonionicChartBinding
+2611.00620v4	5.7. The words fix the Gram matrix	native_gram28	AlbertSequential.OctonionicWalkComparison.native_gram28	OctonionicWalkGram
+2611.00620v4	5.7. The words fix the Gram matrix	Gram28Hyp	AlbertSequential.LengthSeven.Gram28Hyp	LengthSeven.ShortRules
+2611.00620v4	5.7. The words fix the Gram matrix	gram28Hyp_of_lengthSix	AlbertSequential.LengthSeven.WalkForm.gram28Hyp_of_lengthSix	LengthSeven.ShortRules
+2611.00620v4	5.7. The words fix the Gram matrix	gram_eq_upsilon_of_gram28Hyp	AlbertSequential.LengthSeven.WalkForm.gram_eq_upsilon_of_gram28Hyp	LengthSeven.Gram28ScalarRules
+2611.00620v4	5.8. Three vectors with negative Gram determinant	native_negative	AlbertSequential.OctonionicWalkComparison.native_negative	OctonionicWalkGram
+2611.00620v4	5.8. Three vectors with negative Gram determinant	HasNegativeGram	AlbertSequential.OctonionicWalkComparison.Chart.HasNegativeGram	OctonionicWalkGram
+2611.00620v4	A.1. Slots	cyclicSlot_product	AlbertSequential.cyclicSlot_product	PrintedSlotLaws
+2611.00620v4	A.1. Slots	cyclicSlot_extract	AlbertSequential.cyclicSlot_extract	PrintedSlotLaws
+2611.00620v4	A.1. Slots	cyclicSlot_coefficientSubalgebra	AlbertSequential.cyclicSlot_coefficientSubalgebra	PrintedSlotLaws
+2611.00620v4	A.1. Slots	quadraticMap_diagAtom	AlbertSequential.quadraticMap_diagAtom	DiagPeirceAnchor
+2611.00620v4	A.2. Restriction to a complex subalgebra	complexRestrictionContract_holds	AlbertSequential.complexRestrictionContract_holds	ThreeAtomAndFourPoint
+2611.00620v4	A.2. Restriction to a complex subalgebra	windowProj_tracePairing	AlbertSequential.windowProj_tracePairing	ThreeAtomAndFourPoint
+2611.00620v4	A.3. Three points	lemma_A_three	AlbertSequential.lemma_A_three	ThreeAtomAndFourPoint
+2611.00620v4	A.4. Four points	lemma_A_normal	AlbertSequential.lemma_A_normal	ThreeAtomAndFourPoint
+2611.00620v4	A.4. Four points	lemma_A_normal_nondegenerate	AlbertSequential.lemma_A_normal_nondegenerate	ThreeAtomAndFourPoint
+2611.00620v4	A.5. An octonionic dyad against complex matrices	hermitian_pairing	AlbertSequential.ComplexDyad.hermitian_pairing	ComplexDyadPairing
+2611.00620v4	A.5. An octonionic dyad against complex matrices	projection_eq_Q	AlbertSequential.ComplexDyad.projection_eq_Q	ComplexDyadPairing
+2611.00620v4	A.5. An octonionic dyad against complex matrices	matrix_coefficient	AlbertSequential.ComplexDyad.matrix_coefficient	ComplexDyadPairing
+2611.00620v4	A.5. An octonionic dyad against complex matrices	two_complex_associate	AlbertSequential.ComplexDyad.two_complex_associate	ComplexDyadPairing
+2611.00620v4	A.5. An octonionic dyad against complex matrices	dyad_traces	AlbertSequential.ComplexDyad.dyad_traces	ComplexDyadPairing
+2611.00620v4	A.6. The normal-form identity	sparseFourConfigOct_traces	AlbertSequential.sparseFourConfigOct_traces	ThirteenTracesAndAform
+2611.00620v4	A.6. The normal-form identity	sparseFourConfigOct_signedGram	AlbertSequential.sparseFourConfigOct_signedGram	PaperNormalFormGram
+2611.00620v4	A.6. The normal-form identity	invariant_eq_delta	AlbertSequential.ComplexDyad.invariant_eq_delta	ComplexDyadPairing
+2611.00620v4	A.6. The normal-form identity	delta_eq_associator	AlbertSequential.ComplexDyad.delta_eq_associator	ComplexDyadPairing
+2611.00620v4	A.6. The normal-form identity	projected_normal_form	AlbertSequential.ComplexDyad.projected_normal_form	ComplexDyadPairing
+2611.00620v4	A.6. The normal-form identity	normal_form_polynomial_delta	AlbertSequential.ComplexDyad.normal_form_polynomial_delta	ComplexDyadPairing
+2611.00620v4	A.6. The normal-form identity	delta_quaternionic	AlbertSequential.ComplexDyad.delta_quaternionic	ComplexDyadPairing
+2611.00620v4	A.6. The normal-form identity	delta_normal_shape	AlbertSequential.ComplexDyad.delta_normal_shape	ComplexDyadPairing
+2611.00620v4	A.7. Degenerate pairs	lemma_A_degenerate	AlbertSequential.lemma_A_degenerate	ThreeAtomAndFourPoint
+2611.00620v4	A.8. The zero set	lemma_A_zero_quaternionic_normal_form	AlbertSequential.lemma_A_zero_quaternionic_normal_form	QuaternionicFourAtomNormalForm
+2611.00620v4	A.8. The zero set	lemma_A_zero_of_factor	AlbertSequential.lemma_A_zero_of_factor	ThreeAtomAndFourPoint
+2611.00620v4	A.8. The zero set	lemma_A_zero_of_quat	AlbertSequential.lemma_A_zero_of_quat	ThreeAtomAndFourPoint
+2611.00620v4	A.9. Generation	lemma_A_generate_three	AlbertSequential.lemma_A_generate_three	ThreeAtomAndFourPoint
+2611.00620v4	A.9. Generation	lemma_A_generate_four	AlbertSequential.lemma_A_generate_four	ThreeAtomAndFourPoint
+2611.00620v4	A.10. Triangles in the normal form	paperWindowTriangle_a	AlbertSequential.paperWindowTriangle_a	PaperComplexWindowNormalForm
+2611.00620v4	A.10. Triangles in the normal form	paperWindowTriangle_b	AlbertSequential.paperWindowTriangle_b	PaperComplexWindowNormalForm
+2611.00620v4	A.10. Triangles in the normal form	paperWindowTriangle_c	AlbertSequential.paperWindowTriangle_c	PaperComplexWindowNormalForm
+2611.00620v4	B.1. Repeatable and satisfying (Id), but not sharp	not_projective_luders	AlbertSequential.UnsharpQutrit.not_projective_luders	UnsharpQutritExample
+2611.00620v4	B.1. Repeatable and satisfying (Id), but not sharp	certainty_face	AlbertSequential.UnsharpQutrit.certainty_face	UnsharpQutritExample
+2611.00620v4	B.1. Repeatable and satisfying (Id), but not sharp	repeatable	AlbertSequential.UnsharpQutrit.repeatable	UnsharpQutritExample
+2611.00620v4	B.1. Repeatable and satisfying (Id), but not sharp	middle_distinguishes	AlbertSequential.UnsharpQutrit.middle_distinguishes	UnsharpQutritExample
+2611.00620v4	B.1. Repeatable and satisfying (Id), but not sharp	branch_printed	AlbertSequential.UnsharpQutrit.branch_printed	UnsharpQutritExample
+2611.00620v4	B.1. Repeatable and satisfying (Id), but not sharp	trace_preserved	AlbertSequential.UnsharpQutrit.trace_preserved	UnsharpQutritExample
+2611.00620v4	C.1. Two quaternionic quadruples through the shadow of the fourth atom	prop_cer_quatpair_c_line	AlbertSequential.MatchingModels.prop_cer_quatpair_c_line	MatchingModels.QuatPair
+2611.00620v4	C.1. Two quaternionic quadruples through the shadow of the fourth atom	prop_cer_universalsix_witness	AlbertSequential.MatchingModels.prop_cer_universalsix_witness	MatchingModels.UniversalSix
+2611.00620v4	C.1. Two quaternionic quadruples through the shadow of the fourth atom	prop_cer_quatpair_c	AlbertSequential.MatchingModels.prop_cer_quatpair_c	MatchingModels.QuatPair
+2611.00620v4	C.1. Two quaternionic quadruples through the shadow of the fourth atom	prop_cer_quatpair_b	AlbertSequential.MatchingModels.prop_cer_quatpair_b	MatchingModels.QuatPair
+2611.00620v4	Corollary 4.12, rational quadruple in the proof	quadrupleS_spec	AlbertChallenge.quadrupleS_spec	Solution
+2611.00620v4	After Corollary 4.11	zero_invariant_model	AlbertChallenge.zero_invariant_model	Solution
+2611.00620v4	Section 2, atoms	isAtom_iff_primitive	AlbertChallenge.isAtom_iff_primitive	Solution

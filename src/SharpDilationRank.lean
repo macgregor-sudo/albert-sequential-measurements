@@ -7,8 +7,8 @@ public import Mathlib.Analysis.Complex.Basic
 @[expose] public section
 namespace AlbertSequential
 open Matrix
-/-- Companion Proposition 6.4, converse. The defect of a compressed idempotent
-factors through its ancillary space. This also applies to every orthogonal projection. -/
+/-- Proposition 6.4 of the companion paper of version 2, converse. The defect of a compressed
+idempotent factors through its ancillary space. This also applies to every orthogonal projection. -/
 theorem sharpDilation_defect_rank_le {d m : ℕ}
     (P : Matrix (Fin d ⊕ Fin m) (Fin d ⊕ Fin m) ℂ) (hP : P * P = P) :
     (P.toBlocks₁₁ - P.toBlocks₁₁ ^ 2).rank ≤ m := by

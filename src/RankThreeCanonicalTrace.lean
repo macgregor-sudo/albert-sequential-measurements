@@ -55,7 +55,7 @@ def rankThreeCanonicalModel (hr : τ P.unit = 3) : RankThreeCubicModel E where
   cubic_identity := P.rankThree_cubic_identity hfr hr
 
 /-- The trace relation for arbitrary rank-three Euclidean Jordan algebras,
-with the canonical normalization on primitive idempotents. -/
+with the trace normalized to one on primitive idempotents. -/
 theorem canonical_fourPrimitive_trace_relation (hr : τ P.unit = 3) (p : Fin 4 → E)
     (hp : ∀ i, P.IsPrimitive (p i)) :
     let o := fun i j => τ (P.product (p i) (p j))

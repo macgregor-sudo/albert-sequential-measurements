@@ -132,7 +132,8 @@ theorem spectralConjugate_eq_of_simple {c : Fin 3 → ℝ} (hc : Function.Inject
   rw [← spectralConjugate_mul, ← mul_assoc, mul_inv_cancel, one_mul] at hh
   exact hh
 
-/-- The ordered eigenvalues and fixed flag are the entire spectral ambiguity. -/
+/-- The ordered eigenvalues and the eigenflag together determine the conjugate, and are determined
+by it. -/
 theorem spectralConjugate_eq_iff_of_strictAnti {c μ : Fin 3 → ℝ} (hc : StrictAnti c) (hμ : StrictAnti μ)
     (U V : SpectralUnitary) : spectralConjugate U c = spectralConjugate V μ ↔
       c = μ ∧ spectralConjugate U flagReferenceEigenvalues = spectralConjugate V flagReferenceEigenvalues := by

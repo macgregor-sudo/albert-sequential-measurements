@@ -4,9 +4,10 @@ module
 public import ChoiParameterCompactness
 public import FiniteMenuCompactness
 
-/-! All four fields of the fixed-dimensional compactness contract.
-Concrete PSD Choi data and actual unconditional chronological word evaluation
-are used throughout. CP/Kraus interpretation remains a separate explicit bridge.
+/-! All four fields of `FixedDimensionCompactnessObligations`.
+Concrete positive semidefinite Choi data and actual unconditional chronological word evaluation
+are used throughout. The interpretation by completely positive (Kraus) maps remains
+a separate explicit bridge.
 -/
 @[expose] public section
 noncomputable section

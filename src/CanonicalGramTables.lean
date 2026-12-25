@@ -3,9 +3,10 @@ module
 
 public import FiniteGramEquivalence
 
-/-! Matrix-only M1--M3 constraints on the fixed complete finite word domain.
-Their diagonal image is exactly the set of actual real vector-state tables.
-No sparse sublist is asserted to reconstruct a model. -/
+/-! The constraints of `FiniteGramWitness` on the matrix alone, for the fixed complete finite word
+domain: M1, positivity and normalization; M2, the two outcomes of a test add up; M3, opposite
+last outcomes are orthogonal. Their diagonal image is exactly the set of actual real vector-state
+tables. No sparse sublist is asserted to reconstruct a model. -/
 
 @[expose] public section
 noncomputable section
@@ -17,8 +18,8 @@ abbrev ReducedGramIndex (n L : ℕ) :=
 def emptyReducedGramIndex (n L : ℕ) : ReducedGramIndex n L :=
   ⟨[], empty_mem_reducedWordsUpTo L⟩
 
-/-- The word domain is fixed and complete. M2/M3 are literally those of the
-existing witness; only its redundant total probability function is removed. -/
+/-- The word domain is fixed and complete. M2 and M3 are literally those of
+`FiniteGramWitness`; only its redundant total probability function is removed. -/
 structure CanonicalGramConstraints {n L : ℕ}
     (G : Matrix (ReducedGramIndex n L) (ReducedGramIndex n L) ℝ) : Prop where
   positive : G.PosSemidef

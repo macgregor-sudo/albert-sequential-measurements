@@ -1,7 +1,7 @@
 # Attribution of adapted code
 
 The Lean software is licensed Apache-2.0 ([LICENSE](../LICENSE)). Its Lean code, mathematics and text were
-produced by AI systems (see the [README](../README.md)), except for three groups of adapted files: the
+prepared with AI systems (see the [README](../README.md)), except for three groups of adapted files: the
 declarations adapted from Physlib, listed below, were written by their upstream author; the
 modules under `src/Glennie/` are adapted from the contributor's earlier Palomar entry
 PALOMAR-2026-10-16-000013, whose production account is recorded there; and the ten modules under
@@ -94,7 +94,7 @@ The project uses these files with its existing Lean and Mathlib 4.36.0 pins.
 ## Related registered work by others (no code used)
 
 The registered Palomar entries below treat related mathematics; no file or declaration of them is
-used here, and this development proves its own versions of the overlapping results. The core paper
+used here, and this development proves its own versions of the overlapping results. The paper
 cites the three `ehrlich-b` repositories.
 
 | Entry | Repository and commit | Registered theorems |

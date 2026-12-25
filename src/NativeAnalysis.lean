@@ -12,8 +12,8 @@ public import Mathlib.Tactic.FunProp
 /-!+# Trace geometry and topology of the literal compact Albert coordinates
 
 The elementary algebra is in NativeAlbertLaws.
-This analytic module installs no global norm or multiplication on the native
-carriers. The continuous image proof of density compactness uses the definition
+This analytic module installs no global norm or multiplication on
+`Octonion` or `Albert`. The continuous image proof of density compactness uses the definition
 of positivity as a square, without cone convexity or a spectral theorem.
 -/
 

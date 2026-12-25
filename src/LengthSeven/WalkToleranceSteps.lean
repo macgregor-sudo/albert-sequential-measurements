@@ -12,7 +12,8 @@ namespace AlbertSequential.LengthSeven.LemmaA
 
 open WalkForm
 
-/-- The data used in the quantitative replay of the finite Lemma A reduction. -/
+/-- The data used in the quantitative replay of the finite reduction of Lemma A,
+that is, Lemma 5.7 of the paper (`lem:cer:gram28`). -/
 structure ShortTableInput {V : Type*} [AddCommGroup V] [Module ℝ V]
     (W : WalkForm V) (τ : TraceData) (ε : ℝ) : Prop where
   nonneg : 0 ≤ ε

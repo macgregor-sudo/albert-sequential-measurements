@@ -13,7 +13,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Appendix F (`thm:glennie`): General Four-Atom Polarised Glennie Identity
+# Appendix F of version 2 (`thm:glennie`): General Four-Atom Polarized Glennie Identity
 
 Proves `AlbertSequential.AppF.Pending.GlennieViolationStatement`,
 `AlbertSequential.AppF.Pending.GlennieViolationAnyOrder`, and the norm and vanishing identities
@@ -26,6 +26,8 @@ matching `thm:glennie`:
   `BlockA.GlennieWindowTrace` + `BlockA.GlennieDefect`.
 - Exported headlines: `glennieViolationStatement_holds`, `glennieViolationAnyOrder_holds`,
   `thm_glennie_normSq`, `thm_glennie_perm`, `thm_glennie_eq_zero_iff`, `thm_glennie`.
+
+A complex window is a complex subalgebra in the sense of the paper.
 -/
 
 @[expose] public section
@@ -318,7 +320,7 @@ private lemma triadditive_delta2 {J V : Type*} [AddCommGroup J] [AddCommGroup V]
   simp only [sub_eq_add_neg, h1, h2, h3, hn1, hn2, hn3]
   abel
 
-/-- In every special Jordan algebra `A⁺` (`A` associative, unital or not), the polarised
+/-- In every special Jordan algebra `A⁺` (`A` associative, unital or not), the polarized
 Glennie polynomial `glennieF` vanishes identically. -/
 theorem special_glennieF_eq_zero (a b c d : A) : glennieF (specialOps A) a b c d = 0 := by
   have hpsi : ∀ x y : A, glennieTerm (specialOps A) d x x x y y y = 0 := fun x y => by
@@ -416,7 +418,7 @@ theorem glennie_degenerate (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
   rw [hF0, hfp, mul_zero]
   rw [← zero_smul ℝ (0 : Albert), tracePairing_smul_left, zero_mul]
 
-/-! ## Part 3: Standard complex-window norm identity and nondegenerate reduction -/
+/-! ## Part 3: Norm identity in the standard complex subalgebra and nondegenerate reduction -/
 
 theorem glennie_of_standardComplexWindow
     {P₀ P₁ P₂ : Hermitian3} {pD : Albert}
@@ -550,7 +552,7 @@ theorem glennieViolationAnyOrder_holds :
     AlbertSequential.AppF.Pending.GlennieViolationAnyOrder :=
   AlbertSequential.AppF.Pending.anyOrder_of_statement glennieViolationStatement_holds
 
-/-- Paper Theorem `thm:glennie` (displayed norm-squared identity for four atoms). -/
+/-- Theorem `thm:glennie` of version 2 (displayed norm-squared identity for four atoms). -/
 theorem thm_glennie_normSq (pA pB pC pD : Albert)
     (hA : IsAtom pA) (hB : IsAtom pB) (hC : IsAtom pC) (hD : IsAtom pD) :
     tracePairing
@@ -563,7 +565,7 @@ theorem thm_glennie_normSq (pA pB pC pD : Albert)
     fin_cases i <;> assumption
   exact glennieViolationStatement_holds ![pA, pB, pC, pD] hp_atoms
 
-/-- Paper Theorem `thm:glennie` (permutation form over any three atoms in any order). -/
+/-- Theorem `thm:glennie` of version 2 (permutation form over any three atoms in any order). -/
 theorem thm_glennie_perm (pA pB pC pD : Albert)
     (hA : IsAtom pA) (hB : IsAtom pB) (hC : IsAtom pC) (hD : IsAtom pD)
     (σ : Equiv.Perm (Fin 4)) :
@@ -578,7 +580,8 @@ theorem thm_glennie_perm (pA pB pC pD : Albert)
     fin_cases i <;> assumption
   exact glennieViolationAnyOrder_holds σ ![pA, pB, pC, pD] hp_atoms
 
-/-- Paper Theorem `thm:glennie` (vanishing equivalence: `F(r_A, r_B, r_C, r_D) = 0 ↔ 𝒜 = 0`). -/
+/-- Theorem `thm:glennie` of version 2 (vanishing equivalence:
+`F(r_A, r_B, r_C, r_D) = 0 ↔ 𝒜 = 0`). -/
 theorem thm_glennie_eq_zero_iff (pA pB pC pD : Albert)
     (hA : IsAtom pA) (hB : IsAtom pB) (hC : IsAtom pC) (hD : IsAtom pD) :
     nativeGlennieF ((2 : ℝ) • pA - albertUnit) ((2 : ℝ) • pB - albertUnit)
@@ -610,7 +613,7 @@ theorem thm_glennie_eq_zero_iff (pA pB pC pD : Albert)
     obtain ⟨Q, hQ⟩ := (fourPointInvariant_eq_zero_iff ![pA, pB, pC, pD] hp_atoms).mp hA0
     exact glennie_of_quatWindow Q ![pA, pB, pC, pD] hQ
 
-/-- Paper Theorem `thm:glennie` (combined statement, as in core appendix `sec:tet`). -/
+/-- Theorem `thm:glennie` of version 2 (combined statement, as in its appendix `sec:tet`). -/
 theorem thm_glennie (pA pB pC pD : Albert)
     (hA : IsAtom pA) (hB : IsAtom pB) (hC : IsAtom pC) (hD : IsAtom pD) :
     let rA := (2 : ℝ) • pA - albertUnit

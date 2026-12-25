@@ -6,8 +6,8 @@ public import LengthSeven.NegativeVectors.Model
 /-!
 # Lemma B, part 3: the vectors `K_x[β]`, their sources, and the three vectors `Ξ_x`
 
-Paper: proof of lem:cer:negative, paragraphs "Sources", "Where the trace relation enters",
-"Six vectors", "The three vectors". Polar vectors `⟨u⟩ = (-u_B-u_C-u_D; u_B; u_C; u_D)`;
+Paper: version 2, proof of lem:cer:negative, paragraphs "Sources", "Where the trace relation
+enters", "Six vectors", "The three vectors". Polar vectors `⟨u⟩ = (-u_B-u_C-u_D; u_B; u_C; u_D)`;
 `ĥ_a' = ĥ_a - 1`, `ĥ_a'^* = ĥ_a^* - 1`;
 `K_B[β] = ⟨(μ_Cμ_D - d_2)β, (ĥ_2'ĥ_3' - μ_D ĥ_1'^*)β, (ĥ_2'^*ĥ_1'^* - μ_C ĥ_3')β⟩`, and `K_C`, `K_D`
 by the cyclic relabelling `B → C → D → B`, `1 → 2 → 3 → 1`;

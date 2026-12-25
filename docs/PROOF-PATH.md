@@ -1,6 +1,6 @@
 # Proof path of the compared theorems
 
-This guide follows the ten comparisons carried forward from version 2 and
+This guide follows the ten comparisons carried forward from software v2.0.0 and
 links to the five additional proof routes in [Solution](../src/Solution.lean).
 The translation theorems are in `AlbertChallenge.Bridge`.
 
@@ -68,9 +68,9 @@ Bridge: `seven_steps_bridge`, `seven_of_algebraic`, `six_of_algebraic` (`Bridge.
 2. `LengthSeven.tableValues_native` and `lengthSeven_e3_rules` (`LengthSeven.TableValues`): the Albert
    word probabilities satisfy the short-history relations, and a model that matches the yes-first words
    of length at most seven from `e/3` satisfies them too.
-3. [`LengthSeven.LemmaA.lemmaA`](../src/LengthSeven/GramTable/Main.lean#L178) expresses all 406 Gram entries
+3. [`LengthSeven.LemmaA.lemmaA`](../src/LengthSeven/GramTable/Main.lean#L180) expresses all 406 Gram entries
    between 28 path vectors as polynomials in the thirteen traces.
-4. [`LengthSeven.TableModel.tableModel`](../src/LengthSeven/ComparisonForm/Main.lean#L215) identifies the
+4. [`LengthSeven.TableModel.tableModel`](../src/LengthSeven/ComparisonForm/Main.lean#L216) identifies the
    entries with those of an explicit comparison form when the three overlaps at the base are nonzero.
 5. [`LemmaB.no_psd_realisation_traces`](../src/LengthSeven/NegativeVectors/Conclusion.lean#L60):
    under the trace relation, when `𝒜 > 0` and `0 < o_Ax < 1`, three
@@ -78,7 +78,7 @@ Bridge: `seven_steps_bridge`, `seven_of_algebraic`, `six_of_algebraic` (`Bridge.
    semidefinite form has these entries. For the native trace data, `nativeTraceData_overlap_bounds`
    uses the positive invariant to bound the three overlaps at the base. `native_traceRelation`
    gives the trace relation for four atoms, and `native_Acal` transfers the assumed positivity
-   to Lemma B's expression for the invariant. [Native walk-form proof](../src/Uniform/Main.lean#L100-L107)
+   to Lemma B's expression for the invariant. [Native walk-form proof](../src/Uniform/Main.lean#L101-L108)
 6. `LengthSeven.TableModel.no_walkForm_of_gram28Rules` and `LengthSeven.Uniform.uniform_walkForm`
    combine 2 to 5; `LengthSeven.Uniform.uniform_lengthSeven_e3_algebraic` (from `e/3`) and
    `LengthSeven.Uniform.uniform_lengthSix_pA_algebraic` (from `p_A`, through
@@ -96,9 +96,9 @@ Bridge: `six_step_model_bridge` (`Bridge.C12`).
 
 1. `fourPointInvariant_pos_of_generates` (`Bridge.AlbertHeadlines`) gives `0 < 𝒜`.
 2. `MatchingModels.prop_cer_quatpair_c` constructs two quaternionic quadruples sharing the six
-   pair overlaps and four triangle traces of the generating quadruple `p`. Their double-pair
+   overlaps and four shape invariants of the generating quadruple `p`. Their double-pair
    traces average to those of `p` with weights `λ` and `1 − λ`.
-3. For a generating target and these trace-matched comparators, the same weighted
+3. For `p` and these two quadruples, the same weighted
    average holds for the probabilities of all words through length six from `e/3`.
    [`nativeWordProbability_e3_affine_le_six`](../src/MatchingModels/UniversalSixAffinity.lean#L1982)
 4. `MatchingModels.c12BlockMixtureModel` and `MatchingModels.quatProj6_wordProb_e3`
@@ -195,15 +195,15 @@ Bridge: `isAtom_iff_primitive_bridge` (`Bridge.Atoms`), from `NativeAnalysis.isA
 
 ## Five additional comparison routes
 
-- [`tetrahedron_identity`](../src/Solution.lean#L124) uses
-  [`hilbert_tetrahedronNormalized_eq_zero`](../src/TetrahedronHilbert.lean#L124) to derive vanishing from the corner relations.
-- [`tetrahedron_trace_identity`](../src/Solution.lean#L137) uses
-  [`prop_Dacal_poly`](../src/ThirteenTracesAndAform.lean#L2396) for the identity relating the statistic and the polynomial.
-- [`albert_jordan_hom_eq_zero`](../src/Solution.lean#L150) uses
+- [`tetrahedron_identity`](../src/Solution.lean#L125) uses
+  [`hilbert_tetrahedronNormalized_eq_zero`](../src/TetrahedronHilbert.lean#L125) to derive vanishing from the corner relations.
+- [`tetrahedron_trace_identity`](../src/Solution.lean#L139) uses
+  [`prop_Dacal_poly`](../src/ThirteenTracesAndAform.lean#L2398) for the identity relating the statistic and the polynomial.
+- [`albert_jordan_hom_eq_zero`](../src/Solution.lean#L152) uses
   [`albertJordanHom_eq_zero`](../src/AlbertExceptionality.lean#L26), which propagates vanishing at one diagonal atom to the entire algebra.
-- [`positive_seven_step_margin`](../src/Solution.lean#L159) and
-  [`seven_steps_every_state`](../src/Solution.lean#L174) use the
-  [word-bound bridges](../src/Bridge/VersionThreeWordBounds.lean) to transport the anchored margin and the arbitrary-state exclusion.
+- [`positive_seven_step_margin`](../src/Solution.lean#L162) and
+  [`seven_steps_every_state`](../src/Solution.lean#L178) use the
+  [word-bound bridges](../src/Bridge/VersionThreeWordBounds.lean) to transport the margin on words beginning with yes on test `0` and the exclusion from every state.
 
 The [short-history reduction](../src/LengthSeven/ShortHistoryReduction.lean)
 proves the two conclusions of Lemma 5.5 from its three vector relations on a
@@ -220,10 +220,10 @@ of the model's functional.
 
 `seven_steps_exclude`: for every generating quadruple, matching is excluded on the words of length at
 most seven that begin with "yes" on test `0` (from `e/3`) and on all words of length at most six from
-`p 0`. Version 2 compared this exclusion and proved the margin and the every-state result in the
-library as `Ends.uniform_b` and `BlockB.cor_cer_everystate`. Version 3 also compares the
+`p 0`. Software v2.0.0 compared this exclusion and proved the margin and the every-state result in the
+library as `Ends.uniform_b` and `BlockB.cor_cer_everystate`. Releases from v3.0.0 on also compare the
 Hilbert-space results `positive_seven_step_margin` and `seven_steps_every_state`, with the
-scopes in the [current coverage table](CORE-V3-COVERAGE.md#compared-outcomes-added-for-version-3).
+scopes in the [coverage table](CORE-V3-COVERAGE.md#the-five-added-comparisons).
 
 `six_step_model`: existence of some representation on `ℂ¹²` matching the words of length at most six
 from `e/3`. Steps 2 to 4 construct a specific one, a mixture of two quaternionic quadruples with block
@@ -236,8 +236,8 @@ separates the table (`MatchingModels.no_classI_linearEq_le_six`,
 representations, not algebraic models. Its upper half also follows, in every universe, from
 `seven_steps_exclude`.
 
-`fourPoint_criterion`: parts (i) and (iii) of core `thm:fourpoint`. Parts (ii) and (iv) are
-`thm_fourpoint`, not compared.
+`fourPoint_criterion`: parts (i) and (iii) of Theorem 4.4. Parts (ii) and (iv) are in
+`thm_fourpoint` and `lemma_A_normal_nondegenerate`, not compared.
 
 `quadrupleS_spec`: the atom property and `𝒜 = 1/5832`. That `S` generates `J` follows with
 `fourPoint_criterion`.

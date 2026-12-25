@@ -4,17 +4,18 @@ module
 public import LengthSeven.ShortRules
 public import Mathlib.Tactic.LinearCombination
 
-/-! # Lemma A: the rule-step API for walk values
+/-! # Lemma A: the rule steps for walk values
 
 Walk values of Lemma A (lem:cer:gram28) are derived for generic letters `x, y, z` (an ordering
 of `B, C, D`).  Walks are written in *pattern letters* `PL = {A, X, Y, Z}` and evaluated by
-`PL.ev x y z` (`A ↦ 0`, `X ↦ x`, `Y ↦ y`, `Z ↦ z`).  A computable normalisation `pnorm`
+`PL.ev x y z` (`A ↦ 0`, `X ↦ x`, `Y ↦ y`, `Z ↦ z`).  A computable normalization `pnorm`
 (merge equal neighbours, strip end `A`'s) and `equivW` (equal after `pnorm`, possibly reversed)
 transport walk values (`L_conv`); `equivW p q = true` is closed by `decide` on concrete
 pattern lists, so no per-step list bookkeeping is needed.
 
 Each rule step of the derivation data is one `step*` lemma: from one rule fact (an instance of
-(R1_t), (R2_t), (R3_0), Lemma D or (W1)) it produces a scalar relation among walk values `L`
+(R1_t), (R2_t), (R3_0), the deletion rule, which pairs a yes history with the same history less one
+letter, or (W1), the value of a yes history) it produces a scalar relation among walk values `L`
 of explicitly listed pattern walks.  The rule facts are taken from `UsedRules`, whose finite
 list `usedInsts` of pattern instances is generated (file `Instances.lean`).
 
@@ -74,7 +75,7 @@ theorem PL.ord {x y z : Letter} (h : IsOrderingBCD x y z) (a b c : PL)
   exact ⟨PL.ev_ne h a .A ha, PL.ev_ne h b .A hb, PL.ev_ne h c .A hc, PL.ev_ne h a b hab',
     PL.ev_ne h b c hbc, PL.ev_ne h a c hac⟩
 
-/-! ## Sorting the arguments of `R` (normal form of trace atoms) -/
+/-! ## Sorting the arguments of `R` (normal form of the symbols `o`, `R`, `ω`) -/
 
 theorem R_213 (τ : TraceData) (a b c : Letter) : τ.R b a c = τ.R a b c := τ.R_symm12 b a c
 theorem R_132 (τ : TraceData) (a b c : Letter) : τ.R a c b = τ.R a b c := τ.R_symm23 a c b
@@ -85,7 +86,7 @@ theorem R_312 (τ : TraceData) (a b c : Letter) : τ.R c a b = τ.R a b c :=
 theorem R_321 (τ : TraceData) (a b c : Letter) : τ.R c b a = τ.R a b c :=
   (τ.R_symm12 c b a).trans (R_231 τ a b c)
 
-/-! ## Computable walk normalisation on pattern words -/
+/-! ## Computable walk normalization on pattern words -/
 
 /-- Merge equal neighbours. -/
 def pmerge : List PL → List PL
@@ -241,7 +242,7 @@ theorem stepR2 {t : List PL} {q s m : PL}
   rw [← L_conv W _ rfl _ _ h1, ← L_conv W _ rfl _ _ h2, ← L_conv W _ rfl _ _ h3]
   simpa only [List.map_append, List.map_cons] using L_of_R2 W τ hr (e.map (PL.ev x y z))
 
-/-- (R3_0) (Lemma 2) as a step: `L(a b c A e) + L(c b a A e) = 2 ω_b L(e)`. -/
+/-- (R3_0) as a step: `L(a b c A e) + L(c b a A e) = 2 ω_b L(e)`. -/
 theorem stepL2 {a b c : PL}
     (hr : W.R3Holds τ (PL.ev x y z a) (PL.ev x y z b) (PL.ev x y z c))
     (e w1 w2 w3 : List PL) (h1 : equivW (a :: b :: c :: .A :: e) w1 = true)
@@ -251,7 +252,7 @@ theorem stepL2 {a b c : PL}
   rw [← L_conv W _ rfl _ _ h1, ← L_conv W _ rfl _ _ h2, ← L_conv W _ rfl _ _ h3]
   simpa only [List.map_append, List.map_cons, PL.ev_A] using L_of_R3 W τ hr (e.map (PL.ev x y z))
 
-/-- (W1) as a step: `L(u ū) = ∏ o` along `A u`. -/
+/-- (W1) as a step: `L(u u^rev) = ∏ o` along `A u`, where `u^rev` is `u` reversed. -/
 theorem stepY {u : List PL}
     (hr : W.normSq (W.pathVec (u.map (PL.ev x y z))) = τ.chainProd (0 :: u.map (PL.ev x y z)))
     (w : List PL) (h : equivW (u ++ u.reverse) w = true) :
@@ -259,7 +260,7 @@ theorem stepY {u : List PL}
   rw [← L_conv W _ rfl _ _ h]
   simpa only [List.map_append, List.map_reverse] using L_of_chain W hr
 
-/-- Lemma D as a step. -/
+/-- The deletion rule as a step. -/
 theorem stepD {u : List PL} {a n : PL} {r : List PL}
     (hr : W.form (W.pathVec (u.map (PL.ev x y z) ++ PL.ev x y z a :: PL.ev x y z n :: r.map (PL.ev x y z)))
         (W.pathVec (u.map (PL.ev x y z) ++ PL.ev x y z n :: r.map (PL.ev x y z))) =
@@ -274,7 +275,7 @@ theorem stepD {u : List PL} {a n : PL} {r : List PL}
 
 end Walks
 
-/-! ## Pattern rule instances and the rule package consumed by the walk lemmas -/
+/-! ## Pattern rule instances and the rules used by the walk lemmas -/
 
 /-- A rule instance in pattern letters (for generic `x, y, z`).  (R3_0) is not listed: it is
 the separate field `UsedRules.r3`. -/
@@ -287,8 +288,8 @@ inductive PatInst
 
 namespace PatInst
 
-/-- The interface rule instance at the assignment `(x, y, z)`.  For `r2` the first inner
-letter `s` is the sandwiched one (`r2Words t q s m`). -/
+/-- The `RuleInstance` at the assignment `(x, y, z)`.  For `r2` the first inner
+letter `s` is the one that appears twice in the longest words (`r2Words t q s m`). -/
 def toRule (x y z : Letter) : PatInst → RuleInstance
   | r1 t q v => .r1 (yesWord (t.map (PL.ev x y z))) (PL.ev x y z q) (PL.ev x y z v)
   | r2 t q s m => .r2 (yesWord (t.map (PL.ev x y z))) (PL.ev x y z q) (PL.ev x y z s) (PL.ev x y z m)
@@ -304,8 +305,8 @@ def ok : PatInst → Bool
   | delete u a n r => decide ((u ++ a :: n :: r).length ≤ 5)
   | chain u => decide (u.length ≤ 5)
 
-/-- Coverage of the forcing words by a word set `S` (read from `p_A`).  For (R2) either choice
-of the sandwiched letter will do (lem:cer:gram28 (ii)). -/
+/-- The word set `S` (read from `p_A`) contains the words whose probabilities imply the instance.
+For (R2) the words for one of the orders `(s, m)` and `(m, s)` suffice (lem:cer:gram28 (ii)). -/
 def Covered (S : Set (Word Letter)) (x y z : Letter) : PatInst → Prop
   | r2 t q s m =>
       Covers S (r2Words (yesWord (t.map (PL.ev x y z))) (PL.ev x y z q) (PL.ev x y z s) (PL.ev x y z m)) ∨

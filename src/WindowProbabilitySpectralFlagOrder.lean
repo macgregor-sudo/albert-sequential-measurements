@@ -64,7 +64,8 @@ theorem eigenvalues_range_spectralConjugate (U : SpectralUnitary) (c : Fin 3 →
     obtain ⟨z, hz, hzc⟩ := hh
     rwa [Complex.ofReal_injective hzc] at hz
 
-/-- On every ordered angular conjugation image, the actual sorted spectrum is the input diagonal. -/
+/-- For a unitary conjugate of a strictly decreasing real diagonal matrix, the sorted spectrum is
+that diagonal. -/
 theorem sortedHermitianSpectrum_spectralConjugate (U : SpectralUnitary) (c : Fin 3 → ℝ)
     (hc : StrictAnti c) (hX : (spectralConjugate U c).IsHermitian) : sortedHermitianSpectrum hX = c := by
   have he := (sortedHermitianSpectrum_range_eq hX).trans (eigenvalues_range_spectralConjugate U c hX)

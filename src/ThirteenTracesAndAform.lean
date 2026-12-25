@@ -52,6 +52,8 @@ Formalizes:
    and principal-ideal theorem `fourAtom_trace_ideal_principal` (`rem:fp:tracerel-rank(a)`) via
    monic division in `MvPolynomial (Fin 13) ℝ`.
 
+The label `rem:fp:tracerel-rank` is of version 2 of the paper; the others are in version 4 too.
+
 No `Mul`, `One`, `Star`, or `Norm` instance is installed on `Octonion` or `Albert`.
 -/
 

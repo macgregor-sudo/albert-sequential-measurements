@@ -34,7 +34,8 @@ private theorem lintegral_gramSpectralPartition {C : SpectralAngularChart} (A : 
   intro x hx v _
   rw [sortedSpectrumAtCoords_angularCoordinateBlock (A.translate i) x hx.1 v]
 
-/-- The raw Gram probability is carried by the coordinates covered by the actual spectral atlas. -/
+/-- The raw Gram probability is carried by the matrices with positive, strictly
+decreasing spectrum. -/
 theorem ae_rawFourColumnGramSpectralRegion :
     ∀ᵐ M ∂rawFourColumnHermitianGramLaw,
       hermitianMatrixRealCoordinateEquiv M ∈ spectralFlagCoordinateRegion spectralPositiveChamber := by
@@ -109,7 +110,7 @@ private theorem lintegral_rawFourColumnSpectrum_eq_chart (g : (Fin 3 → ℝ) �
   exact hEmb.lintegral_map (fun M => w M * g (sortedGramSpectrum M))
 
 /-- The ordered unnormalized eigenvalues of the actual complex four-column Gram law
-have the exact normalized squared-Vandermonde weight on the positive chamber. -/
+have the exact normalized squared-Vandermonde weight on the descending positive chamber. -/
 theorem lintegral_rawFourColumnSpectrum_eq_weight (g : (Fin 3 → ℝ) → ℝ≥0∞) (hg : Measurable g) :
     (∫⁻ M, g (sortedGramSpectrum M) ∂rawFourColumnHermitianGramLaw) =
       (∫⁻ x in spectralPositiveChamber, spectralFourColumnWeight x)⁻¹ *

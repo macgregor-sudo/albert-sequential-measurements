@@ -102,7 +102,8 @@ theorem gram_within_e3 (M : AlgebraicProjectiveData Letter A)
 
 end Algebraic
 
-/-- Real or complex physical word probabilities and the associated conditioned walk. -/
+/-- Word probabilities of a real or complex Hilbert-space model and the associated conditioned walk.
+-/
 theorem gram_within_e3_hilbert {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] [CompleteSpace H] (M : HilbertProjectiveData Letter 𝕜 H)
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
@@ -118,7 +119,8 @@ theorem gram_within_e3_hilbert {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGrou
   rw [← he]
   exact hb i j
 
-/-- Right-quaternionic physical word probabilities and the associated conditioned walk. -/
+/-- Word probabilities of a right quaternionic Hilbert-space model and the associated conditioned
+walk. -/
 theorem gram_within_e3_quaternionic {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] {Q : QuaternionicOperatorStructure H} (M : QuaternionicProjectiveData Letter Q)
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))

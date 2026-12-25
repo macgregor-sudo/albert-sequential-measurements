@@ -6,12 +6,12 @@ public import HilbertModelSeparation
 public import AlgebraicProjectiveNoGo
 public import PentadArityAndHelly
 
-/-! # Composing corollaries: cor:fp:noideal and thm:pentad (b)
+/-! # Composing corollaries: cor:fp:noideal and thm:pentad (b) of version 2
 
 Both are a few lines from earlier results (the all-history reconstruction and the
 obstruction `algebraicProjective_not_matches_generating_atoms`, its Hilbert/quaternionic
 forms, `fourPointInvariant_pos_iff`, `pentadF_isAtom`, `pentadF_generatesAlbert`); no
-separation contract is assumed. `cor:fp:noideal` is also recovered from the native
+separation statement is assumed. `cor:fp:noideal` is also recovered from the native
 length-seven chain (`noideal_of_uniform_*`), which is a different route to the same statement.
 -/
 
@@ -21,7 +21,7 @@ namespace AlbertSequential.LengthSeven.Uniform
 
 open AlbertSequential AlbertSequential.LengthSeven
 
-/- Lean 4.36 / Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in this non-module file
+/- Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in a non-module file (not this one)
 defeq checks of `0 < fourPointInvariant p` would evaluate the invariant. No proof here needs its body. -/
 attribute [local irreducible] fourPointInvariant
 
@@ -69,7 +69,7 @@ theorem noideal_of_uniform_quaternionic {H : Type*} [NormedAddCommGroup H]
 
 end NoIdeal
 
-/-! ## thm:pentad (b): the five tests `F` have no sequential projective representation,
+/-! ## thm:pentad (b) of version 2: the five tests `F` have no sequential projective representation,
 for any native initial element (in particular any state of `𝕁`) -/
 
 theorem pentad_b_algebraic {A : Type*} [Ring A] [StarRing A] [Module ℝ A]

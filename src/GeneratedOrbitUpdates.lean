@@ -3,7 +3,7 @@ module
 public import GeneratedReflectionOrbit
 public import NativeOrbitLifts
 
-/-! Native quadratic-update and reflection transport for a general primitive menu. -/
+/-! Native quadratic-update and reflection transport for a general family of primitive tests. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.UnitalJordanProduct

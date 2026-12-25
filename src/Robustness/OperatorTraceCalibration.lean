@@ -12,7 +12,7 @@ namespace AlbertSequential
 variable {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Ring A] [StarRing A] [Module ℝ A] (T : TraceBaseNormData E)
 
-/-- A trace-norm operator carrier with its trace pairing and literal sandwiches. -/
+/-- A trace-norm space of operators with its trace pairing and literal sandwiches. -/
 structure OperatorTraceData where
   val : E →ₗ[ℝ] A
   injective : Function.Injective val

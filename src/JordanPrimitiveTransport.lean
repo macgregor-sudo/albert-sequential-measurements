@@ -4,7 +4,7 @@ public import JordanProductTransport
 public import JordanProductQuadratic
 
 /-! Actual primitivity and quadratic maps under genuine product-preserving
-linear equivalences. No assumed statement-library interface. -/
+linear equivalences. No statement is assumed without proof. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.UnitalJordanProduct

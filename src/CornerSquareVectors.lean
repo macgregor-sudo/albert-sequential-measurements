@@ -3,7 +3,7 @@ module
 
 public import ResidualPathLinearExtension
 
-/-! The literal square-defect vector builder and its extension. Every
+/-! The literal square-defect vectors and their extension. Every
 unitarity and Hermitian defect remains in the produced residual list. -/
 @[expose] public section
 noncomputable section

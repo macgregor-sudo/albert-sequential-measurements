@@ -5,9 +5,9 @@ public import AlbertUniformSeparation
 public import HilbertClassIConstructor
 public import QuaternionicClassIConstructor
 
-/-! The common native finite separator acts on actual arbitrary-Hilbert
-real/complex/right-quaternionic projective models, with their original states.
-The SAME coefficients precede all three independent carrier universes. -/
+/-! One separating inequality for word probabilities, with one finite list of coefficients,
+holds for all actual projective models on real, complex and right quaternionic Hilbert spaces, with
+their original states. The three kinds of Hilbert space may lie in three independent universes. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -64,8 +64,8 @@ theorem rightQuaternionicFunctional_nonnegative
     exact M.toAlgebraic_probability w
   simpa only [heq] using h
 
-/-- All carrier universes and models occur AFTER the one native choice of
-L,c,γ. Only the native side is restricted to trace-one positive densities. -/
+/-- One choice of L,c,γ serves all Hilbert spaces and all models of the three kinds.
+Only the native side is restricted to trace-one positive densities. -/
 theorem uniformHilbertSeparator_generating_atoms {n : ℕ} (p : Fin n → Albert)
     (hp : ∀ i, IsAtom (p i)) (hg : GeneratesAlbert p) :
     ∃ L : ℕ, ∃ c : FiniteRealWordFunctional n, ∃ γ : ℝ,

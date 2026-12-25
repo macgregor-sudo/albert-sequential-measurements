@@ -15,7 +15,7 @@ open AlbertSequential AlbertSequential.LengthSeven.LemmaA
 open WalkForm ShortTableInput
 
 set_option hygiene false in
-/-- Unfold pattern evaluation and chains; sort the arguments of the trace atoms. -/
+/-- Unfold pattern evaluation and chains; sort the arguments of the symbols `o`, `R`, `ω`. -/
 local macro "walk_nf" : tactic =>
   `(tactic| (try simp only [List.map_cons, List.map_nil, PL.ev_A, PL.ev_X, PL.ev_Y, PL.ev_Z,
     List.getLastD_cons, List.getLastD_nil, TraceData.chainProd, WalkForm.L_nil,
@@ -1085,7 +1085,7 @@ def caseCost (τ : TraceData) (x y z : Letter) : Fin 72 → ℝ :=
     walk_S23Cost τ x y z,
     walk_S24Cost τ x y z]
 
-/-- One budget for the entire 28-history Gram table. -/
+/-- One budget for all Gram entries of the 28 histories. -/
 def gramCost (τ : TraceData) : ℝ :=
   ∑ x : Letter, ∑ y : Letter, ∑ z : Letter, ∑ k : Fin 72, |caseCost τ x y z k|
 

@@ -71,7 +71,8 @@ variable [FiniteDimensional ℝ E] (hfr : P.FormallyReal)
 
 local notation "τ" => P.canonicalTraceOfFormallyReal hfr
 
-/-- The product of the consecutive canonical overlaps after the first letter. -/
+/-- The product of the consecutive overlaps after the first letter, for the trace with value one on
+primitive idempotents. -/
 def primitiveRunTransitions (p : I → E) : Outcome I → Word I → ℝ
   | _, [] => 1
   | a, b :: w =>

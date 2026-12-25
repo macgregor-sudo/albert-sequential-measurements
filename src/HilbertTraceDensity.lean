@@ -90,7 +90,8 @@ private theorem equality_on_positive_of_dyads
   exact sub_eq_zero.mp (abs_nonpos_iff.mp hz)
 
 /-- The positive finite-trace vector dyads determine every trace-dominated positive functional
-on the whole signed carrier. The positive factorization input is available for R and C. -/
+on the whole space `signedFiniteTrace`. The positive factorization input is available for R
+and C. -/
 theorem positiveFunctional_ext_of_rankOne
     (factor : ∀ {T : H →L[𝕜] H}, T.IsPositive →
       ∃ B : H →L[𝕜] H, B ∘L ContinuousLinearMap.adjoint B = T)

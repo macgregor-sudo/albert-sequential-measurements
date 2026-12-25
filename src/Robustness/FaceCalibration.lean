@@ -4,9 +4,9 @@ module
 public import Robustness.TraceBaseNorm
 public import Robustness.PositiveQuadraticCrossBound
 
-/-! The noncomputational positive-map face-calibration engine. The explicit
-trace-base and positive block interface is general; an actual arbitrary R/C/H
-trace-class/spectral instance remains a separate native proof obligation.
+/-! The face-calibration estimate for positive maps, stated for abstract trace and norm
+data with a positive block decomposition. Real, complex and quaternionic trace-class
+operators are not treated here.
 -/
 @[expose] public section
 noncomputable section

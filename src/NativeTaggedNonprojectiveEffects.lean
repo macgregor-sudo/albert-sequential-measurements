@@ -196,7 +196,7 @@ theorem complexifyRenamedRealFiniteKrausModel_action_one_ne_effect
   apply h
   exact complexify_renameRealMatrix_injective e he
 
-/-- The paper's general spinor construction realizes the native table on
+/-- The general spinor construction of version 2 realizes the native table on
 complex dimension `17*n+1` and has a nonprojective, non-Lüders yes branch. -/
 theorem exists_nativeGeneral_nonprojective_simulation {n : ℕ} (p : Fin n → Albert)
     (hp : ∀ i, IsAtom (p i)) (hgen : GeneratesAlbert p) (ρ : Albert) (hρ : IsDensity ρ) :

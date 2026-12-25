@@ -5,7 +5,7 @@ public import Robustness.HilbertAmplitudeErrors
 public import Mathlib.Tactic.Choose
 
 /-! Exact chronological probability transport to an actual projective model
-on the same R/C Hilbert space with its original arbitrary self-adjoint state.
+on the same real or complex Hilbert space with its original arbitrary self-adjoint state.
 The two original branches are supplied separately; the false branch is not
 defined as one minus the true branch. -/
 @[expose] public section

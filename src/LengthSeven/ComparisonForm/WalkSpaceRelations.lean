@@ -238,7 +238,7 @@ theorem comparison_R3 (x y z : Letter) (h : IsOrderingBCD x y z) :
   have hz := comparison_m_ne_zero τ hB hC hD z
   field_simp
 
-/-- The actual, potentially indefinite comparison form satisfies all the
+/-- The actual, possibly indefinite comparison form satisfies all the
 paper's short vector relations. -/
 theorem comparison_hypotheses : AlgebraicWalkHypotheses CW τ where
   singleton := comparison_singleton τ hB hC hD

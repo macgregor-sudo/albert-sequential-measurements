@@ -21,7 +21,7 @@ namespace AdaptiveWordExperiment
 
 variable {I O E F : Type*}
 
-/-- Sum of terminal scores weighted by the masses of the actual updated states. -/
+/-- Sum of terminal scores weighted by the value of `mass` on the actual updated states. -/
 def run (update : Outcome I → E → E) (mass : E → ℝ) (score : O → ℝ) :
     AdaptiveWordExperiment I O → E → ℝ
   | .result label, x => score label * mass x
@@ -61,7 +61,7 @@ theorem run_eq_of_all_word_probabilities
 end AdaptiveWordExperiment
 
 /-- The same 68-dimensional realization works for every finite adaptive
-selection of the four tested atoms, including random selection. -/
+selection of the four tested atoms, including random selection, starting from `e/3`. -/
 theorem exists_nativeFour_adaptive_instrument_68 (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) :
     ∃ r : BinaryKrausRealization 68 (Fin 4), IsRealKrausRealization r ∧
       ∀ (O : Type*) (t : AdaptiveWordExperiment (Fin 4) O) (score : O → ℝ),

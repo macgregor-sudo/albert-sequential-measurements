@@ -9,19 +9,19 @@ public import MatchingModels.MatrixClassIBridge
 # Universal Six-Step Indistinguishability (`prop:cer:universalsix`)
 
 Combines:
-- `prop_cer_quatpair_c` (`MatchingModels.QuatPair`), producing two quaternionic-window
-  atom quadruples `qPlus`, `qMinus` in `standardQuaternionicWindow` whose `λ`-convex mixture
-  reproduces all 13 basic traces of `p` (`0 < λ < 1`);
+- `prop_cer_quatpair_c` (`MatchingModels.QuatPair`), producing two quadruples of atoms
+  `qPlus`, `qMinus` in the standard quaternionic subalgebra (`standardQuaternionicWindow`) whose
+  `λ`-convex mixture reproduces all 13 basic traces of `p` (`0 < λ < 1`);
 - `nativeWordProbability_e3_affine_le_six` (`MatchingModels.UniversalSixAffinity`), showing that
   on every word of length `≤ 6` starting from `e/3`, the native octonionic probability of `p`
   equals `λ * Pr_{qPlus}(w | e/3) + (1 - λ) * Pr_{qMinus}(w | e/3)`;
 - `c12BlockMixtureModel` and `quatProj6_wordProb_e3` (`MatchingModels.MatrixClassIBridge`),
-  realizing that `λ`-convex combination explicitly as a `ℂ¹²` Class-(I) model with rank-`2`
+  realizing that `λ`-convex combination explicitly as a `ℂ¹²` class (I) model with rank-`2`
   block projections `χ(qPlus_i) ⊕ χ(qMinus_i)` and state `λ (I_6 / 6) ⊕ (1 - λ) (I_6 / 6)`.
 
-Deduces real-Hilbert, quaternionic, and algebraic Class-(I) matching models on words of length
-`≤ 6`, as well as the absence of any Class-(I) linear equality or inequality violation
-supported on words of length `≤ 6`.
+Deduces matching real and quaternionic class (I) models and matching algebraic models on words of
+length `≤ 6`. No linear equality or inequality supported on words of length `≤ 6` and valid for all
+complex models on `ℂ¹²` is violated by the word probabilities of `p` from `e/3`.
 -/
 
 @[expose] public section
@@ -33,10 +33,10 @@ namespace AlbertSequential.MatchingModels
 open AlbertSequential
 
 /-- Detailed witness form of `prop:cer:universalsix`: there are atoms `qPlus i`, `qMinus i` of
-the standard quaternionic window and `0 < λ < 1` such that the `ℂ¹²` model `M` is *the* block
+the standard quaternionic subalgebra and `0 < λ < 1` such that the `ℂ¹²` model `M` is *the* block
 mixture `c12BlockMixtureModel Pplus Pminus … λ …`, i.e. projections `Pplus i ⊕ Pminus i` with
 density matrix `λ (I_6 / 6) ⊕ (1 - λ) (I_6 / 6)`, where `Pplus = ι_ℍ ∘ qPlus` and
-`Pminus = ι_ℍ ∘ qMinus` (`quatProj6`, the symplectic embedding of the window into
+`Pminus = ι_ℍ ∘ qMinus` (`quatProj6`, the symplectic embedding of the subalgebra into
 `6 × 6` complex matrices) are Hermitian idempotents of trace `2`. This `M` is the `λ`-mixture of
 the two quaternionic tables and matches `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)` on
 all words of length `≤ 6`. -/
@@ -117,7 +117,8 @@ theorem prop_cer_universalsix_witness (p : Fin 4 → Albert) (hp : ∀ i, IsAtom
     hprob_mix, hprob_match⟩
 
 /-- **`prop:cer:universalsix` (`ℂ¹²` form)**: for any four atoms `p` with
-`0 < fourPointInvariant p`, there exists a `ℂ¹²` complex Hilbert projective model matching
+`0 < fourPointInvariant p`, there exists a complex sequential projective
+representation on `ℂ¹²` matching
 `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)` on all words of length `≤ 6`. -/
 theorem prop_cer_universalsix_c12 (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
@@ -128,7 +129,7 @@ theorem prop_cer_universalsix_c12 (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p 
     prop_cer_universalsix_witness p hp hA
   exact ⟨M, hmatch⟩
 
-/-- Real-Hilbert Class-(I) model matching `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`
+/-- Real-Hilbert class (I) model matching `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`
 on all words of length `≤ 6`, obtained from the `ℂ¹²` witness via `hilbertComplexToReal`. -/
 theorem prop_cer_universalsix_real (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
@@ -141,7 +142,7 @@ theorem prop_cer_universalsix_real (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p
   rw [hilbertComplexToReal_probability MC w]
   exact hMC w hw
 
-/-- Quaternionic Class-(I) model matching `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`
+/-- Quaternionic class (I) model matching `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`
 on all words of length `≤ 6`, obtained from the `ℂ¹²` witness via
 `hilbertComplexToQuaternionic`. -/
 theorem prop_cer_universalsix_quaternionic (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
@@ -155,7 +156,7 @@ theorem prop_cer_universalsix_quaternionic (p : Fin 4 → Albert) (hp : ∀ i, I
   rw [hilbertComplexToQuaternionic_state_wordEffect MC w]
   exact hMC w hw
 
-/-- Algebraic Class-(I) model matching `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`
+/-- Algebraic model matching `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`
 on all words of length `≤ 6`. -/
 theorem prop_cer_universalsix_algebraic (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
@@ -183,8 +184,8 @@ private theorem wordLinearEval_congr_le_six (terms : List (ℝ × Word (Fin 4)))
   refine List.map_congr_left fun t ht => ?_
   rw [hagree t.2 (hterms t ht)]
 
-/-- No Class-(I) linear equality supported on words of length `≤ 6` is violated by
-`nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`. -/
+/-- No linear equality valid for all complex models on `ℂ¹²` and supported on words of
+length `≤ 6` is violated by `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`. -/
 theorem no_classI_linearEq_le_six (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) (terms : List (ℝ × Word (Fin 4)))
     (hterms : ∀ t ∈ terms, t.2.length ≤ 6) (rhs : ℝ)
@@ -195,8 +196,8 @@ theorem no_classI_linearEq_le_six (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p 
   rw [← wordLinearEval_congr_le_six terms hterms hmatch]
   exact hvalid M
 
-/-- No Class-(I) linear inequality supported on words of length `≤ 6` is violated by
-`nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`. -/
+/-- No linear inequality valid for all complex models on `ℂ¹²` and supported on words of
+length `≤ 6` is violated by `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`. -/
 theorem no_classI_linearIneq_le_six (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) (terms : List (ℝ × Word (Fin 4)))
     (hterms : ∀ t ∈ terms, t.2.length ≤ 6) (rhs : ℝ)
@@ -207,9 +208,9 @@ theorem no_classI_linearIneq_le_six (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (
   rw [← wordLinearEval_congr_le_six terms hterms hmatch]
   exact hvalid M
 
-/-- Universal Class-(I) formulation of `no_classI_linearEq_le_six`: any linear equality
-supported on words of length `≤ 6` valid in every complex Hilbert projective model also holds
-for `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`. -/
+/-- Universal complex Hilbert formulation of `no_classI_linearEq_le_six`: any linear equality
+supported on words of length `≤ 6` valid in every complex sequential projective
+representation also holds for `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`. -/
 theorem no_classI_universalLinearEq_le_six (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) (terms : List (ℝ × Word (Fin 4)))
     (hterms : ∀ t ∈ terms, t.2.length ≤ 6) (rhs : ℝ)

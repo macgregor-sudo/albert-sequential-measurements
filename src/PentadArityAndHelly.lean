@@ -17,8 +17,10 @@ import ElevenWords.ElevenSupport
 /-!
 # The Pentad, Arity, and Quaternionic/Special Helly Theorems
 
-Formalizes parts of core `sec:five` and of the appendix on proper subalgebras (`thm:pentad`, `prop:arity`, `lem:five:helly`, `cor:helly`, and negative control
-`lineHellyCounterexample6`) in `PentadArityAndHelly.lean`.
+Formalizes parts of `sec:five` of version 2 of the paper and of its appendix on proper subalgebras
+(`thm:pentad`, `prop:arity`, `lem:five:helly`, `cor:helly`, and the counterexample
+`lineHellyCounterexample6`) in `PentadArityAndHelly.lean`. The labels are those of version 2. The
+pentad is the family of five atoms `pentadF` studied there.
 -/
 
 @[expose] public section
@@ -4859,7 +4861,7 @@ private theorem line_erase_upper_bound {k : CDLevel} (T : Finset Albert)
   | H => change T.card ≤ 4; change n - 1 ≤ 2 at hchain; omega
   | O => change T.card ≤ 5; change n - 1 ≤ 3 at hchain; omega
 
-/-! ### Bargmann Invariant and Real Gram-Schmidt in `ℂ³` -/
+/-! ### Bargmann Invariant and Real Gram–Schmidt in `ℂ³` -/
 
 private def vecIp3 (x y : Fin 3 → ℂ) : ℂ := ∑ a : Fin 3, star (x a) * y a
 

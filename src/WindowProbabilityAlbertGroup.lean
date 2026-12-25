@@ -21,7 +21,7 @@ namespace AlbertSequential.WindowProbability
 open MeasureTheory Set
 open scoped AlbertSequential.WindowProbability
 
-/-- The automorphism carrier equipped with group and topology instances. -/
+/-- The set of automorphisms equipped with group and topology instances. -/
 def AlbertAutomorphismGroup := Glennie.CompactAutomorphism
 
 namespace AlbertAutomorphismGroup
@@ -140,7 +140,7 @@ instance : orbitAveragingMeasure.IsMulRightInvariant := by
 
 end AlbertAutomorphismGroup
 
-/-- The atom carrier with the Borel subspace measurable structure. -/
+/-- The set of atoms with the Borel subspace measurable structure. -/
 abbrev AlbertAtomSpace := {p : Albert // IsAtom p}
 
 open NativeAnalysis

@@ -66,8 +66,8 @@ theorem native_same_test_two_state_model (p ρ : Albert) (hp : IsAtom p) (bs : L
       rw [albertTrace_quadraticMap, nativeOutcome_idempotent f (fun _ => hp.1), tracePairing_comm]
     · simp [persistentAnswerProbability, h, albertTrace_zero]
 
-/-- Any prescribed first yes has a density and a real projective realization
-matching all of the words starting with that yes. -/
+/-- Any prescribed first yes has a density and a real sequential projective
+representation matching all of the words starting with that yes. -/
 theorem native_fixedHead_matches_some_density {I : Type*} (p : I → Albert) (i : I) (hi : IsAtom (p i)) :
     ∃ (ρ : Albert) (M : AlgebraicProjectiveData I ℝ), IsDensity ρ ∧
       ∀ w : Word I,

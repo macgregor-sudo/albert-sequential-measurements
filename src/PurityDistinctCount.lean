@@ -4,7 +4,8 @@ module
 public import ElevenWords.ElevenSupport
 import Std.Data.TreeSet.Lemmas
 
-/-! Distinct raw `(t, q, v)` keys of the purity applications in companion Appendix A.4. -/
+/-! Distinct raw `(t, q, v)` keys of the purity applications in Appendix A.4 of the companion paper
+of version 2. -/
 
 @[expose] public section
 namespace AlbertSequential.BlockB
@@ -26,7 +27,7 @@ private theorem distinctApplications_nodup : distinctApplications.toList.Nodup :
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 2000000 in
-/-- The application ledger has 1,118 distinct raw triples before word reduction. -/
+/-- The list of applications has 1,118 distinct raw triples before word reduction. -/
 theorem ledgerApplications_distinct_card : ledgerApplications.toFinset.card = 1118 := by
   rw [← distinctApplications_toFinset,
     List.toFinset_card_of_nodup distinctApplications_nodup, Std.TreeSet.length_toList]

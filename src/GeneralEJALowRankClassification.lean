@@ -151,7 +151,8 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
 local notation "τ" => P.canonicalTraceOfFormallyReal hfr
 
-/-- The trace-free part of a rank-two EJA realizes its actual spin-factor product. -/
+/-- The trace-free part of a rank-two Euclidean Jordan algebra realizes its actual
+spin-factor product. -/
 theorem faithfulHermitianEmbedding_of_rank_two (hrank : τ P.unit = 2) :
     ∃ d, Nonempty (FaithfulHermitianJordanEmbedding P d) := by
   let t : E →ₗ[ℝ] ℝ := (1 / 2 : ℝ) • τ

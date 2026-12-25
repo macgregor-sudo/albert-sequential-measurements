@@ -16,7 +16,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Calculation `prop:Dfails`: Explicit `ℂ^12` Model with `D_tet = 1/12 > 0`
 
-Formalizes Calculation `prop:Dfails` and Appendix `app:cert:models`:
+Formalizes Calculation `prop:Dfails` and Appendix `app:cert:models` of version 2 of the paper:
 1. Explicit `4 × 4` skew-Hermitian anticommuting matrices `dfailsC1, dfailsC2, dfailsC3`
    with `C_k^2 = -1`, `J = C_1 C_2 C_3 = 1_2 ⊗ σ_x`, and `Tr = 0` on `C_k`, `C_i C_j` (`i ≠ j`),
    `J`, `J C_k`.
@@ -1639,7 +1639,7 @@ theorem dfails_tetra_dtet :
 
 end ThirteenTraces
 
-/-! ## Section 6: Purity Defect `φ(T^2) = 4 / 243` -/
+/-! ## Section 6: Purity Residual `φ(T^2) = 4 / 243` -/
 
 section PurityDefect
 

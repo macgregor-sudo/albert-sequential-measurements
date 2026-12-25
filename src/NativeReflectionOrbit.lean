@@ -9,7 +9,7 @@ public import NativeWordDuality
 
 /-!
 Literal native reflection orbits for the full generated Jordan algebra.
-This private binding uses the native atom/reflection modules. No fixed S,
+This module uses the native atom/reflection modules. No fixed S,
 dimension restriction or reconstruction axiom is introduced.
 -/
 @[expose] public section

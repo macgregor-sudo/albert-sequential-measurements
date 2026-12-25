@@ -4,7 +4,8 @@ module
 public import NativeCornerLorentz
 import Mathlib.Tactic.Module
 
-/-! The exact basis change between the printed Clifford action and the native spinor action. -/
+/-! The exact basis change between the printed Clifford action and the native spinor action.
+The printed action is that of version 2 of the paper. -/
 @[expose] public section
 noncomputable section
 

@@ -49,7 +49,8 @@ private theorem gram_power_weight_decay (m : ℕ) (t a : ℝ) (ha : 0 ≤ a) (ht
       mul_le_mul_of_nonneg_left h (Real.exp_pos _).le
     _ = _ := by rw [← mul_assoc, ← Real.exp_add, show -t + (1 + t) = 1 by ring, mul_comm]
 
-/-- Finite mass of every nonnegative determinant power used in the printed law. -/
+/-- Finite integral of every nonnegative determinant power used in the law of the companion
+paper. -/
 theorem integrable_complexGramPowerWeight (m : ℕ) (μ : Measure Hermitian3) [μ.IsAddHaarMeasure] :
     Integrable (complexGramPowerWeight m) μ := by
   have : FiniteDimensional ℝ Hermitian3 :=
@@ -75,7 +76,7 @@ theorem integrable_complexGramPowerWeight (m : ℕ) (μ : Measure Hermitian3) [�
   · rw [complexGramPowerWeight, indicator_of_notMem hH, norm_zero]
     positivity
 
-/-- The generic unnormalized weight has positive Haar mass. -/
+/-- The generic unnormalized weight has positive integral for Haar measure. -/
 theorem lintegral_complexGramPowerWeight_pos (m : ℕ) (μ : Measure Hermitian3) [μ.IsAddHaarMeasure] :
     0 < ∫⁻ M, ENNReal.ofReal (complexGramPowerWeight m M) ∂μ := by
   rw [lintegral_pos_iff_support (measurable_complexGramPowerWeight m).ennreal_ofReal]

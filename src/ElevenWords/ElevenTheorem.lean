@@ -15,10 +15,10 @@ public import NativeDiagonalProduct
 Composes `BlockB.ElevenCore`, `BlockB.ElevenSupport`, `BlockB.StateSupport`,
 `Ends.Eleven`, and the model bridges (`HilbertProjectiveData.toAlgebraic`,
 `QuaternionicProjectiveData.toAlgebraic`) to prove parts (a), (b), (c) and the
-combined package `thm_eleven_full` of paper `thm:eleven` for arbitrary four
+combined statement `thm_eleven_full` of `thm:eleven` of version 2 of the paper, for arbitrary four
 atoms `p : Fin 4 → Albert` satisfying `0 < fourPointInvariant p`.
 
-The explicit margin matches the paper's `m = (min_j Δ_j) det(y) / 4` directly:
+The explicit margin matches `m = (min_j Δ_j) det(y) / 4` of version 2 directly:
 by `atomCorner_discriminant_swapBase`, all four base discriminants equal `Δ_0`,
 and `jordanDet (p 0 + p 1 + p 2 + p 3) / 4` lower-bounds `tracePairing ρ y`
 uniformly across all Albert density operators `ρ`.
@@ -35,14 +35,14 @@ open AlbertSequential.NativeAnalysis
 open AlbertSequential.Ends.Eleven
 
 /- Lean 4.36 / Mathlib v4.36.0: `Real.lt` (and the other `Real` operations) are no longer
-`irreducible_def`s; in this non-module file failing defeq checks such as `0 < x` against `0 < y` would
-evaluate `fourPointInvariant`, `tracePairing` and `albertTrace` into Cauchy sequences. Proofs here
-unfold them only through their equation lemmas (`unfold`, `simp only`). -/
+`irreducible_def`s; in a non-module file (not this one) failing defeq checks such as `0 < x` against
+`0 < y` would evaluate `fourPointInvariant`, `tracePairing` and `albertTrace` into Cauchy sequences.
+Proofs here unfold them only through their equation lemmas (`unfold`, `simp only`). -/
 attribute [local irreducible] fourPointInvariant tracePairing albertTrace
 
-/-! ## Section 1: Cubic determinant bound on `p_A + p_B + p_C + p_D` -/
+/-! ## Section 1: Cubic norm bound on `p_A + p_B + p_C + p_D` -/
 
-/-- Jordan cubic determinant `det(x) = ((tr x)^3 - 3 tr(x) tr(x^2) + 2 tr(x^3)) / 6`
+/-- The cubic norm `det(x) = ((tr x)^3 - 3 tr(x) tr(x^2) + 2 tr(x^3)) / 6`
 on `Albert`. -/
 def jordanDet (x : Albert) : ℝ :=
   ((albertTrace x) ^ 3 - 3 * albertTrace x * albertTrace (jordanMul x x) +
@@ -169,7 +169,7 @@ theorem jordanDet_div_four_le_atomSum (p : Fin 4 → Albert)
     hρ.2, mul_one] at hpair
   linarith
 
-/-! ## Section 2: Explicit margin and combined separator on `elevenUnion` -/
+/-! ## Section 2: Explicit margin and combined separating functional on `elevenUnion` -/
 
 /-- Exact quantitative margin `m = Δ_0 * det(y) / 4` for `y = p_A + p_B + p_C + p_D`.
 Since `atomCorner_discriminant_swapBase` shows `Δ_j = Δ_0` for all `j : Fin 4`,
@@ -184,7 +184,7 @@ theorem elevenMargin_pos (p : Fin 4 → Albert)
   exact mul_pos (atomCorner_discriminant_pos p hp hA)
     (div_pos (jordanDet_atomSum_pos p hp hA) (by norm_num))
 
-/-- The explicit four-base combined residual-telescope witness at `m = elevenMargin p`. -/
+/-- The explicit four-base combined separating functional at `m = elevenMargin p`. -/
 def elevenSeparator (p : Fin 4 → Albert) : FiniteRealWordFunctional 4 :=
   combinedCornerWitness
     (fun j => atomCornerData (p ∘ Equiv.swap 0 j))
@@ -296,7 +296,7 @@ private theorem native_probability_nil (p : Fin 4 → Albert)
 
 /-! ## Section 4: `thm:eleven` Part (a) on `elevenBase` (`2,041` reduced words from `e / 3`) -/
 
-/-- **thm:eleven (a), algebraic comparator class.**
+/-- **thm:eleven (a), algebraic models.**
 From the maximally mixed state `(1 / 3 : ℝ) • albertUnit`, no algebraic sequential
 model reproduces the Albert word probabilities on `Ends.Eleven.elevenBase`. -/
 theorem thm_eleven_a_algebraic
@@ -366,7 +366,7 @@ theorem thm_eleven_a_quaternionic
 
 /-! ## Section 5: `thm:eleven` Part (b) on `elevenUnion` (`8,164` reduced words, every state `ρ`) -/
 
-/-- **thm:eleven (b), algebraic comparator class.**
+/-- **thm:eleven (b), algebraic models.**
 For EVERY density operator `ρ : Albert`, no algebraic sequential model reproduces
 `nativeWordProbability p ρ` on `elevenUnion`. -/
 theorem thm_eleven_b_algebraic
@@ -414,11 +414,11 @@ theorem thm_eleven_b_quaternionic
     rw [M.toAlgebraic_probability]
     exact hM w hw
 
-/-! ## Section 6: `thm:eleven` Part (c) and combined headline `thm_eleven_full` -/
+/-! ## Section 6: `thm:eleven` Part (c) and the combined statement `thm_eleven_full` -/
 
-/-- **thm:eleven (c): uniform finite linear witness and strict gap `γ > 0`.**
+/-- **thm:eleven (c): one finite separating functional and margin `γ > 0`.**
 There exist a finite real word functional `Λ` supported on `{[]} ∪ elevenUnion`
-(with reduced words and horizon `11`) and `γ > 0` (`γ = elevenMargin p / 2`)
+(with reduced words of length at most `11`) and `γ > 0` (`γ = elevenMargin p / 2`)
 such that `0 ≤ Λ.evaluate` on all algebraic, real/complex Hilbert, and
 quaternionic sequential models, while `Λ.evaluate (nativeWordProbability p ρ) ≤ -γ`
 for every Albert density operator `ρ`. -/
@@ -449,7 +449,7 @@ theorem thm_eleven_c.{u, v, w}
   · intro ρ hρ
     exact elevenSeparator_native_le p hp hA ρ hρ
 
-/-- **Combined `thm:eleven` headline (word-set ledger equivalence, parts (a), (b), and (c)).** -/
+/-- **Combined statement of `thm:eleven`: the word set and parts (a), (b), and (c).** -/
 theorem thm_eleven_full.{u, v, w}
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p) :
     elevenBase.card = 2041 ∧

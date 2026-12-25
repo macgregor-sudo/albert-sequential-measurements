@@ -3,7 +3,8 @@ module
 
 public import PrimitiveResidualOccurrences
 
-/-! Finite amplitude-polynomial operations for the actual telescope constructor.
+/-! Finite amplitude-polynomial operations for telescoping sums, in which a
+difference is written as a sum of successive differences.
 These operations act on amplitudes, not products/stars of probability tables.
 Chronological multiplication reverses the order of the concatenated words. -/
 @[expose] public section

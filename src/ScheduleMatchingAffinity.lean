@@ -337,8 +337,8 @@ private theorem scheduleDirection_nonzero (i : Fin 3) : scheduleDirection i ≠ 
   · have h1 := congrFun h 0
     norm_num [scheduleDirection] at h1
 
-/-- Proposition 6.13(a): one C12 model for every word through length six and all outcomes
-of a chosen schedule of length seven. -/
+/-- Proposition 6.13(a) of version 2 of the paper: one model on `ℂ¹²` for every word through length
+six and all outcomes of a chosen schedule of length seven. -/
 theorem prop_cer_schedule_a (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) (s : List (Fin 4)) (hs : s.length = 7) :
     ∃ M : HilbertProjectiveData (Fin 4) ℂ (EuclideanSpace ℂ (Fin 12)),
@@ -399,9 +399,9 @@ theorem prop_cer_schedule_a (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
   · exact nativeWordProbability_e3_affine_on_schedule s hs hp hpq hmq hA ho' hR'
       (htvec 0) (htvec 1) (htvec 2) hfixPlus hfixMinus w hw
 
-/-- Any list of words through length seven that no C12 model reproduces already
-requires two distinct length-seven schedules. In particular this holds if no
-class-I model reproduces the list. -/
+/-- Any list of words through length seven that no model on `ℂ¹²` reproduces already
+requires two distinct length-seven schedules. In particular this holds if no model of class (I)
+reproduces the list. -/
 theorem prop_cer_schedule_a_two_schedules (p : Fin 4 → Albert)
     (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p) (words : List (Word (Fin 4)))
     (hlen : ∀ w ∈ words, w.length ≤ 7)
@@ -427,8 +427,8 @@ theorem prop_cer_schedule_a_two_schedules (p : Fin 4 → Albert)
     have := hlen w hw
     omega
 
-/-- The schedule lower bound for a list that excludes complex class-I models of
-arbitrary dimension, rank, and state. -/
+/-- The schedule lower bound for a list that excludes complex models of class (I) of arbitrary
+dimension, rank, and state (on a Hilbert space in `Type`). -/
 theorem prop_cer_schedule_a_classI (p : Fin 4 → Albert)
     (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p) (words : List (Word (Fin 4)))
     (hlen : ∀ w ∈ words, w.length ≤ 7)

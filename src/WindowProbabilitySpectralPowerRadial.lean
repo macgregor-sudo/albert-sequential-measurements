@@ -14,7 +14,7 @@ namespace AlbertSequential.WindowProbability
 open Filter Set MeasureTheory
 open scoped ENNReal
 
-/-- Homogeneity of the printed eigenvalue polynomial of the `(m + 3)`-column law. -/
+/-- Homogeneity of the eigenvalue polynomial of the companion paper for the `(m + 3)`-column law. -/
 theorem powerEigenvaluePolynomial_dilate (m : ℕ) (r : ℝ) (x : Fin 3 → ℝ) :
     powerEigenvaluePolynomial m (fun i => r * x i) = r ^ (3 * m + 6) * powerEigenvaluePolynomial m x := by
   have hprod : (r * x 0) * (r * x 1) * (r * x 2) = r^3 * (x 0 * x 1 * x 2) := by ring

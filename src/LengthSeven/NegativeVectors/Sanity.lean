@@ -5,10 +5,10 @@ public import LengthSeven.NegativeVectors.Conclusion
 public import Mathlib.Tactic.NormNum
 
 /-!
-# Positive control: the hypotheses of `no_psd_realisation_traces` are satisfiable
+# Example: the hypotheses of `no_psd_realisation_traces` are satisfiable
 
-At the configuration `M` (all `o = 1/3`, all `R = 1/9`, all `t = 1/27`, so `ω = 1/27`) the trace
-relation holds, `𝒜 = 4/19683 > 0`, `D̂ = 4`, and the normalised determinant is `-864`.
+At the traces of `maximizerConfig` (all `o = 1/3`, all `R = 1/9`, all `t = 1/27`, so `ω = 1/27`) the
+trace relation holds, `𝒜 = 4/19683 > 0`, `D̂ = 4`, and the normalized determinant is `-864`.
 So the trace-form theorem is not vacuous.
 -/
 

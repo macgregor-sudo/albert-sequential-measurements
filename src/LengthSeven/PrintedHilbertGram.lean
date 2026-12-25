@@ -9,8 +9,8 @@ namespace AlbertSequential.LengthSeven
 open scoped InnerProductSpace
 open Robust
 
-/-- Appendix C.1 at the literal Hilbert-space hypothesis (H). In the displayed
-vector and scalar relations the histories are the actual chronological amplitudes. -/
+/-- Lemma C.1 of version 2 (Appendix C.2) at the literal Hilbert-space hypothesis (H). In the
+displayed vector and scalar relations the histories are the actual chronological amplitudes. -/
 theorem printedGram_of_H {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (P : Letter → H →L[ℝ] H) (hp : ∀ i, IsStarProjection (P i)) (ξ : H) (hfix : P 0 ξ = ξ)
     (hu : ‖ξ‖ = 1) (p : Fin 4 → Albert) (hat : ∀ i, IsAtom (p i))

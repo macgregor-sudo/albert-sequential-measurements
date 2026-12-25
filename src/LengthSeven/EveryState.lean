@@ -24,10 +24,11 @@ Formalizes Corollary `cor:cer:everystate`:
   (`AlgebraicProjectiveData.comap`), and apply `Uniform.Main.uniform_lengthSix_pA_algebraic`.
 - Section 2 (using `MatchingModels.UniversalSix`):
   For `ρ = (1 / 3 : ℝ) • albertUnit`, length `7` cannot be replaced by `6`: there exist
-  Class-(I) matching models over `ℝ`, `ℂ` (explicit `ℂ¹²` block mixture), `ℍ`, and
+  matching models of class (I) over `ℝ`, `ℂ` (explicit `ℂ¹²` block mixture), `ℍ`, and
   `AlgebraicProjectiveData` reproducing `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`
   on all words of length `≤ 6` (and hence in particular on all `"yes"`-initial words of length `≤ 6`).
-  Packages the combined challenge theorems `cor_cer_everystate` and `cor_cer_everystate_algebraic`.
+  States the combined theorems `cor_cer_everystate` and `cor_cer_everystate_algebraic`; the compared
+  statement is `AlbertChallenge.seven_steps_every_state`.
 -/
 
 @[expose] public section
@@ -42,7 +43,7 @@ open AlbertSequential
 open AlbertSequential.LengthSeven
 open AlbertSequential.LengthSeven.Uniform
 
-/- Lean 4.36 / Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in this non-module file
+/- Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in a non-module file (not this one)
 defeq checks of `0 < fourPointInvariant p` would evaluate the invariant. No proof here needs its body. -/
 attribute [local irreducible] fourPointInvariant
 
@@ -108,7 +109,7 @@ end ConditionedModel
 
 section FirstSentence
 
-/-- **cor:cer:everystate` (first sentence), algebraic comparator class**:
+/-- **`cor:cer:everystate` (first sentence), algebraic models**:
 for four Albert atoms `p` with `0 < fourPointInvariant p` and any density `ρ` (`IsDensity ρ`),
 no `AlgebraicProjectiveData (Fin 4) A` reproduces `nativeWordProbability p ρ` on all words of
 length `≤ 7` whose first outcome is `"yes"` (`w.head?.map Prod.snd = some true`). -/
@@ -262,11 +263,12 @@ theorem everystate_e3_six_fails_algebraic (p : Fin 4 → Albert) (hp : ∀ i, Is
         M.probability w = nativeWordProbability p ((1 / 3 : ℝ) • albertUnit) w :=
   prop_cer_universalsix_algebraic p hp hA
 
-/-- **Complete `cor:cer:everystate`, Class (I) (`ℝ`, `ℂ`, `ℍ`)**:
+/-- **Complete `cor:cer:everystate`, class (I) (`ℝ`, `ℂ`, `ℍ`)**:
 For any four atoms `p` of `Albert` with `0 < fourPointInvariant p`:
 1. For every state `ρ : Albert` (`IsDensity ρ`), no sequential projective representation over
-   `ℝ`, `ℂ`, or `ℍ` (in any dimension, with projections of any rank and any state) reproduces
-   from `ρ` the probability of every word of length `≤ 7` whose first outcome is `"yes"`.
+   `ℝ`, `ℂ`, or `ℍ` (in any dimension, for spaces in `Type`, with projections of any rank and any
+   state) reproduces from `ρ` the probability of every word of length `≤ 7` whose first outcome is
+   `"yes"`.
 2. For `ρ = (1 / 3 : ℝ) • albertUnit` (`IsDensity ((1 / 3 : ℝ) • albertUnit)`), length `7` cannot
    be replaced by `6`: matching representations over `ℝ`, `ℂ` (`ℂ¹²`), and `ℍ` exist reproducing
    every word of length `≤ 6` (and hence in particular every word of length `≤ 6` whose first
@@ -309,7 +311,7 @@ theorem cor_cer_everystate (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
   · intro H _ _ _ Q M hM
     exact everystate_lengthSeven_quaternionic p hp hA ρ hρ M hM
 
-/-- Algebraic comparator version of `cor_cer_everystate`:
+/-- `cor_cer_everystate` for algebraic models:
 for every density `ρ`, no `AlgebraicProjectiveData (Fin 4) A` matches all `"yes"`-initial words
 of length `≤ 7`, while at `ρ = (1 / 3 : ℝ) • albertUnit` an `AlgebraicProjectiveData (Fin 4) A`
 matches all words of length `≤ 6`. -/

@@ -5,7 +5,7 @@ public import GeneratedAlbertOperations
 public import CyclicOrbitReconstruction
 
 /-!
-The native-Albert atom-menu instance of Proposition prop:bri:eta,
+Proposition prop:bri:eta for a family of atoms of the native Albert algebra,
 including proper generated subalgebras. Native
 word effects and reflection orbits are restricted to their actual generated
 Jordan algebra, which may be proper. No all-Albert generation is assumed.

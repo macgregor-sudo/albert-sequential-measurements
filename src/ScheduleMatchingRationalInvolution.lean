@@ -6,7 +6,7 @@ public import NativeAutomorphisms
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
-/-! The precise rational-coordinate involution in Appendix C.5. -/
+/-! The precise rational-coordinate involution in Appendix C.5 of version 2. -/
 
 @[expose] public section
 
@@ -84,7 +84,8 @@ theorem horizonGammaOct_involutive (x : Octonion) :
     horizonGammaOct.equiv (horizonGammaOct.equiv x) = x :=
   horizonGammaOctEquiv.left_inv x
 
-/-- The printed beta, conjugating the coefficientwise gamma by diag(1,−1,1). -/
+/-- The automorphism beta of that appendix, conjugating
+the coefficientwise gamma by diag(1,−1,1). -/
 def horizonRationalBeta : NativeAlbertAutomorphism :=
   nativeAutomorphismComposition
     (middleMoufangAlbertAuto (-octOne) (by rw [octNormSq_neg, octNormSq_one]))

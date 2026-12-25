@@ -4,7 +4,7 @@ public import NativeDiagonalProduct
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 /-! Spectral decomposition and finite basis extraction provide actual finite
-generating atom menus. This does not identify the paper's specific four tests. -/
+generating sets of atoms. This does not identify the paper's specific four tests. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

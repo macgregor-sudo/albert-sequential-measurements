@@ -145,7 +145,7 @@ theorem AlbertIdeal.not_injective_associativeJordanMap (I : P.AlbertIdeal)
   rw [hdiag, NativeAnalysis.albertTrace_zero] at htrace
   exact zero_ne_one htrace
 
-/-- Proposition 4.14(c) on the two actual cases furnished by a classification proof. -/
+/-- Proposition 4.14(c) of version 2 on the two actual cases furnished by a classification proof. -/
 theorem canonicalProjectiveTables_iff_of_hermitian_or_albert
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z))
     (hfr : P.FormallyReal)

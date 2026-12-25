@@ -4,7 +4,7 @@ public import SubalgebraCoordsAndLine
 public import NativeWordPositivity
 import Mathlib.Tactic.Ring
 
-/-! Normalized dyads and their transition probability, core Appendix B. -/
+/-! Normalized dyads and their transition probability, Appendix A.3 of the paper. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

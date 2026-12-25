@@ -88,7 +88,8 @@ private theorem pairOct_add (a b c d : Quaternion ℝ) :
 private theorem pairOct_sub (a b c d : Quaternion ℝ) :
     pairOct a b - pairOct c d = pairOct (a-c) (b-d) := rfl
 
-/-- The paper's six-dimensional coefficient ideal is exactly the span of the actual associators. -/
+/-- The companion paper's six-dimensional coefficient ideal is exactly the span of the actual
+associators. -/
 theorem span_coefficientAssociators :
     Submodule.span ℝ (Set.range (fun t : SecondOrderCoefficients × SecondOrderCoefficients ×
       SecondOrderCoefficients => coefficientAssociator t.1 t.2.1 t.2.2)) = secondOrderCoefficientIdeal := by

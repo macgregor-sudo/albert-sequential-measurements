@@ -5,8 +5,9 @@ public import CornerDataVolumeVectors
 public import ResidualOccurrenceAlgebra
 public import CliffordDefectPairings
 
-/-! Actual Eij, Zi and Z0 residual-occurrence lists. Multiplicity is retained;
-these are scalar pairings of the already constructed vector expressions. -/
+/-! The actual residual lists `gramAtBase` (Eij), `crossAtBase` (Zi) and `normAtBase` (Z0).
+Multiplicity is retained; these are scalar pairings of the already constructed vector
+expressions. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

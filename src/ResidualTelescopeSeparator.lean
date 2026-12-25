@@ -5,9 +5,10 @@ public import SupportedPurityLeaves
 public import RealWordFunctionals
 public import Mathlib.Tactic.FieldSimp
 
-/-! Constructive finite separators from an explicit supplied residual telescope.
-The telescope and native residual-zero/margin bindings are not inferred here.
-Occurrences and genuine-word left expansions remain explicit finite data. -/
+/-! Construction of a finite separating functional from a given residual telescope, that is,
+from an expression of a word functional as a sum of terms, each paired with a purity residual.
+The telescope, the vanishing of the residuals on the native table and its margin are hypotheses
+here. Occurrences and genuine-word left expansions remain explicit finite data. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

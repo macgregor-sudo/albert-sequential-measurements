@@ -9,7 +9,8 @@ public import CPWordProbabilities
 /-! Exact fixed-dimensional compactness: arbitrary complex-linear
 CP instruments, arbitrary labels, finite nonempty outcomes, all chronological
 unconditional words, and complex trace equality to the real target. The error
-gap applies to intrinsically local finite-menu models, not only global data.
+gap applies to intrinsically local models of finitely many preparations and tests,
+not only global data.
 -/
 @[expose] public section
 noncomputable section
@@ -80,8 +81,8 @@ theorem stationaryCP_local_finite_positive_error_gap (d : ℕ) (hd : 0 < d)
   obtain ⟨q, hq, herr⟩ := hF (linearCPModelToChoi r) (linearCPModelToChoi_normalized r hr)
   exact ⟨q, hq, by simpa only [linearCPModelToChoi_wordProbability] using herr⟩
 
-/-- Literal finite-maximum form of the paper's error-gap assertion. The witness
-set is nonempty because the local normalized model space is explicitly inhabited.
+/-- Literal finite-maximum form of the error gap. The finite set `F` of preparations and words
+is nonempty because the local normalized model space is explicitly inhabited.
 There is no numerical value of the gap and no linear-inequality conclusion. -/
 theorem stationaryCP_local_finite_maximum_error_gap (d : ℕ) (hd : 0 < d)
     {P X : Type*} {A : X → Type*} [∀ x, Fintype (A x)] [∀ x, Nonempty (A x)]

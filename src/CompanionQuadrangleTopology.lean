@@ -29,7 +29,7 @@ theorem continuous_atomOrbitMap : Continuous atomOrbitMap := by
 theorem nativeAtomSpace_compact : CompactSpace AlbertAtomSpace :=
   Function.Surjective.compactSpace continuous_atomOrbitMap albertAtomAction_transitive
 
-/-- An ordered quadrangle has no triple on a common octonionic projective line. -/
+/-- The triple chosen by `t` is not on a common octonionic projective line. -/
 def tripleNoncollinear (t : Fin 3 ↪ Fin 4) : Set (Fin 4 → AlbertAtomSpace) :=
   {p | ¬ ∃ q : AlbertAtomSpace, ∀ j, tracePairing (p (t j)).val q.val = 0}
 

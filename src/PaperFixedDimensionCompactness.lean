@@ -5,9 +5,10 @@ public import FixedDimensionCompactness
 public import FiniteMenuExtension
 public import StationaryKrausSemantics
 
-/-! Paper-facing fixed-dimensional compactness using actual stationary finite
-Kraus instruments and genuinely local finite-menu models. This theorem supplies
-neither an Albert no-go nor continuous/equivariant/affine choices in labels.
+/-! Compactness in a fixed dimension for actual stationary finite Kraus instruments:
+a table has a model of dimension `d` if and only if its restriction to every finite set
+of preparations and tests has one. The theorem does not exclude models of the Albert tables,
+and it gives no choice of models that is continuous, equivariant or affine in the labels.
 -/
 @[expose] public section
 noncomputable section

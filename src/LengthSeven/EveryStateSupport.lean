@@ -28,7 +28,8 @@ public import Mathlib.Tactic.NormNum
 
 For any four Albert atoms `p : Fin 4 → Albert` with `0 < fourPointInvariant p`:
 - `atomSum_pairing_pos`: every density `ρ : Albert` (`IsDensity ρ`) has strictly positive
-  pairing with `p 0 + p 1 + p 2 + p 3` (matching the support argument in `thm:eleven(b)`).
+  pairing with `p 0 + p 1 + p 2 + p 3` (matching the support argument in `thm:eleven`(b) of version
+  2).
 - `exists_atom_pairing_pos`: every density `ρ` has `0 < tracePairing ρ (p j)` for some `j : Fin 4`.
 - `exists_uniform_atomSum_lower_bound`: by compactness of `{ρ | IsDensity ρ}`, there is a
   uniform `c > 0` with `c ≤ tracePairing ρ (p 0 + p 1 + p 2 + p 3)` for every density `ρ`
@@ -52,7 +53,7 @@ namespace AlbertSequential.BlockB
 open AlbertSequential AlbertSequential.NativeAnalysis
 open scoped BigOperators
 
-/- Lean 4.36 / Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in this non-module file
+/- Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in a non-module file (not this one)
 defeq checks of `0 < fourPointInvariant p` would evaluate the invariant. No proof here needs its body. -/
 attribute [local irreducible] fourPointInvariant
 

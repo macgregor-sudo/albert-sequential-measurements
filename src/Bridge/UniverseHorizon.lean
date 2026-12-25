@@ -21,8 +21,8 @@ open AlbertSequential.FiveTest
 
 universe v
 
-/-- The class-(I) models on Hilbert carriers in universe `v`, tested on all words
-through the indicated horizon. The algebraic comparator is used only for proofs. -/
+/-- No class-(I) model on a Hilbert space in universe `v` reproduces `f` on all words of length at
+most `L`. Algebraic models are used only in the proofs. -/
 def ClassISeparatesAt {n : ℕ} (f : Word (Fin n) → ℝ) (L : ℕ) : Prop :=
   (∀ (𝕜 : Type) (H : Type v) [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
       [CompleteSpace H] (M : ProjectiveRepresentation n 𝕜 H),
@@ -48,8 +48,8 @@ theorem classISeparatesAt_of_algebraic {n L : ℕ} {f : Word (Fin n) → ℝ}
   · exact h (ofQuaternionicRepresentation M) fun w hw =>
       (ofQuaternionicRepresentation_probability M w).trans (hm w hw)
 
-/-- The actual finite complex witness survives in every Hilbert carrier universe
-and retains every word probability outside and inside the matching horizon. -/
+/-- The actual finite complex model has a copy on a Hilbert space in every universe, with the same
+probability for every word, whatever its length. -/
 theorem exists_liftedFiniteComplexModel {n d : ℕ}
     (M : HilbertProjectiveData (Fin n) ℂ (EuclideanSpace ℂ (Fin d))) :
     ∃ N : ProjectiveRepresentation n ℂ (EuclideanSpace ℂ (ULift.{v} (Fin d))),
@@ -137,7 +137,7 @@ private theorem conditionComplexOnYes_probability (M : HilbertProjectiveData I �
 
 end Conditioning
 
-/-- The paper's one-press conditioning of the finite six-step witness. -/
+/-- The paper's one-press conditioning of the finite six-step model. -/
 theorem classI_pA_five_step_model (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     ∃ M : HilbertProjectiveData (Fin 4) ℂ (EuclideanSpace ℂ (Fin 12)),
@@ -212,8 +212,8 @@ namespace AlbertChallenge.Bridge
 
 open AlbertSequential.MatchingModels
 
-/-- The public challenge's minimum with the same model conditions in every
-Hilbert carrier universe. -/
+/-- The minimum of the Challenge, with the same model conditions and Hilbert spaces in any
+universe. -/
 theorem least_separating_length_all_universes (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hg : Generates p) :
     IsLeast {L : ℕ | ClassISeparatesAt.{v} (wordProbability p maximallyMixed) L} 7 := by

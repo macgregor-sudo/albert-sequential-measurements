@@ -12,7 +12,7 @@ namespace AlbertSequential.LengthSeven.TableModel
 
 open LemmaB
 
-/-- The three parameters μ of the nonbase rooms, in the order B, C, D. -/
+/-- The three parameters μ of the blocks B, C, D, in this order. -/
 def roomMu (p : Params ℝ) : Fin 3 → ℝ := ![p.μB, p.μC, p.μD]
 
 private theorem normalized_entries (p : Params ℝ) (hB : 0 < p.μB) (hC : 0 < p.μC)
@@ -34,7 +34,8 @@ private theorem normalized_entries (p : Params ℝ) (hB : 0 < p.μB) (hC : 0 < p
     all_goals simp [αv, gramXi, roomMu, Params.αB, Params.αC, Params.αD, Params.μ, hBm,hCm,hDm]
     all_goals field_simp [hB.ne', hC.ne', hD.ne']; ring
 
-/-- Transfer the three normalized witnesses to a walk space with the given 28-word Gram table. -/
+/-- Transfer the three normalized vectors to a walk space with the given Gram entries of the
+28 words. -/
 theorem negativeGram_of_pathGram {V : Type*} [AddCommGroup V] [Module ℝ V]
     (W : AlgebraicWalkSpace V) (q : Fin 4 → Albert) (hq : ∀ i, IsAtom (q i))
     (hA : 0 < fourPointInvariant q)

@@ -5,6 +5,8 @@ public import HorizonFive.Components
 
 /-! # The Clifford volume functional `ℓ` (eq:cer:h5:volume) as a linear functional on `ℝ[G]`
 
+The label is that of the companion paper of version 2.
+
 A concrete representation of `Cl_{4,0}` on `ℝ^{Finset Test}` (`γ_i e_S = ± e_{S Δ {i}}`, sign
 `(-1)^{#{k ∈ S, k < i}}`, matching `cliffMul`), the algebra map `cliffRep : ℝ[G] → End`, and
 `volFun x = (cliffRep x e_∅)(univ)`:

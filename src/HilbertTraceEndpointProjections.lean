@@ -3,7 +3,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
 
-/-! The two certainty eigenspaces and their orthogonal complement. -/
+/-! The eigenspaces of `A` for the eigenvalues 1 and 0 and their orthogonal complement. -/
 
 @[expose] public section
 
@@ -17,7 +17,8 @@ namespace AlbertSequential.HilbertTrace
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- The projections onto the two certainty kernels and their complement. -/
+/-- The projections onto the eigenspaces of `A` for the eigenvalues 1 and 0 and onto their
+complement. -/
 theorem exists_endpointProjections (A : H →L[𝕜] H) (hA : IsSelfAdjoint A) :
     ∃ P Q R : H →L[𝕜] H,
       IsStarProjection P ∧ IsStarProjection Q ∧ IsStarProjection R ∧

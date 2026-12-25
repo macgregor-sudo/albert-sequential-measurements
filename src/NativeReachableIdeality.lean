@@ -3,7 +3,7 @@ module
 
 public import NativeReachableSharpness
 
-/-! The literal reachable-state Id/Sh contract, for arbitrary idempotents and
+/-! The conditions (Id) and (Sh) on reachable states, for arbitrary idempotents and
 all affine operational effects on the closed reachable state space. -/
 @[expose] public section
 noncomputable section

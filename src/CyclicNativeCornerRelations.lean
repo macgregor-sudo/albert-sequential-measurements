@@ -72,7 +72,7 @@ theorem cyclic_nativePurityElement_eq_zero (M : AlgebraicProjectiveData ι A)
     cyclicHilbertRepresentation_outcome, cyclicHilbertRepresentation_word,
     wordOperator, outcomePurityElement, wordAmplitude_singleton, c] using h
 
-/-- Core Lemma 5.8. The three operator relations hold for every ordered choice of labels. -/
+/-- Lemma 4.7. The corner relations (R1)–(R3) hold for every ordered choice of labels. -/
 theorem cyclic_native_corner_relations (M : AlgebraicProjectiveData (Fin 4) A)
     (p : Fin 4 → Albert) (ρ : Albert) (hp : ∀ i, IsAtom (p i)) (hmatch : M.Matches p ρ) :
     let P := cyclicHilbertProjection M
@@ -131,7 +131,7 @@ theorem cyclic_native_corner_relations (M : AlgebraicProjectiveData (Fin 4) A)
     change tripleDefectElement (P a) (P b) (P c) (P d) Q = 0
     rw [tripleDefectElement_primitive P hP hstar _ _ _ _ _ _ hscalar, hweighted, smul_zero]
 
-/-- The ordered tetrahedron interface for the same bounded cyclic projections. -/
+/-- The corner relations at an ordered quadruple of labels, for the same cyclic projections. -/
 theorem cyclic_native_corner_relations_at_order (M : AlgebraicProjectiveData (Fin 4) A)
     (p : Fin 4 → Albert) (ρ : Albert) (hp : ∀ i, IsAtom (p i)) (hmatch : M.Matches p ρ)
     (j k l m : Fin 4) (horder : Function.Injective (![j, k, l, m] : Fin 4 → Fin 4)) :

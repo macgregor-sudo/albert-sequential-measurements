@@ -5,18 +5,20 @@ public import RobustMargin.Table
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 
-/-! # The robust functional `Λ''` of thm:cer:seven(b), generic part
+/-! # The robust functional `Λ''` of thm:cer:seven(b) of version 2, generic part
 
 Given a certificate vector `Φ = Σ c_i [w_i]` and, for every ordered pair `(i, j)`, a checked defect
-decomposition of `⟨[w_i],[w_j]⟩` (`pairs`), the AM–GM step `2|⟨a,d⟩| ≤ ε‖a‖² + ‖d‖²/ε` with
-`‖a‖² = g(α)` and `‖d‖² = X(g)` (`WalkForm.purity_residual`) turns `0 ≤ ‖Φ‖²` into
-`0 ≤ Λ''(g)` for an explicit list `lam2` of (coefficient, word), in every `WalkForm`.
-`ε` per defect is `θ r_π` with `π = Pr_{p_A}(α)` read from the table and `r_π` the largest power of
-two with `r_π² π ≤ 1` (paper's bucket choice).  Evaluated on a table with `TableValues` at the traces
-`T`, `Λ''` equals `octVal` (all `X` vanish), and prop:robust(a) follows (`robust_margin`).
+decomposition of `⟨[w_i],[w_j]⟩` (`pairs`; a defect is a purity residual), the AM–GM step
+`2|⟨a,d⟩| ≤ ε‖a‖² + ‖d‖²/ε` with `‖a‖² = g(α)` and `‖d‖² = X(g)` (`WalkForm.purity_residual`) turns
+`0 ≤ ‖Φ‖²` into `0 ≤ Λ''(g)` for an explicit list `lam2` of (coefficient, word), in every
+`WalkForm`. `ε` per defect is `θ r_π` with `π = Pr_{p_A}(α)` read from the table and `r_π` the
+largest power of two with `r_π² π ≤ 1` (the choice of version 2).  Evaluated on a table with
+`TableValues` at the traces `T`, `Λ''` equals `octVal` (all `X` vanish), and prop:robust(a) follows
+(`robust_margin`).
 
 Counters (`counterT`, `counterW`) are computed from the decomposition data: `T = Σ |c_i c_j| Σ|λ|`,
-`W_π = Σ |c_i c_j| Σ_{π(α) = π} |y|`, the definitions of core appendix `app:cert`. -/
+`W_π = Σ |c_i c_j| Σ_{π(α) = π} |y|`, the definitions in the appendix `app:cert` of the companion
+paper of version 2. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -139,7 +141,8 @@ theorem rOf_pos : ∀ (n : ℕ) (r π : ℚ), 0 < r → 0 < rOf n r π
     · exact rOf_pos n (2 * r) π (by positivity)
     · exact hr
 
-/-- `π(α) = Pr_{p_A}(α)` on the table `T` (1 if not evaluable; then the bucket is just coarser). -/
+/-- `π(α) = Pr_{p_A}(α)` on the table `T` (1 if not evaluable; then the grouping is just
+coarser). -/
 def piQ (T : TraceTable) (α : List Letter) : ℚ := (fvalQ T (.yes α)).getD 1
 
 /-- `ε = θ r_π`. -/
@@ -329,7 +332,7 @@ theorem robust_margin (W : WalkForm V) {τ : TraceData} {f : Word Letter → ℝ
   have h2 := evalF_sub_le (fun w => W.normSq (W.vec w)) f _ δ hδ
   linarith
 
-/-! ## Counters (definitions of core appendix `app:cert`), computed from the data -/
+/-! ## Counters (definitions of the same appendix `app:cert`), computed from the data -/
 
 /-- `T = Σ_pairs |c_i c_j| Σ |λ|`. -/
 def counterT (pairs : List (ℚ × Entry)) : ℚ :=

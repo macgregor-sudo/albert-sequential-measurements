@@ -8,7 +8,9 @@ public import LengthSeven.NativeBinding
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
-/-! # The five-test budget, bound once
+/-! # The five-test budget, defined once
+
+Lemma A is `lem:cer:gram28` of the paper; lem:five:reflect is a label of the companion paper.
 
 * The budget word set is Lemma A's `LemmaA.wordsBudget = {u | |u| + ν(u) ≤ 10}` (reflected
   letters `C, D`).  `quadCost_fst_eq_budgetCost`: the transfer cost `(quadCost u).1` of
@@ -23,7 +25,7 @@ import Mathlib.Tactic.NormNum
 * `reflQuad_lemmaA`: a representation of the quadruple reproducing the budget words from `p₀`
   satisfies the conclusion of Lemma A (all 784 Gram entries), given the native table values
   `TableValues (nativeTraceData reflQuad) (nativeWordProbability reflQuad p₀)` as an explicit
-  hypothesis (discharged in `FiveTest.Main` by `tableValues_native`). -/
+  hypothesis (proved in `FiveTest.Main` by `tableValues_native`). -/
 
 set_option autoImplicit false
 

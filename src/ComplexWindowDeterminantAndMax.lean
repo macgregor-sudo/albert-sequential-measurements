@@ -14,17 +14,17 @@ import Mathlib.Tactic.Ring
 /-!
 # Complex-Window Determinant, Rank Trichotomy, and Maximality
 
-Formalizes:
+The image of a `ComplexWindow` is a complex subalgebra in the sense of the paper. Formalizes:
 1. Complex-window cubic determinant identity `albertCubicNorm (W.embedding M) = det M`,
-   `windowProj` automorphism transport, and the triple determinant `tripleDelta` / `windowDelta`.
+   `windowProj` automorphism transport, and the triangle factor `tripleDelta` / `windowDelta`.
 2. `lem:A:window` (`tripleDelta_nonneg`, `lemma_A_window_generated`) and `prop:windowdet`
    (`prop_windowdet`, `prop_windowdet_zero`).
 3. `cor:fp:rank` (`windowProj_atom_isDensity`, `windowProj_atom_det_bounds`,
    `windowProj_atom_det_eq_max_iff`, `windowProj_atom_rankOne_iff_contains`, `cor_fp_rank`).
 4. `lem:fp:DeltaWmax`, `prop:max` (single-orbit uniqueness and `maximizerConfig_traces`,
-   reusing `ThirteenTracesAndAform.fourPointInvariant_fixedS`), `cor:fp:maxmixed`, and the
-   deterministic Laplace integrand / Jordan-determinant kernel of `prop:windowlaw`
-   (`complexWindow_laplace_integrand`).
+   reusing `ThirteenTracesAndAform.fourPointInvariant_fixedS`), `cor:fp:maxmixed`, all three
+   of version 2, and the deterministic Laplace integrand / Jordan-determinant kernel of
+   `prop:windowlaw` of the companion paper of version 2 (`complexWindow_laplace_integrand`).
 -/
 
 @[expose] public section
@@ -388,7 +388,7 @@ private theorem unit_prod_sq_eq_iff {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
     linarith [sq_eq_zero_iff.mp hsq]
   · rintro rfl; norm_num
 
-/-- Triple determinant invariant `Δ_W(p₁, p₂, p₃) = N(p₁ + p₂ + p₃) (o₁₂ o₂₃ o₃₁ - R₁₂₃²)`. -/
+/-- Triangle factor `Δ_W(p₁, p₂, p₃) = N(p₁ + p₂ + p₃) (o₁₂ o₂₃ o₃₁ - R₁₂₃²)`. -/
 def tripleDelta (p1 p2 p3 : Albert) : ℝ :=
   albertCubicNorm (p1 + p2 + p3) *
     (tracePairing p1 p2 * tracePairing p2 p3 * tracePairing p1 p3 -
@@ -1317,7 +1317,7 @@ theorem prop_windowdet_zero {p1 p2 p3 p4 : Albert}
                       (B₀ ^ 2 * B₁ ^ 4 * C₀ ^ 2 * D₀ ^ 2 * x₂ ^ 2 * y₄ ^ 2) * (C₂ ^ 2 * C₃ ^ 2) := by ring
                   rw [hfac, hC23, mul_zero]
 
-/-- A fourth atom overlaps at least one vertex of every nonzero window triangle. -/
+/-- A fourth atom overlaps at least one vertex of every triangle with nonzero triangle factor. -/
 theorem tripleDelta_nonzero_some_overlap {p1 p2 p3 p4 : Albert}
     (hp1 : IsAtom p1) (hp2 : IsAtom p2) (hp3 : IsAtom p3) (hp4 : IsAtom p4)
     (hdel : tripleDelta p1 p2 p3 ≠ 0) :
@@ -3056,7 +3056,7 @@ theorem cor_fp_maxmixed {p : Fin 4 → Albert} (hp : ∀ i, IsAtom (p i))
     rw [hcoeff]
   exact hmix
 
-/-- Deterministic `prop:windowlaw` kernel (companion `eq:fp:riesz`):
+/-- Deterministic `prop:windowlaw` kernel (`eq:fp:riesz` of the companion paper):
 for every `W : ComplexWindow`, `T : Hermitian3`, and `x : Albert`, the exponent
 `Re(Tr(T · P_W x))` equals `⟨x, W.embedding T⟩` and the determinant denominator satisfies
 `N(e + W.embedding T) = Re(det(I + T))`. Measure-theoretic Wishart/Riesz law `ν_{3,4}`

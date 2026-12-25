@@ -5,14 +5,16 @@ public import HorizonFive.Contraction
 
 /-! # Facts about reduced words in `ℝ[G]` used by lem:cer:h5:seven
 
+The label is that of the companion paper of version 2.
+
 * `groupElt_reduceRW`: a word and its reduced form have the same group element;
 * `count_reduceRW`: reduction deletes letters in equal pairs (counts drop by an even number);
-* `groupElt_span_top`, `expand_eq`: the reduced words span `ℝ[G]`, and every element is the sum of
+* `allWordSpan_top`, `expand_eq`: the reduced words span `ℝ[G]`, and every element is the sum of
   its coefficients times reduced words;
 * `star_groupElt`, `star_specialEval`: reversal is `star`, and special values are reversal-fixed;
   `expand_class`: a reversal-fixed element is the sum of its coefficients times reversal classes;
 * `letterSpan`, `specialEval_mem_letterSpan`, `coef_eq_zero_of_letterSpan`: special values of
-  expressions avoiding some letters only involve reduced words avoiding those letters. -/
+  expressions without some of the variables only involve reduced words without those letters. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -221,7 +223,7 @@ theorem letterSpan_mul (P : Test → Prop) {x y : UniversalProjectionAlgebra 4}
   | add a b _ _ ha hb => rw [add_mul]; exact Submodule.add_mem _ ha hb
   | smul r a _ ha => rw [smul_mul_assoc]; exact Submodule.smul_mem _ r ha
 
-/-- Special values of expressions whose letters satisfy `P` lie in `letterSpan P`. -/
+/-- Special values of expressions whose variables satisfy `P` lie in `letterSpan P`. -/
 theorem specialEval_mem_letterSpan (P : Test → Prop) (F : JPoly Test)
     (hF : ∀ z, ¬ P z → F.FreeOf z) : specialEval F ∈ letterSpan P := by
   induction F with

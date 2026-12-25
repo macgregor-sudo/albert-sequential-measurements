@@ -4,23 +4,25 @@ module
 public import LengthSeven.WalkForm
 public import Mathlib.Tactic.LinearCombination
 
-/-! # Table hypotheses and the vector rules they force
+/-! # Table hypotheses and the vector rules they imply
 
 Two separate inputs:
 
 * `WalkForm.Reproduces W S f`: the walk form reproduces the table `f` on an
   ARBITRARY word set `S` (words read from `p_A`).  Both the e/3 length-seven form
-  and the five-test budget form are instances; only the membership of the
-  forcing words listed below is ever used (`Covers`).
+  and `LemmaA.wordsBudget` are instances; only the membership of the
+  words listed below for each rule is ever used (`Covers`).
 * `TableValues τ f`: what the Albert table satisfies, stated for ALL words,
   with the purity constants as explicit polynomials in the thirteen traces.
-  This is the Albert-side interface; it mentions no octonions.
+  This is all that is used here about the Albert algebra; no octonions are mentioned.
 
 From these, the vector identities of lem:cer:short are derived as `Eqv`
 statements (equality after pairing), inside arbitrary longer words (suffix `r`):
-(R1_t), (R2_t), the pair identity (P3), Lemma 2 / (R3_0) from three (P3)
-instances, and Lemma D (one-no polarisation).  Each rule lists its forcing words;
-`Covers S ws` says every forcing word, after deleting a leading yes on `A`, is in
+(R1_t), (R2_t), (P3), which is the relation for the pair of orderings `(x,y,z)`, `(x,z,y)`,
+(R3_0) from three (P3) instances, and the deletion rule, which pairs a yes history with the same
+history less one letter, by polarization.  Each rule lists its forcing words, the words whose
+probabilities imply it;
+`Covers S ws` says every one of them, after deleting a leading yes on `A`, is in
 `S`.  For concrete `S` and concrete letters, `Covers` is decidable. -/
 
 set_option autoImplicit false
@@ -89,7 +91,7 @@ theorem yes_tail (w : Word Letter) (q : Letter) (r : List Letter) :
     rw [e1, ih, e2, hT.mid1, TraceData.chainProd_cons_cons]
     ring
 
-/-- (W1): all-yes words from `p_A` have the chain value. -/
+/-- (W1), the value of a yes history: yes histories from `p_A` have the chain value. -/
 theorem chain (u : List Letter) : f (yesWord u) = τ.chainProd (0 :: u) := by
   have h := hT.yes_tail [] 0 u
   simp only [List.nil_append] at h
@@ -103,7 +105,8 @@ theorem exists_init (c : Letter) (u : List Letter) : ∃ init, c :: u = init ++ 
     obtain ⟨init, h⟩ := ih d
     exact ⟨c :: init, by rw [List.getLastD_cons, h]; rfl⟩
 
-/-- (W2): one interior no, `a_0 = A`, `p = a_{i−1}` the last letter of `0 :: u`. -/
+/-- (W2), the value of a word with one interior no, `a_0 = A`, `p = a_{i−1}` the last letter of
+`0 :: u`. -/
 theorem oneNo (u : List Letter) (a n : Letter) (r : List Letter) :
     f (yesWord u ++ (a, false) :: yesWord (n :: r)) =
       τ.chainProd (0 :: u) * τ.noConst (u.getLastD 0) a n * τ.chainProd (n :: r) := by
@@ -130,7 +133,7 @@ end TableValues
 
 /-! ## Forcing words and coverage -/
 
-/-- The three words of a purity instance `(t, q, v)`: `(t,q,v,v̄,q)`, `(t,q,v)`, `(t,q)`. -/
+/-- The words of a purity instance `(t, q, v)`: `(t,q,v,purityMirror v,q)`, `(t,q,v)`, `(t,q)`. -/
 def purityWords (t : Word Letter) (q : Outcome Letter) (v : Word Letter) : List (Word Letter) :=
   [t ++ [q] ++ v ++ purityMirror v ++ [q], t ++ [q] ++ v, t ++ [q]]
 
@@ -159,7 +162,7 @@ theorem Covers.right {S : Set (Word Letter)} {ws ws' : List (Word Letter)}
 def r1Words (t : Word Letter) (q v : Letter) : List (Word Letter) :=
   purityWords t (q, true) [(v, true)]
 
-/-- (R2_t) at `q`, `s` the sandwiched letter (appears twice in the longest words),
+/-- (R2_t) at `q`, `s` the letter that appears twice in the longest words,
 `m` the other. -/
 def r2Words (t : Word Letter) (q s m : Letter) : List (Word Letter) :=
   purityWords t (q, true) [(m, true)] ++ purityWords t (q, true) [(s, false), (m, true)] ++
@@ -173,11 +176,13 @@ def p3PurityWords (x y z : Letter) : List (Word Letter) :=
     purityWords [] (0, true) [(x, true), (y, true), (z, true)]
 
 /-- All forcing words of (P3) for `(x, y, z)`, including (R1_0) at `A` with `z` and
-(R2_0) at `A` with sandwiched `y` (letters `y, z`) and sandwiched `x` (letters `x, z`). -/
+(R2_0) at `A` with `y` appearing twice (letters `y, z`) and with `x` appearing twice (letters
+`x, z`). -/
 def p3Words (x y z : Letter) : List (Word Letter) :=
   p3PurityWords x y z ++ r1Words [] 0 z ++ r2Words [] 0 y z ++ r2Words [] 0 x z
 
-/-- Lemma D: the all-yes word, the word with `a` deleted, and the one-no word. -/
+/-- The words for the deletion rule: the yes history, the history with `a` deleted, and the word
+with one no. -/
 def lemmaDWords (u : List Letter) (a n : Letter) (r : List Letter) : List (Word Letter) :=
   [yesWord (u ++ a :: n :: r), yesWord (u ++ n :: r), yesWord u ++ (a, false) :: yesWord (n :: r)]
 
@@ -208,7 +213,7 @@ def P3Holds (x y z : Letter) : Prop :=
   ∀ r : Word Letter, W.Eqv (W.piC x y z r + W.piC x z y r)
     ((2 * (τ.om y + τ.om z)) • W.vec r)
 
-/-- (R3_0) = Lemma 2 = paper lem:cer:gram28 (iii): `η^C_{xyz} + η^C_{zyx} = 2 ω_y ξ`. -/
+/-- (R3_0), which is lem:cer:gram28 (iii): `η^C_{xyz} + η^C_{zyx} = 2 ω_y ξ`. -/
 def R3Holds (x y z : Letter) : Prop :=
   ∀ r : Word Letter, W.Eqv (W.piC x y z r) ((2 * τ.om y) • W.vec r)
 
@@ -398,7 +403,7 @@ theorem pairHolds_of_p3 (x y z : Letter) (h : IsOrderingBCD x y z) (hp : W.P3Hol
   rw [← W.piC_eq_piMid x y z h, ← W.piC_eq_piMid x z y hxzy]
   exact hp r
 
-/-- Lemma 2 by the pair identity: three (P3) instances, one with each first letter
+/-- (R3_0) from (P3): three (P3) instances, one with each first letter
 `B`, `C`, `D` (any of the two orders each), give (R3_0) for every ordering. -/
 theorem r3_of_p3 (yB zB yC zC yD zD : Letter)
     (hoB : IsOrderingBCD 1 yB zB) (hoC : IsOrderingBCD 2 yC zC) (hoD : IsOrderingBCD 3 yD zD)
@@ -407,7 +412,7 @@ theorem r3_of_p3 (yB zB yC zC yD zD : Letter)
   have pB := W.pairHolds_of_p3 τ _ _ _ hoB hB
   have pC := W.pairHolds_of_p3 τ _ _ _ hoC hC
   have pD := W.pairHolds_of_p3 τ _ _ _ hoD hD
-  -- normalise each pair to (2,3), (1,3), (1,2)
+  -- normalize each pair to (2,3), (1,3), (1,2)
   have norm : ∀ (a b : Letter), W.PairHolds τ a b → W.PairHolds τ b a := by
     intro a b h r w
     rw [add_comm, add_comm (τ.om b)]
@@ -450,9 +455,9 @@ theorem r3_of_p3 (yB zB yC zC yD zD : Letter)
   rw [W.piC_eq_piMid x y z h]
   exact mid y h.2.1 r
 
-/-! ### Lemma D -/
+/-! ### The deletion rule -/
 
-/-- Lemma D in the form used (one-no polarisation), with
+/-- The deletion rule in the form used (polarization), with
 `J = [u]`, `X = P_{r_k} ⋯ P_{n}`, and `p = a_{i−1}` the last letter of `A u`:
 `⟨[u a n r], [u n r]⟩ = (‖[u a n r]‖² + ‖[u n r]‖² − ‖[u ā n r]‖²)/2`. -/
 theorem lemmaD_polar (u : List Letter) (a n : Letter) (r : List Letter) :
@@ -548,7 +553,7 @@ theorem p3_of_table (hrep : W.Reproduces S f) (hT : TableValues τ f) (x y z : L
   · exact r2_of_table hrep hT [] 0 y z hS.left.right
   · exact r2_of_table hrep hT [] 0 x z hS.right
 
-/-- Lemma 2 / (R3_0) from the table, through (P3) for one ordering per first letter. -/
+/-- (R3_0) from the table, through (P3) for one ordering per first letter. -/
 theorem r3_of_table (hrep : W.Reproduces S f) (hT : TableValues τ f)
     (yB zB yC zC yD zD : Letter)
     (hoB : IsOrderingBCD 1 yB zB) (hoC : IsOrderingBCD 2 yC zC) (hoD : IsOrderingBCD 3 yD zD)
@@ -558,9 +563,9 @@ theorem r3_of_table (hrep : W.Reproduces S f) (hT : TableValues τ f)
   W.r3_of_p3 τ yB zB yC zC yD zD hoB hoC hoD (p3_of_table hrep hT _ _ _ hoB hSB)
     (p3_of_table hrep hT _ _ _ hoC hSC) (p3_of_table hrep hT _ _ _ hoD hSD)
 
-/-- Lemma D (stronger than the printed polarisation: no restriction `a_{i−1} ≠ a_{i+1}` or
-on letters or length): `⟨[u a n r], [u n r]⟩ = R_{p a n} · ∏ o` (all other consecutive overlaps of
-`A u a n r`), `p` the last letter of `A u`. -/
+/-- The deletion rule (stronger than the polarization in version 2: no restriction
+`a_{i−1} ≠ a_{i+1}` or on letters or length): `⟨[u a n r], [u n r]⟩ = R_{p a n} · ∏ o` (all other
+consecutive overlaps of `A u a n r`), `p` the last letter of `A u`. -/
 theorem lemmaD_of_table (hrep : W.Reproduces S f) (hT : TableValues τ f) (u : List Letter)
     (a n : Letter) (r : List Letter) (hS : Covers S (lemmaDWords u a n r)) :
     W.form (W.pathVec (u ++ a :: n :: r)) (W.pathVec (u ++ n :: r)) =
@@ -585,9 +590,9 @@ theorem chain_of_table (hrep : W.Reproduces S f) (hT : TableValues τ f) (u : Li
 
 end WalkForm
 
-/-! ## Rule instances (finite lists, for budget forms) -/
+/-! ## Rule instances (finite lists, for use with a finite word set) -/
 
-/-- One rule instance of the chosen route. -/
+/-- One rule instance: (R1), (R2), (P3), the deletion rule, or (W1). -/
 inductive RuleInstance
   | r1 (t : Word Letter) (q v : Letter)
   | r2 (t : Word Letter) (q s m : Letter)
@@ -597,7 +602,7 @@ inductive RuleInstance
 
 namespace RuleInstance
 
-/-- Forcing words of an instance (raw; `Covers` deletes a leading yes on `A`). -/
+/-- The words that imply an instance (raw; `Covers` deletes a leading yes on `A`). -/
 def forcingWords : RuleInstance → List (Word Letter)
   | r1 t q v => r1Words t q v
   | r2 t q s m => r2Words t q s m

@@ -131,7 +131,7 @@ namespace AlbertSequential.OctonionicWalkComparison
 
 open LengthSeven
 
-/-- A chart obtained from the generating quartet by octonionic normal form. -/
+/-- A chart obtained from the generating quadruple by octonionic normal form. -/
 def nativeChart (q : Fin 4 → Albert) (hq : ∀ i, IsAtom (q i)) (hA : 0 < fourPointInvariant q) : Chart :=
   (exists_chart_native_traces_with_ghost q hq hA).choose
 

@@ -7,10 +7,10 @@ public import ThreeAtomAndFourPoint
 
 /-! # Two composing theorems
 
-cor:fp:noideal and thm:pentad(b) follow from the all-history obstruction
+cor:fp:noideal and thm:pentad(b) of version 2 follow from the all-history obstruction
 `algebraicProjective_not_matches_generating_atoms` (with its Hilbert and right-quaternionic
 forms) together with `fourPointInvariant_pos_iff` (thm:fourpoint) or `pentadF_generatesAlbert`.
-No separation contract is used.  Lean scope is broader than printed: every Jordan state `ρ`
+No separation hypothesis is used.  The Lean statement covers more than the paper: every state `ρ`
 (the paper's cor:fp:noideal is stated from `e/3`). -/
 
 set_option autoImplicit false

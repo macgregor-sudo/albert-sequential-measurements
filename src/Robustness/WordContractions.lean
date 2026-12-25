@@ -7,9 +7,9 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Tactic.NoncommRing
 public import Mathlib.Tactic.Linarith
 
-/-! Dimension- and field-independent word telescopes. The generic hypotheses
-are explicit; actual R/C/H operator, trace-class and spectral bindings remain
-separate. Chronological words always apply their first letter first.
+/-! Dimension- and field-independent word telescopes (differences written as sums of successive
+differences). The generic hypotheses are explicit; real, complex and quaternionic operators are not
+treated here. Chronological words always apply their first letter first.
 -/
 @[expose] public section
 noncomputable section

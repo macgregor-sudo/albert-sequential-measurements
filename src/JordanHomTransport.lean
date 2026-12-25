@@ -5,7 +5,7 @@ public import Defs
 public import Mathlib.Tactic.Module
 
 /-! Pure homomorphism transport. These proofs use only real linearity and
-Jordan-product preservation, without native Jordan, trace, or purity laws. -/
+Jordan-product preservation, without native Jordan, trace, or purity relations. -/
 
 @[expose] public section
 noncomputable section
@@ -41,7 +41,7 @@ theorem jordanHom_map_quadratic
   simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_assoc]
   module
 
-/-- Native compression is an explicit hypothesis, not an assumed purity law. -/
+/-- Native compression is an explicit hypothesis, not an assumed purity relation. -/
 theorem jordanHom_map_compression
     {A : Type*} [NonUnitalRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]

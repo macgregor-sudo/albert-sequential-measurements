@@ -5,7 +5,7 @@ public import Interfaces.WordsAndCertificates
 public import Mathlib.Data.Set.Finite.List
 public import Mathlib.Tactic.Tauto
 
-/-! Exact reduced chronological grammar and the full finite horizon index set.
+/-! Reduced chronological words and the full finite set of those of length at most a given bound.
 No word list is computed or replaced by an arbitrary sparse subset. -/
 @[expose] public section
 noncomputable section

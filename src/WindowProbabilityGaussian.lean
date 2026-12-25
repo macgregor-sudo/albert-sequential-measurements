@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-! The exact complex Gaussian ensemble and normalization appearing in the
-companion, independently of any assertion about the projected Albert measure. -/
+companion paper, independently of any assertion about the projected Albert measure. -/
 
 @[expose] public section
 noncomputable section
@@ -175,7 +175,7 @@ theorem integral_gaussianMatrix_exp_weighted_normSq (k : ℕ) (a : Fin 3 → ℝ
   rw [integral_fintype_prod_eq_pow (fun z => Real.exp (-(a i) * Complex.normSq z)),
     integral_standardComplexGaussian_exp_normSq _ (ha i), Fintype.card_fin]
 
-/-- The complex induced state distribution `ν_{3,k}` in the companion. -/
+/-- The complex induced state distribution `ν_{3,k}` in the companion paper. -/
 def inducedComplexStateLaw (k : ℕ) : Measure (ComplexMatrix 3) :=
   normalizedGramPushforward k (standardComplexGaussianMatrix k)
 

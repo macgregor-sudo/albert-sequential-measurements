@@ -8,7 +8,8 @@ public import NativeSupport
 public import ThreeAtomAndFourPoint
 public import Mathlib.Analysis.Convex.Extreme
 
-/-! Pure states as extreme points of the native normalized square cone, core §3. -/
+/-! Pure states as extreme points of the native normalized square cone,
+Section 2.1 of the paper. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

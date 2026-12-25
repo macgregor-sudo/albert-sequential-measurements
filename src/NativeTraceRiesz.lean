@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-! Exact real trace-Riesz representation on the current compact native model.
 The proof representation has its existing recovered Hilbert structure, while
-no norm is exported on the sealed current native carriers. Positivity below
+no norm is exported on the sealed native types. Positivity below
 tests every actual native square. -/
 
 @[expose] public section
@@ -22,7 +22,7 @@ def tracePairingFunctional (ρ : Albert) : Albert →ₗ[ℝ] ℝ where
 @[simp] theorem tracePairingFunctional_apply (ρ x : Albert) :
     tracePairingFunctional ρ x = tracePairing ρ x := rfl
 
-/-- The transported functional on the separate finite real Hilbert carrier. -/
+/-- The transported functional on the separate finite-dimensional real Hilbert space. -/
 def recoveredFunctional (φ : Albert →ₗ[ℝ] ℝ) : Glennie.Albert →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap (φ.comp recoveredCoordinateEquiv.symm.toLinearMap)
 

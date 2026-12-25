@@ -6,7 +6,8 @@ public import HolonomyCliffordBinding
 public import CornerAlgebra
 public import Mathlib.Tactic.FieldSimp
 
-/-! Literal normalized projection-word bindings for H/T/F defects.
+/-! The normalized holonomies as products of projections, with exact expansions of
+the errors in their relations: unitarity, Hermitian part, products of two and of three.
 All divisions expose nonzero real normalizers; no probability is divided by.
 The raw contractions retain all errors and need only the base idempotence. -/
 @[expose] public section

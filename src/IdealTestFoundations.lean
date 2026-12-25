@@ -1,7 +1,7 @@
 /- SPDX-License-Identifier: Apache-2.0
-Actual supplied associative positive form; no canonical
-trace normalization, classification, CP or trace-class theorem
-is assumed. -/
+Actual supplied associative positive form; no trace with
+value one on primitive idempotents, classification, complete positivity
+or trace-class theorem is assumed. -/
 module
 public import EuclideanJordanQuadraticPositive
 public import Mathlib.Analysis.InnerProductSpace.Adjoint

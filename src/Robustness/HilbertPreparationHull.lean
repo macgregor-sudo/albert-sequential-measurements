@@ -5,7 +5,8 @@ public import Robustness.PreparationHull
 public import Robustness.ComplexSharpDisturbance
 public import Robustness.QuaternionicSharpDisturbance
 
-/-! Preparation hulls on the physical real, complex, and right-quaternionic trace-class carriers. -/
+/-! Preparation hulls in the real, complex and right quaternionic spaces of trace-class
+operators. -/
 
 @[expose] public section
 noncomputable section

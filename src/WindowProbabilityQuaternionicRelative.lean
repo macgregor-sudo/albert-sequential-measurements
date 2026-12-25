@@ -5,7 +5,8 @@ public import WindowProbabilityQuaternionicLaw
 public import WindowProbabilityAlbertWindowLaw
 public import QuaternionicHellySix
 
-/-! Transport from any native quaternionic ambient and complex window to the standard carrier. -/
+/-! Transport from any native quaternionic subalgebra and complex subalgebra in it to the standard
+ones. A complex window (`ComplexWindow`) is a complex subalgebra in the sense of the paper. -/
 
 @[expose] public section
 noncomputable section
@@ -210,8 +211,9 @@ private theorem rel_quaternionicComplexWindow_normalize (W : ComplexWindow)
     (LinearEquiv.ofInjective A.embedding A.injective).finrank_eq.symm
   exact Submodule.eq_of_le_of_finrank_eq hle ((hdim W').trans (hdim standardComplexWindow).symm)
 
-/-- Companion Proposition 5.1 in an arbitrary native quaternionic ambient and
-an arbitrary contained complex window, for every invariant atom probability. -/
+/-- Proposition 5.1 of the companion paper of version 2 in an arbitrary native quaternionic
+subalgebra and an arbitrary complex subalgebra contained in it, for every invariant atom
+probability. -/
 theorem quaternionicAmbientWindow_probability_law_of_iso (V : NativeJordanSubalgebra)
     (W : ComplexWindow) (hW : W.toSubalgebra.carrier ≤ V.carrier)
     (iso : JordanSubalgebraIso V (H3Subalgebra .H))

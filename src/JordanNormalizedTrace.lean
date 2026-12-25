@@ -4,8 +4,8 @@ public import JordanPrimitivePairing
 public import EuclideanJordanSquareCone
 public import JordanPrimitiveSpectralResolution
 
-/-! Primitive-normalized trace, constructed from one actual frame. Association
-is checked on primitive outer variables; no classification/ideal decomposition
+/-! The trace with value one on primitive idempotents, constructed from one actual frame.
+Association is checked on primitive outer variables; no classification/ideal decomposition
 or primitive normalization of the supplied form is assumed. -/
 @[expose] public section
 noncomputable section
@@ -143,7 +143,8 @@ theorem existsUnique_primitiveNormalizedTrace
   obtain ⟨tau,htau,_⟩ := P.exists_normalized_trace_with_laws hinner
   exact ⟨tau,htau,fun sigma hsigma => P.normalized_trace_unique hinner sigma tau hsigma htau⟩
 
-/-- The unique primitive-normalized trace; distinct from regular operator trace. -/
+/-- The unique trace with value one on primitive idempotents; distinct from regular operator trace.
+-/
 def canonicalTrace
     (hinner : ∀ x y z, inner ℝ (P.product x y) z=inner ℝ x (P.product y z)) : E →ₗ[ℝ] ℝ :=
   Classical.choose (P.exists_normalized_trace_with_laws hinner)

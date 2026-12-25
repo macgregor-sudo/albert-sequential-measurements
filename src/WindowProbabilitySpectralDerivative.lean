@@ -49,7 +49,7 @@ theorem fderiv_matrixExpConjugation_zero (D : ComplexMatrix3) (u : ComplexMatrix
   simp only [NormedSpace.exp_zero, add_zero, one_mul, neg_zero, mul_one, mul_neg, sub_eq_add_neg]
   abel
 
-/-- In the companion's spectral coordinates the literal conjugation
+/-- In the spectral coordinates of the companion paper the literal conjugation
 derivative has the specified nine real weights. -/
 theorem spectralExpConjugation_derivative_coordinates (eigenvalues variation : Fin 3 → ℝ) (v : Fin 3 → ℂ) :
     let D : ComplexMatrix3 := Matrix.diagonal fun i => (eigenvalues i : ℂ)
@@ -116,12 +116,13 @@ theorem traceSimplexJacobian_det (r a b : ℝ) : (traceSimplexJacobian r a b).de
   simp [traceSimplexJacobian]
   ring
 
-/-- The unnormalized three-eigenvalue polynomial at environment dimension four. -/
+/-- The unnormalized three-eigenvalue polynomial for a 3 by 4 Gaussian matrix
+(`k = 4` columns). -/
 def fourColumnEigenvalueWeight (c : Fin 3 → ℝ) : ℝ :=
   c 0 * c 1 * c 2 * ((c 0 - c 1) ^ 2 * (c 0 - c 2) ^ 2 * (c 1 - c 2) ^ 2)
 
-/-- The polynomial and radial Jacobian split into the printed simplex
-factor and the eleventh power of the trace. -/
+/-- The polynomial and radial Jacobian split into the simplex
+factor of the companion paper and the eleventh power of the trace. -/
 theorem fourColumnEigenvalueWeight_trace_simplex (r a b : ℝ) :
     fourColumnEigenvalueWeight (eigenvaluesFromTraceAndSimplex r a b) * (traceSimplexJacobian r a b).det =
       r ^ 11 * fourColumnEigenvalueWeight ![a, b, 1 - a - b] := by

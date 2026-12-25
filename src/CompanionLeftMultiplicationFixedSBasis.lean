@@ -4,7 +4,8 @@ module
 public import CompanionLeftMultiplicationEndpoint
 import Mathlib.Tactic.FinCases
 
-/-! The signed complex coordinates of the published fixed-S left-multiplication model. -/
+/-! The signed complex coordinates of the fixed-S left-multiplication model published in
+version 2. -/
 @[expose] public section
 noncomputable section
 open scoped Matrix BigOperators

@@ -4,7 +4,7 @@ public import JordanTripleTransport
 public import TetrahedronEngine
 public import ThreeAtomAndFourPoint
 
-/-! Transport of the printed corner identities through a possibly nonunital domain. -/
+/-! Transport of the corner relations (R1) to (R3) through a possibly nonunital domain. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.SubalgebraCorner

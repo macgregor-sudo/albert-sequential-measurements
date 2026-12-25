@@ -3,8 +3,8 @@ module
 
 public import QuaternionicRightLinearOperators
 
-/-! End-to-end source right-Hilbert projections/state to the algebraic
-comparator, retaining the original quaternionic state and all actual words. -/
+/-! From projections and a state on a right quaternionic Hilbert space to an algebraic model,
+retaining the original quaternionic state and all actual words. -/
 
 set_option autoImplicit false
 @[expose] public section

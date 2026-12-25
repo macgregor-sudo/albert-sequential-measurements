@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.Completion
 public import Mathlib.Algebra.Module.TransferInstance
 
 /-! The SAME algebraic null quotient receives its positive-definite real inner
-product. A fresh wrapper carries the norm, leaving the algebraic carriers
+product. A fresh wrapper carries the norm, leaving the algebraic spaces
 and actual operator norms unchanged. No quotient multiplication is defined. -/
 @[expose] public section
 noncomputable section

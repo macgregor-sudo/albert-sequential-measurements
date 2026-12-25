@@ -4,10 +4,10 @@ module
 public import NormalizedHolonomyDefects
 public import PrimitivePurityDecomposition
 
-/-! State-independent scalar inputs for the actual one-base constructor.
+/-! State-independent scalar inputs for the actual residual list at one base.
 Exactly sixteen real data fields; symmetric edge lookup is constructed.
 The Prop below contains only listed scalar equations, never an operator
-relation, native purity claim, telescope identity or no-go conclusion. -/
+relation, a purity claim for Albert tests, a telescope identity or a conclusion of exclusion. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential
@@ -50,7 +50,7 @@ def scalarParameters (d : CornerNumericalData) : CliffordScalarParameters :=
 theorem overlap_symmetric (d : CornerNumericalData) (a b : Fin 4) : d.overlap a b = d.overlap b a := by
   fin_cases a <;> fin_cases b <;> rfl
 
-/-- The third mixed contraction is ordered (h2,h0), with Q312. -/
+/-- The third mixed product is h2h0, with constant Q312. -/
 theorem mixed13_reverse_denominator (d : CornerNumericalData) :
     d.mixed13 = d.o01 * d.q312 / (d.ν2 * d.ν0) := by
   rw [mixed13, mul_comm d.ν2 d.ν0]
@@ -80,7 +80,7 @@ theorem gramMatrix_symmetric (s : CliffordScalarParameters) (i j : Fin 3) :
   fin_cases i <;> fin_cases j <;> rfl
 end CliffordScalarParameters
 
-/-- This exact symmetry is valid even when the mixed T defects differ. -/
+/-- This exact symmetry is valid even when the defects of the two mixed products differ. -/
 theorem cliffordPairDefect_swap {A : Type*} [Ring A] [Module ℝ A]
     (N : Fin 3 → A) (s : CliffordScalarParameters) (i j : Fin 3) (ξ : A) :
     cliffordPairDefect N s i j ξ = cliffordPairDefect N s j i ξ := by

@@ -16,6 +16,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Native Freudenthal Geometry, Slot Embeddings, Moufang Normalizers, and Windows
 
+A complex window is a complex subalgebra in the sense of the paper, with its embedding; likewise
+a quaternionic window.
+
 Formalizes:
 1. Native Freudenthal adjoint `albertSharp`, bilinearization `albertCross`, cubic norm
    `albertCubicNorm`, `NativeAlbertAutomorphism` covariance, `jordanMul x (albertSharp x) =

@@ -4,7 +4,7 @@ module
 public import CompanionLeftMultiplicationFixedSBasis
 import Mathlib.Tactic.FinCases
 
-/-! The literal normalized S columns intertwine the published complex projectors. -/
+/-! The literal normalized S columns intertwine the complex projectors published in version 2. -/
 @[expose] public section
 noncomputable section
 open scoped Matrix BigOperators

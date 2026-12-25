@@ -7,7 +7,7 @@ public import LengthSeven.NegativeVectors.Access
 /-!
 # Lemma B, part 6: assembly of lem:cer:negative (model side, over any field)
 
-`Ξ_B, Ξ_C, Ξ_D` lie in the span of the path vectors `û(w)`, `w ∈ 𝒲₂₈` (existence of the
+`Ξ_B, Ξ_C, Ξ_D` lie in the span of the history vectors `û(w)`, `w ∈ 𝒲₂₈` (existence of the
 coefficients only), their `𝒬`-Gram matrix is `gramXi`, with determinant `-256 D̂³ μ³ m`; the
 trace relation enters only as `τ = 0`.
 -/
@@ -18,11 +18,11 @@ namespace LemmaB
 
 variable {K : Type*} [Field K] (p : Params K)
 
-/-- The defining condition of the frame subspace `S_f`. -/
+/-- The defining condition of the subspace `S_f` of component `f`. -/
 def frameCond (f : Fin 4) (β : C8 K) : Prop :=
   ![β 7 = 0, β 5 = -p.c2 * β 7, β 6 = -p.c3 * β 7, β 4 = -p.c1 * β 7] f
 
-/-- Back-substitution coefficients by frame. -/
+/-- Back-substitution coefficients by component. -/
 def coefFrame (f : Fin 4) : C8 K → Fin 7 → K := ![coefA p, coefB p, coefC p, coefD p] f
 
 theorem span_frame (f : Fin 4) (β : C8 K) (h : frameCond p f β) :
@@ -33,7 +33,7 @@ theorem span_frame (f : Fin 4) (β : C8 K) (h : frameCond p f β) :
   · exact spanC p β h
   · exact spanD p β h
 
-/-- The frame components of the `Ξ_x` lie in the frame subspaces (from the ghost data). -/
+/-- The components of the `Ξ_x` lie in the subspaces `S_f` (from their `g`- and `χ`-coordinates). -/
 theorem Xi_frameCond (x : Fin 3) (f : Fin 4) : frameCond p f (Xi p x f) := by
   obtain ⟨b0, b1, b1', b2, b2', b3, b3'⟩ := ghost_XiB p
   obtain ⟨c0, c1, c1', c2, c2', c3, c3'⟩ := ghost_XiC p
@@ -49,7 +49,7 @@ theorem single_sum_smul (f : Fin 4) (c : Fin 7 → K) (a : Fin 7 → C8 K) :
   · subst h; simp [Finset.sum_apply]
   · simp [Finset.sum_apply, Pi.single_eq_of_ne h]
 
-/-- Accessibility in terms of the unnormalised path vectors `ũ(w)`. -/
+/-- `Ξ_x` lies in the span of the unnormalized history vectors `ũ(w)`. -/
 theorem Xi_mem_span_utilde (x : Fin 3) :
     Xi p x = ∑ f, ∑ i, coefFrame p f (Xi p x f) i • utilde p (wordFI f i) := by
   conv_lhs => rw [← Finset.univ_sum_single (Xi p x)]
@@ -63,7 +63,7 @@ theorem prod_mOf_ne_zero (hm : ∀ x, mOf p x ≠ 0) (w : List (Fin 4)) :
   | nil => simp
   | cons x w ih => simp only [List.map_cons, List.prod_cons]; exact mul_ne_zero (hm x) ih
 
-/-- Accessibility in terms of the paper's path vectors `û(w)` (needs `m_x ≠ 0`). -/
+/-- `Ξ_x` lies in the span of the paper's history vectors `û(w)` (needs `m_x ≠ 0`). -/
 theorem Xi_mem_span_uhat (hm : ∀ x, mOf p x ≠ 0) (x : Fin 3) :
     Xi p x = ∑ f, ∑ i, (coefFrame p f (Xi p x f) i * ((wordFI f i).map (mOf p)).prod) •
       uhat p (wordFI f i) := by
@@ -72,7 +72,7 @@ theorem Xi_mem_span_uhat (hm : ∀ x, mOf p x ≠ 0) (x : Fin 3) :
   rw [uhat_eq, smul_smul, mul_assoc, mul_inv_cancel₀ (prod_mOf_ne_zero p hm _), mul_one]
 
 /-- The twenty-eight words flattened: `word28 (7 f + i) = wordFI f i`
-(frames `A, B, C, D` in the order of eq:cer:W28). -/
+(components `A, B, C, D` in the order of eq:cer:W28). -/
 def word28 (k : Fin 28) : List (Fin 4) :=
   wordFI ((finProdFinEquiv (m := 4) (n := 7)).symm k).1 ((finProdFinEquiv (m := 4) (n := 7)).symm k).2
 

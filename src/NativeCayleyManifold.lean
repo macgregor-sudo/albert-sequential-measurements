@@ -25,7 +25,7 @@ def pivotRegion (i : Fin 3) : Set AlbertAtomSpace := {p | 0 < p.val.1 i}
 theorem isOpen_pivotRegion (i : Fin 3) : IsOpen (pivotRegion i) :=
   isOpen_lt continuous_const (((continuous_apply i).comp continuous_fst).comp continuous_subtype_val)
 
-/-- From the native ambient carrier to the coordinates at the selected pivot. -/
+/-- From the native Albert algebra to the coordinates at the selected pivot. -/
 def chartCoordinates (i : Fin 3) (p : Albert) : CayleyModel :=
   affineRealCoordinates (firstPivotCoordinates ((pivotAutomorphism i).linearEquiv p))
 

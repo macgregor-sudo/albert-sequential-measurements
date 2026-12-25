@@ -13,20 +13,20 @@ public import NativeTracePartitions
 For four atoms `p : Fin 4 → Albert` of the exact compact Albert algebra, the word
 functional from the pure state `p_A = p 0`,
 `f = nativeWordProbability p (p 0)` (chronological Lüders updates
-`x ↦ U_{p_a} x`, `x ↦ U_{e - p_a} x`), satisfies the interface `TableValues` with
+`x ↦ U_{p_a} x`, `x ↦ U_{e - p_a} x`), has the values listed in `TableValues`, with
 the trace data `nativeTraceData p` (`tableValues_native`).  Hypotheses: the four
 elements are atoms (`IsAtom`: trace-one idempotents).  No nondegeneracy, no
 positivity of `𝒜` and no trace relation is needed: every constant of
-`TableValues` is a polynomial in the thirteen traces, and every factorisation is
-the purity identity of lem:purity at an atom.
+`TableValues` is a polynomial in the thirteen traces, and every factorization is
+the purity relation of lem:purity at an atom.
 
 Route (no octonion arithmetic is redone): the purity
-factorisations `native_corner_middle_probability` and
+factorizations `native_corner_middle_probability` and
 `native_corner_long_probability` reduce every field to a short word from the
 atom `p_q` itself (`prob_mid`, `prob_long`); those short values are computed with
 `U_p x = ⟨p, x⟩ p` (`quadraticMap_atom`), `U_{e-p} = id - 2 L_p + U_p` (proved
 here, `quadraticMap_complement_idem`), trace-form associativity and
-commutativity.  The double pairing `⟨p_A ∘ p_x, p_y ∘ p_z⟩` equals
+commutativity.  The double-pair trace `⟨p_A ∘ p_x, p_y ∘ p_z⟩` equals
 `(ω_y + ω_z)/2` with ω indexed by the middle letter (`dpair_native`).
 
 Also here: the conditioning `e/3 → p_A` (`e3_conditioning`), the bridge from a
@@ -36,7 +36,9 @@ seven that begin with "yes on `A`" to `Reproduces` / `Gram28Hyp` /
 (`lengthSeven_e3_rules`), and the general ω index identity
 `ω_y = ⟨p_A, {p_x p_y p_z}⟩` for every ordering, for every four elements
 (`nativeTraceData_om_eq_triple`), which pins `om` to the middle letter
-independently of any special configuration. -/
+independently of any special configuration.
+
+"Lemma A" below is Lemma 5.7 of the paper (`lem:cer:gram28`). -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -69,7 +71,7 @@ section Native
 variable (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
 include hp
 
-/-! ## Purity factorisations reduced to words from the atom itself -/
+/-! ## Purity factorizations reduced to words from the atom itself -/
 
 /-- After a yes on the atom `p_q`, the rest of the word is read from `p_q`. -/
 theorem prob_mid (ρ : Albert) (t : Word Letter) (q : Letter) (v : Word Letter) :
@@ -80,7 +82,7 @@ theorem prob_mid (ρ : Albert) (t : Word Letter) (q : Letter) (v : Word Letter) 
   rw [show t ++ (q, true) :: v = (t ++ [(q, true)]) ++ v by simp, h, nativeOutcome_yes,
     nativeWordProbability_eq_pairing p (p q) v]
 
-/-- The long purity word `(t, q, v, v̄, q)` gives the square of the value from `p_q`. -/
+/-- The long purity word `(t, q, v, purityMirror v, q)` gives the square of the value from `p_q`. -/
 theorem prob_long (ρ : Albert) (t : Word Letter) (q : Letter) (v : Word Letter) :
     nativeWordProbability p ρ (t ++ (q, true) :: (v ++ purityMirror v ++ [(q, true)])) =
       nativeWordProbability p (p q) v ^ 2 * nativeWordProbability p ρ (t ++ [(q, true)]) := by
@@ -117,7 +119,7 @@ theorem val_two (q v w : Letter) (b : Bool) :
       Bool.false_eq_true, ↓reduceIte, tracePairing_comm, jordanMul_comm]
 
 omit hp in
-/-- The double pairing `⟨p_A ∘ p_x, p_y ∘ p_z⟩` is `(ω_y + ω_z)/2`, ω by middle letter,
+/-- The double-pair trace `⟨p_A ∘ p_x, p_y ∘ p_z⟩` is `(ω_y + ω_z)/2`, ω by middle letter,
 written in the orientation produced by expanding `U_{e-p_y} U_{e-p_x} p_A`. -/
 theorem dpair_native (x y z : Letter) (h : IsOrderingBCD x y z) :
     (nativeTraceData p).dpair y z =
@@ -155,7 +157,7 @@ theorem val_three (x y z : Letter) (a b : Bool) (h : IsOrderingBCD x y z) :
 /-! ## The native instance of `TableValues` -/
 
 /-- **Native table values.** For four atoms of `J = H₃(𝕆)`, the word probabilities
-from `p_A` satisfy the Albert-side interface with the trace data of the atoms. -/
+from `p_A` satisfy the equalities of `TableValues` with the trace data of the atoms. -/
 theorem tableValues_native :
     TableValues (nativeTraceData p) (nativeWordProbability p (p 0)) where
   empty := (hp 0).2
@@ -239,7 +241,7 @@ theorem ofAlgebraic_reproduces_native (hM : ReproducesE3 M p S) (hS : [] ∈ S)
 every word of length at most seven that begins with "yes" on `A`, then `Pr(A) = 1/3 > 0`
 and the conditioned walk form reproduces the Albert table from `p_A` on all words of
 length at most six; hence lem:cer:short (`ShortRules`), hypotheses (i)–(iii) of
-lem:cer:gram28 (`Gram28Hyp`) on that word set, and the rule package of Lemma A
+lem:cer:gram28 (`Gram28Hyp`) on that word set, and the hypotheses of Lemma A
 (`Gram28Rules`), all with the native trace data. -/
 theorem lengthSeven_e3_rules
     (hM : ∀ w : Word Letter, w.length ≤ 7 → w.head? = some (0, true) →
@@ -356,8 +358,8 @@ theorem mergeValues_native (p : Fin 4 → Albert) (hp : ∀ i, jordanMul (p i) (
 /-! ## The ω index: general identity -/
 
 /-- **ω index identity.** For every four elements of `J` and every ordering `x, y, z`
-of `B, C, D`, `om y = ⟨p_A, {p_x p_y p_z}⟩`: the binding through `fpOmega1..3`
-is indexed by the middle letter of the Jordan triple.  A rotated binding (for
+of `B, C, D`, `om y = ⟨p_A, {p_x p_y p_z}⟩`: the definition through `fpOmega1..3`
+is indexed by the middle letter of the Jordan triple.  A rotated indexing (for
 instance through the indices of `nativeCornerQ`) would make this identity fail
 wherever the three ω differ. -/
 theorem nativeTraceData_om_eq_triple (p : Fin 4 → Albert) (x y z : Letter)

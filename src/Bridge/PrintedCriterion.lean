@@ -53,7 +53,7 @@ namespace AlbertChallenge.Bridge
 open AlbertChallenge
 universe v
 
-/-- A physical model over one of the three stated scalar fields. -/
+/-- A Hilbert-space model over the real numbers, the complex numbers or the quaternions. -/
 inductive HasClassIModel {n : ℕ} (p : Fin n → Albert) (ρ : Albert) : Prop where
   | real {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
       (M : ProjectiveRepresentation n ℝ H) (hw : ∀ w, M.probability w = wordProbability p ρ w)
@@ -71,7 +71,7 @@ theorem no_classI_of_generates {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsA
   · exact hn.1 ℂ _ M (fun w _ => h w)
   · exact hn.2.1 _ S M (fun w _ => h w)
 
-/-- Core Theorem 3.1, with the actual generated subalgebra and separate
+/-- Theorem 3.1 of the paper, with the actual generated subalgebra and separate
 finite complex density models for each input state. -/
 theorem printed_albert_criterion {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i)) :
     let B := AlbertSequential.generatedSubalgebra (Set.range (fun i => toT (p i)))

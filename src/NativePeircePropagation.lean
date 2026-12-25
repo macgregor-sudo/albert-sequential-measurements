@@ -19,17 +19,18 @@ Clean-room formalization of the two canonical real off-diagonal connectors
 `jordanHom_eq_zero_of_diagAtom0`.
 
 ## Mathematical & Paper Sources
-- Core paper, Lemma `lem:A:slots(b)` (incident
+- The paper, proof of `lem:A:slots`(b) (incident
   off-diagonal slot action `E_{11} ∘ F_k(a) = (1/2) F_k(a)`).
-- Core paper, `thm:tet:albert`
-  (final propagation step from `η(E_{11}) = 0` to `η = 0`, without claiming the
-  fixed-`S` tetrahedron identities or discriminant).
+- The paper, `thm:tet:albert`
+  (final propagation step from `η(E_{11}) = 0` to `η = 0`; the paper takes this
+  step through an orthogonal frame; without claiming the fixed-`S` tetrahedron identities or
+  discriminant).
 - P. Jordan, J. von Neumann, and E. Wigner, *Ann. of Math.* **35** (1934),
   29–64 (Peirce `1/2` propagation in `H_3(𝕆)`).
 - T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and
   Exceptional Groups* (2000), §5.3 (matrix unit products in `H_3(C)`).
 
-## Slot Bindings
+## Slot Conventions
 - `realConnector01 := upperSlot 0 (octonionScalar 1)` places `1` in matrix
   positions `(0,1)` and `(1,0)`, matching paper `F_3(1)`.
 - `realConnector02 := upperSlot 1 (octonionScalar 1)` places `1` in matrix

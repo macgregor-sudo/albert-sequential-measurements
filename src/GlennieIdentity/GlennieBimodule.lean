@@ -12,7 +12,9 @@ import Mathlib.Tactic.Module
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-/-! # Associative `M₃(ℂ_i)`-bimodule reduction for `thm:glennie` (Step 1)
+/-! # Associative `M₃(ℂ_i)`-bimodule reduction for `thm:glennie` of version 2 (Step 1)
+
+A complex window is a complex subalgebra in the sense of the paper.
 
 Proves:
 1. `windowAdI` and `windowDef` using `AppF.octAdI` (`windowAdI z = (0, fun k => octAdI (z.2 k))`).
@@ -142,7 +144,7 @@ private theorem q_mul_imJ (a b : Quaternion ℝ) :
 private theorem q_mul_imK (a b : Quaternion ℝ) :
     (a * b).imK = a.re * b.imK + a.imI * b.imJ - a.imJ * b.imI + a.imK * b.re := by simp
 
-/-! ## Section 1: Window `ad_i` and `windowDef` -/
+/-! ## Section 1: Entrywise `ad_i` and `windowDef` -/
 
 /-- Entrywise `ad_i` on `Albert`: `0` on diagonals and `octAdI` on off-diagonals. -/
 def windowAdI (z : Albert) : Albert :=
@@ -615,7 +617,7 @@ theorem albertMatrix_albertUnit :
   · rw [Matrix.one_apply_ne (by decide)]; exact hc0
   · rw [Matrix.one_apply_eq]; exact h1
 
-/-! ## Section 3: Commutator action `skewComm` and `Dop`/`Ubr`/`DC` on the window -/
+/-! ## Section 3: Commutator action `skewComm` and `Dop`/`Ubr`/`DC` on the complex subalgebra -/
 
 /-- Matrix commutator action `[Q, Z]` in `Albert` coordinates. -/
 def skewComm (Q : ComplexMatrix3) (z : Albert) : Albert :=
@@ -2119,7 +2121,8 @@ theorem glennieF_window_eq_four_lambda_def (A B C : Hermitian3) (pD : Albert)
   rw [nativeGlennieF_standardComplexWindow]
   exact glennieF_of_skew_eq_four_lambda_def _ (sixProdComm_skewHermitian A B C) pD hpD
 
-/-- `thm:glennie` Step 1 on symmetries `2 • P_k - 1` of window Hermitian elements `P₀, P₁, P₂`. -/
+/-- `thm:glennie` Step 1 on symmetries `2 • P_k - 1` of elements `P₀, P₁, P₂` of the
+complex subalgebra. -/
 theorem glennieF_window_symm_eq_four_lambda_def (P₀ P₁ P₂ : Hermitian3) (pD : Albert)
     (hpD : jordanMul pD pD = pD) :
     nativeGlennieF

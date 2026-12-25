@@ -4,11 +4,11 @@ module
 public import LengthSeven.NegativeVectors.Model
 
 /-!
-# Lemma B, part 5: the twenty-eight words, their amplitudes, and accessibility (existence only)
+# Lemma B, part 5: the twenty-eight words, their amplitudes, and their span (existence only)
 
-Paper: eq:cer:W28 and the paragraph "Accessibility" of the proof of lem:cer:negative.
-For each frame `f` the seven amplitudes of the words of
-frame `f` span the subspace `S_A = {[β]_g = 0}`, `S_B = {[β]_{χ_2} = -ĉ_2 [β]_g}`,
+Paper: eq:cer:W28, and version 2, the paragraph "Accessibility" of the proof of lem:cer:negative.
+For each component `f` the seven amplitudes of the words of
+component `f` span the subspace `S_A = {[β]_g = 0}`, `S_B = {[β]_{χ_2} = -ĉ_2 [β]_g}`,
 `S_C = {[β]_{χ_3} = -ĉ_3 [β]_g}`, `S_D = {[β]_{χ_1} = -ĉ_1 [β]_g}`; this is shown by explicit
 back-substitution along the triangular pivot structure (pivots `±1`), with the coefficients
 defined from the amplitudes' own coordinates (no coefficient polynomial is transcribed).
@@ -22,7 +22,7 @@ namespace LemmaB
 variable {K : Type*} [Field K] (p : Params K)
 
 /-- The twenty-eight words of eq:cer:W28, in chronological order (`A, B, C, D = 0, 1, 2, 3`),
-indexed by frame (last letter) and position in the paper's row. -/
+indexed by component (last letter) and position in the paper's row. -/
 def wordFI : Fin 4 → Fin 7 → List (Fin 4) :=
   ![![[], [2, 1, 0], [3, 2, 0], [1, 3, 0], [3, 2, 1, 0], [2, 3, 1, 0], [3, 1, 2, 0]],
     ![[1], [2, 1], [3, 1], [2, 3, 0, 1], [3, 2, 1], [2, 3, 1], [1, 3, 2, 1]],
@@ -32,7 +32,7 @@ def wordFI : Fin 4 → Fin 7 → List (Fin 4) :=
 theorem frameOf_wordFI (f : Fin 4) (i : Fin 7) : frameOf p (wordFI f i) = f := by
   fin_cases f <;> fin_cases i <;> rfl
 
-/-- Back-substitution coefficients for frame A. -/
+/-- Back-substitution coefficients for component A. -/
 def coefA (β : C8 K) : Fin 7 → K :=
   let a := fun i => amp p (wordFI 0 i)
   let c4 := a 4 6 * (β 6)
@@ -45,7 +45,7 @@ def coefA (β : C8 K) : Fin 7 → K :=
   ![c0, c1, c2, c3, c4, c5, c6]
 
 set_option maxHeartbeats 4000000 in
-/-- The seven frame-A amplitudes span the frame-A subspace. -/
+/-- The seven amplitudes of component A span the subspace `S_A`. -/
 theorem spanA (β : C8 K) (hβ : β 7 = 0) :
     ∑ j, coefA p β j • amp p (wordFI 0 j) = β := by
   have e4 : coefA p β 4 = amp p (wordFI 0 4) 6 * (β 6) := rfl
@@ -77,7 +77,7 @@ theorem spanA (β : C8 K) (hβ : β 7 = 0) :
       | linear_combination hβ
       | linear_combination -hβ
 
-/-- Back-substitution coefficients for frame B. -/
+/-- Back-substitution coefficients for component B. -/
 def coefB (β : C8 K) : Fin 7 → K :=
   let a := fun i => amp p (wordFI 1 i)
   let c6 := a 6 7 * (β 7)
@@ -90,7 +90,7 @@ def coefB (β : C8 K) : Fin 7 → K :=
   ![c0, c1, c2, c3, c4, c5, c6]
 
 set_option maxHeartbeats 4000000 in
-/-- The seven frame-B amplitudes span the frame-B subspace. -/
+/-- The seven amplitudes of component B span the subspace `S_B`. -/
 theorem spanB (β : C8 K) (hβ : β 5 = -p.c2 * β 7) :
     ∑ j, coefB p β j • amp p (wordFI 1 j) = β := by
   have e6 : coefB p β 6 = amp p (wordFI 1 6) 7 * (β 7) := rfl
@@ -124,7 +124,7 @@ theorem spanB (β : C8 K) (hβ : β 5 = -p.c2 * β 7) :
       | linear_combination -hβ + p.c2 * e6
       | linear_combination hβ - p.c2 * e6
 
-/-- Back-substitution coefficients for frame C. -/
+/-- Back-substitution coefficients for component C. -/
 def coefC (β : C8 K) : Fin 7 → K :=
   let a := fun i => amp p (wordFI 2 i)
   let c6 := a 6 7 * (β 7)
@@ -137,7 +137,7 @@ def coefC (β : C8 K) : Fin 7 → K :=
   ![c0, c1, c2, c3, c4, c5, c6]
 
 set_option maxHeartbeats 4000000 in
-/-- The seven frame-C amplitudes span the frame-C subspace. -/
+/-- The seven amplitudes of component C span the subspace `S_C`. -/
 theorem spanC (β : C8 K) (hβ : β 6 = -p.c3 * β 7) :
     ∑ j, coefC p β j • amp p (wordFI 2 j) = β := by
   have e6 : coefC p β 6 = amp p (wordFI 2 6) 7 * (β 7) := rfl
@@ -171,7 +171,7 @@ theorem spanC (β : C8 K) (hβ : β 6 = -p.c3 * β 7) :
       | linear_combination -hβ + p.c3 * e6
       | linear_combination hβ - p.c3 * e6
 
-/-- Back-substitution coefficients for frame D. -/
+/-- Back-substitution coefficients for component D. -/
 def coefD (β : C8 K) : Fin 7 → K :=
   let a := fun i => amp p (wordFI 3 i)
   let c6 := a 6 7 * (β 7)
@@ -184,7 +184,7 @@ def coefD (β : C8 K) : Fin 7 → K :=
   ![c0, c1, c2, c3, c4, c5, c6]
 
 set_option maxHeartbeats 4000000 in
-/-- The seven frame-D amplitudes span the frame-D subspace. -/
+/-- The seven amplitudes of component D span the subspace `S_D`. -/
 theorem spanD (β : C8 K) (hβ : β 4 = -p.c1 * β 7) :
     ∑ j, coefD p β j • amp p (wordFI 3 j) = β := by
   have e6 : coefD p β 6 = amp p (wordFI 3 6) 7 * (β 7) := rfl

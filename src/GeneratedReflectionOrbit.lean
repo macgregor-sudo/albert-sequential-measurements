@@ -4,7 +4,7 @@ public import FiveTest.JordanReflection
 public import JordanPrimitivePairing
 public import GeneralEJAGenerated
 
-/-! Orbit span for tests primitive in the generated Euclidean Jordan algebra, core 4.7. -/
+/-! Orbit span for tests primitive in the generated Euclidean Jordan algebra, Lemma 3.6. -/
 @[expose] public section
 noncomputable section
 open scoped InnerProductSpace

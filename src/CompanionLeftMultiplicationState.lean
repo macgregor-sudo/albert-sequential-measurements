@@ -6,7 +6,7 @@ public import ChronologicalWords
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
-/-! The positive density on the real 24-dimensional carrier, and its signed-word trace. -/
+/-! The positive density on the real 24-dimensional space, and its signed-word trace. -/
 @[expose] public section
 noncomputable section
 open scoped Matrix

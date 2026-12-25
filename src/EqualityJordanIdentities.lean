@@ -42,7 +42,7 @@ private theorem U_after_L {q : E} (hq : P.product q q = q) (x : E) :
   have h := (P.mem_peirceOne _ _).mp (P.quadraticRepresentation_mem_peirceOne q x hq)
   simpa only [P.quadraticRepresentation_apply, hq, map_sub, map_smul] using h
 
-/-- The Jordan table associated with a linear readout and the printed quadratic effects. -/
+/-- The Jordan table associated with a linear functional and the quadratic effects. -/
 def wordTable {I : Type*} (p : I → E) (φ : E →ₗ[ℝ] ℝ) (w : Word I) : ℝ :=
   φ (P.sequentialWordEffect p w)
 
@@ -71,7 +71,7 @@ private theorem effect_zero_append {I : Type*} (p : I → E)
   | cons a u ih => simp only [List.cons_append, sequentialWordEffect, ih, map_zero]
 
 /-- Every word table of idempotents in a unital real Jordan algebra satisfies the three basic
-relations of 6.17(b), for arbitrary prefixes, suffixes and readouts. -/
+relations of Proposition 6.17(b) of version 2, for arbitrary prefixes, suffixes and functionals. -/
 theorem wordTable_basicWordEqualities {I : Type*} (p : I → E)
     (hp : ∀ i, P.product (p i) (p i) = p i) (φ : E →ₗ[ℝ] ℝ) :
     BasicWordEqualities (P.wordTable p φ) := by
@@ -96,7 +96,7 @@ theorem wordTable_basicWordEqualities {I : Type*} (p : I → E)
       · exact P.U_comp_complement_zero (hp i) _)
     simpa only [wordTable, map_zero, List.append_assoc] using congrArg φ h
 
-/-- First extra equality of 6.17(b), in the printed order of the two signed sides. -/
+/-- First extra equality of Proposition 6.17(b) of version 2, with its two sides in that order. -/
 theorem wordTable_extraOne {I : Type*} (p : I → E)
     (hp : ∀ i, P.product (p i) (p i) = p i) (φ : E →ₗ[ℝ] ℝ) (i j : I) :
     P.wordTable p φ [(i, false), (j, true)] - P.wordTable p φ [(i, true), (j, true)] -
@@ -109,7 +109,8 @@ theorem wordTable_extraOne {I : Type*} (p : I → E)
   rw [P.U_complement_idem (hp i), P.U_complement_idem (hp j), P.commutative (p i) (p j)]
   module
 
-/-- Second extra equality of 6.17(b), with the positive middle outcome on the left. -/
+/-- Second extra equality of Proposition 6.17(b) of version 2, with the positive middle outcome
+on the left. -/
 theorem wordTable_extraTwo {I : Type*} (p : I → E)
     (hp : ∀ i, P.product (p i) (p i) = p i) (φ : E →ₗ[ℝ] ℝ) (i j : I) :
     P.wordTable p φ [(i, true), (j, true), (i, false)] =

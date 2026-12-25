@@ -6,8 +6,9 @@ public import PaperFixedDimensionCompactness
 /-!
 # prop:ins:compactness, second paragraph, for realizations of the finite menu
 
-Companion `prop:ins:compactness`, second paragraph: "If no global realization exists at this
-fixed `D`, there are finitely many pairs `(p_i, w_i)` and a number `δ > 0` such that every
+`prop:ins:compactness` of the companion paper of version 2, second paragraph:
+"If no global realization exists at this fixed
+`D`, there are finitely many pairs `(p_i, w_i)` and a number `δ > 0` such that every
 `D`-dimensional stationary CP realization of their finite menu has
 `max_i |Pr(p_i, w_i) − t(p_i, w_i)| ≥ δ`."
 

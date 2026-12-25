@@ -7,7 +7,7 @@ public import JordanStateRiesz
 # Ideal tests on a finite formally real Jordan algebra
 
 The measured effect is the Riesz representative for the canonical Jordan
-trace form. A positive-form copy of the carrier connects the operational
+trace form. A copy of the algebra with this form as inner product connects the operational
 conditions to the finite-dimensional Lüders classification.
 -/
 
@@ -38,7 +38,7 @@ def IsSharpEffect (a : E) : Prop :=
   ¬ ∃ σ f,P.IsCanonicalDensity hfr σ ∧ IsEffect P f ∧ B σ f=1 ∧
     ∀ ρ,P.IsCanonicalDensity hfr ρ → (B ρ a=0 ∨ B ρ a=1) → B ρ f=0
 
-/-- The ideality and sharpness conditions of Definition 3.2 for a finite instrument. -/
+/-- The ideality and sharpness conditions of Definition 2.2 for a finite instrument. -/
 def IsIdealTest (T1 T0 : E →ₗ[ℝ] E) : Prop :=
   let a := measuredEffect P hfr T1
   IsIdeal P hfr T1 T0 a ∧ IsSharpEffect P hfr a
@@ -183,8 +183,8 @@ theorem effect_transport (x : F) :
   rw [P.transportProduct_squareCone_iff,P.transportProduct_squareCone_iff,
     map_sub,P.transportProduct_unit]
 
-/-- Actual conjugated positive normalized instrument, not an assumed
-simulation/transport contract. -/
+/-- Actual conjugated positive normalized instrument, constructed here and
+not assumed. -/
 def transportedInstrument (T1 T0 : E→ₗ[ℝ]E)
     (h1 : ∀ x∈P.squareCone,T1 x∈P.squareCone)
     (h0 : ∀ x∈P.squareCone,T0 x∈P.squareCone)
@@ -307,7 +307,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 local notation "τ" => P.canonicalTraceOfFormallyReal hfr
 include hfr
 
-/-- The finite Euclidean Jordan algebra case of Theorem 3.3. -/
+/-- The finite Euclidean Jordan algebra case of Theorem 2.3(a). -/
 theorem idealTest_iff_quadraticRepresentation (T1 T0 : E→ₗ[ℝ]E)
     (h1 : ∀ x∈P.squareCone,T1 x∈P.squareCone)
     (h0 : ∀ x∈P.squareCone,T0 x∈P.squareCone)

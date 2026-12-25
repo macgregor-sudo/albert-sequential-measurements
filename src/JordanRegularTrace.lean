@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Trace
 
 /-! Actual regular trace of ordinary finite-dimensional Jordan product data.
 No norm/inner product, formal reality or spectral premise is assumed. Full
-positive definiteness and canonical primitive-normalized trace are separate. -/
+positive definiteness and the trace with value one on primitive idempotents are separate. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.UnitalJordanProduct
@@ -33,7 +33,7 @@ theorem innerDerivation_product_commutator (a b z : E) :
   rw [P.innerDerivation_product]
   abel
 
-/-- Regular trace is operator trace of L_x; no primitive normalization. -/
+/-- Regular trace is operator trace of L_x; it need not be one on primitive idempotents. -/
 def regularTrace : E →ₗ[ℝ] ℝ := (LinearMap.trace ℝ E).comp P.product
 
 @[simp] theorem regularTrace_apply (x : E) :
@@ -91,7 +91,8 @@ theorem peirceHalfProjection_isIdempotent (q : E) (hq : P.product q q=q) :
   ext x
   exact P.peirceHalfProjection_idempotent q x hq
 
-/-- Exact algebraic rank formula, with no inner-product premise. -/
+/-- The regular trace of an idempotent is the dimension of the range of its quadratic
+representation plus half the dimension of its Peirce one-half range. No inner product is assumed. -/
 theorem regularTrace_idempotent_formula (q : E) (hq : P.product q q=q) :
     P.regularTrace q=
       (Module.finrank ℝ (LinearMap.range (P.quadraticRepresentation q)) : ℝ)+

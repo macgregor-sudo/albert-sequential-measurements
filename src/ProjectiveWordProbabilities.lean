@@ -15,7 +15,7 @@ variable {ι A : Type*} [Ring A] [StarRing A] [Module ℝ A]
   [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
   (M : AlgebraicProjectiveData ι A)
 
-/-- The positive functional's square mass, without a square root or quotient. -/
+/-- The value of the positive functional on `star x * x`, without a square root or quotient. -/
 def squareMass (x : A) : ℝ := M.state (star x * x)
 
 theorem squareMass_nonneg (x : A) : 0 ≤ M.squareMass x := M.state_positive x

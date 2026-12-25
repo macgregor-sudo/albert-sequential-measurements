@@ -10,13 +10,14 @@ namespace AlbertSequential
 open BlockB Ends.Eleven
 open Ends.Eleven.Printed
 
-/-- The concatenations of the deposited Appendix A.5 prefix and tail codes. -/
+/-- The concatenations of the prefix and tail codes in Appendix A.5 of the companion paper of
+version 2. -/
 def depositedElevenBase (w : Word (Fin 4)) : Prop :=
   ((∃ u, Ends.Eleven.code u ∈ prefix012Codes ∧ ∃ v, Ends.Eleven.code v ∈ tailBCodes ∧ u ++ v = w) ∨
    (∃ u, Ends.Eleven.code u ∈ prefix01Codes ∧ ∃ v, Ends.Eleven.code v ∈ tailDCodes ∧ u ++ v = w)) ∨
   Ends.Eleven.code w ∈ farFaceCodes
 
-/-- Membership in an individual deposited family after the specified base swap. -/
+/-- Membership in an individual family of that appendix after the specified base swap. -/
 def depositedElevenFamily (j : Fin 4) (w : Word (Fin 4)) : Prop :=
   ∃ u, depositedElevenBase u ∧ relabelWord (swapBase j) u = w
 

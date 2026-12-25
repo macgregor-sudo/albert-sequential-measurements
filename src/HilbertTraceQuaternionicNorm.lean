@@ -16,8 +16,8 @@ local notation "Carrier" => quaternionicSignedFiniteTrace b S
 local notation "qTrace" => quaternionicSignedTrace b S
 local notation "incl" => quaternionicCarrierInclusion b S
 
-/-- The spectral positive and negative parts are right-linear, and the
-quaternionic trace measures their exact signed mass. -/
+/-- The spectral positive and negative parts are right-linear, and their
+quaternionic traces add up to one quarter of the real trace of the modulus `D`. -/
 theorem quaternionic_signedTrace_orthogonal_decomposition (X : Carrier)
     (D : H →L[ℝ] H) (hD : D.IsPositive) (hDsq : D * D = X.val * X.val) :
     ∃ U V : Carrier, U.val.IsPositive ∧ V.val.IsPositive ∧ V.val * U.val = 0 ∧

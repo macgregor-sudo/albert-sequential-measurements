@@ -129,7 +129,7 @@ theorem nativeHalfBoostRoot_square (p q : Albert) (hp : IsAtom p) (hq : IsAtom q
     nativeCornerNoUpdate_unit_eq_sub p q hp hq, map_sub, nativeHalfMatrix_unit]
   rfl
 
-/-- The actual native lift factors as the positive boost of the printed construction
+/-- The actual native lift factors as the positive boost of the construction of version 2
 and an orthogonal matrix. Its two Gram formulas use the same native corner units. -/
 theorem nativePositiveOverlapKraus_boost_factorization (p q : Albert) (hp : IsAtom p)
     (hq : IsAtom q) (ho : 0 < tracePairing p q) :
@@ -205,7 +205,7 @@ theorem nativeHalfMatrix_cornerQuadraticMap (p : Albert) (hp : IsAtom p)
     smul_mul_assoc, mul_smul_comm, Matrix.mul_assoc]
   module
 
-/-- The normalized rest of the actual transfer, the printed `U_c⁻¹ g`. -/
+/-- The normalized rest of the actual transfer, the `U_c⁻¹ g` of version 2. -/
 def nativeCornerBoostRest (p q : Albert) (hq : IsAtom q) :
     nativePeirceZero p →ₗ[ℝ] nativePeirceZero q :=
   (nativeCornerQuadraticMapLinear q hq (nativeCornerBoostReciprocal p q hq)).comp

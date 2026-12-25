@@ -15,9 +15,9 @@ Clean-room formalization of the canonical diagonal Jordan frame `diagAtom i`
 on the compact real Albert algebra `AlbertSequential.Albert`.
 
 ## Mathematical & Paper Sources
-- Core paper, Lemma `lem:A:slots(b)`:
+- The paper, Lemma `lem:A:slots(b)`:
   `U_{E_{kk}} x = ξ_k E_{kk}`.
-- Core paper, equation `eq:set:pure`:
+- The paper, equation `eq:set:pure`:
   `U_p x = ⟨p, x⟩ p` for a primitive idempotent `p`.
 - J. Faraut and A. Korányi, *Analysis on Symmetric Cones* (1994),
   Props. II.3.3, III.2.2, and IV.1.1 (quadratic representation, Peirce

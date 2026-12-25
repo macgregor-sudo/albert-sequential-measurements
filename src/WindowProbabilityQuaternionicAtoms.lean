@@ -13,7 +13,7 @@ namespace AlbertSequential.WindowProbability
 
 open scoped Matrix
 
-/-- A native atom in the standard quaternionic window, on the first positive
+/-- A native atom in the standard quaternionic subalgebra, on the first positive
 chart, is the literal dyad of a unit quaternion vector with real first coordinate. -/
 theorem standardQuaternionicAtom_eq_unitDyad_of_diag0_pos (p : Albert) (hp : IsAtom p)
     (hQ : p ∈ standardQuaternionicWindow.subalgebra.carrier) (h0 : 0 < p.1 0) :
@@ -153,7 +153,7 @@ theorem normalizedQuaternionicMatrixDyad_hermitian (v : Fin 3 → Quaternion ℝ
   simp [normalizedQuaternionicMatrixDyad, Matrix.star_apply, Matrix.vecMulVec_apply, star_mul]
 
 set_option maxHeartbeats 700000 in
-/-- Every native atom in the standard quaternionic window lies in the
+/-- Every native atom in the standard quaternionic subalgebra lies in the
 actual quaternionic unitary conjugation orbit of the first coordinate dyad. -/
 theorem standardQuaternionicAtom_in_unitaryOrbit (p : Albert) (hp : IsAtom p)
     (hQ : p ∈ standardQuaternionicWindow.subalgebra.carrier) :

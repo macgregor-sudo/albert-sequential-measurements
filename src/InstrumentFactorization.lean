@@ -66,7 +66,7 @@ theorem completedKraus_effect {d : ℕ} (K : List (ComplexMatrix d))
     one_smul, support_complement_hermitian, support_complement_idempotent]
   abel
 
-/-- The printed channel formula, with no positivity restriction on its input. -/
+/-- The channel formula of version 2 of the paper, with no positivity restriction on its input. -/
 theorem completedKraus_action {d : ℕ} (K : List (ComplexMatrix d))
     (s : FiniteSpectralSupport (krausEffect K)) (B Y : ComplexMatrix d) :
     krausAction (completedKraus K s B) Y =
@@ -99,8 +99,8 @@ theorem completedKraus_factorization {d : ℕ} (K : List (ComplexMatrix d))
   exact krausAction_support_compression K s.support X s.support_hermitian
     (kraus_support_right K s.support s.effect_complement)
 
-/-- An actual channel and positive root exist for every finite CP operation
-and every density chosen to complete its zero-effect subspace. -/
+/-- An actual channel and positive root exist for every finite completely positive
+operation and every density chosen to complete its zero-effect subspace. -/
 theorem exists_kraus_channel_factorization {d : ℕ} (K : List (ComplexMatrix d))
     {τ : ComplexMatrix d} (hτ : IsMatrixDensity τ) :
     ∃ S : ComplexMatrix d, ∃ L : List (ComplexMatrix d),

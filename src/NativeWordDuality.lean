@@ -5,7 +5,7 @@ public import NativeMatrixTrace
 public import NativeDensityCompactness
 
 /-! Chronological native state/effect duality and continuity. These identities
-hold for every native element and every menu, independently of atom or density
+hold for every native element and every set of tests, independently of atom or density
 hypotheses; they do not establish that arbitrary words remain positive. -/
 
 @[expose] public section
@@ -96,7 +96,7 @@ theorem continuous_nativeWordEffect {ι : Type*} (w : Word ι) :
     exact hc.congr (fun _ => rfl)
 
 /-- The entire table of finite-word probabilities is a compact image for each
-fixed menu. This is compactness only; no density-cone convexity is asserted. -/
+fixed set of tests. This is compactness only; no density-cone convexity is asserted. -/
 theorem isCompact_nativeWordProbability_image {ι : Type*} (p : ι → Albert) :
     IsCompact ((fun ρ : Albert => fun w : Word ι => nativeWordProbability p ρ w) ''
       {ρ : Albert | IsDensity ρ}) := by

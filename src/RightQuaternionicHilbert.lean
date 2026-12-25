@@ -4,7 +4,7 @@ module
 public import QuaternionicOperatorAlgebra
 public import Mathlib.Analysis.Quaternion
 
-/-! Native right-Hilbert source data, over the actual Quaternion ℝ carrier.
+/-! A right quaternionic Hilbert space over the actual `Quaternion ℝ`.
 These fields are ordinary scalar/inner-product laws, never a realization or
 word-probability assumption. The underlying complete real norm is unchanged. -/
 
@@ -48,7 +48,7 @@ variable (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 variable [CompleteSpace H]
 
 /-- A complete right quaternionic Hilbert structure on the same complete real
-Hilbert carrier. Right scalar multiplication is bounded real-linear for each
+Hilbert space. Right scalar multiplication is bounded real-linear for each
 scalar, and real-linear in that scalar. No dimension or state premise appears. -/
 structure RightQuaternionicHilbertStructure where
   rightScalar : Quaternion ℝ →ₗ[ℝ] (H →L[ℝ] H)

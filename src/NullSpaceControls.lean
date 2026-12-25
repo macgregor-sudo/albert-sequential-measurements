@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.FinCases
 
 /-! Concrete controls for nonfaithful states and chronological products.
-No contract hypothesis or Challenge statement is used. -/
+No additional hypothesis and no Challenge statement is used. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.Controls

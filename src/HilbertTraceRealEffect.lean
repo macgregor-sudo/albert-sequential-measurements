@@ -4,7 +4,8 @@ module
 public import HilbertTraceDensity
 public import HilbertTraceRiesz
 
-/-! Real Riesz recovery of the measured effect on the genuine trace-class carrier. -/
+/-! Real Riesz recovery of the measured effect on the genuine space of self-adjoint trace-class
+operators. -/
 
 @[expose] public section
 
@@ -90,8 +91,8 @@ theorem realTracePairing_complement_eq (A : H →L[ℝ] H) (T : signedFiniteTrac
   refine tsum_congr fun i => ?_
   simp only [sub_apply, one_apply_eq_self, inner_sub_left, RCLike.re_to_real]
 
-/-- Native effect recovery for a positive real trace-dominated branch functional on the entire
-self-adjoint trace-class carrier. The measured effect is a positive contraction. -/
+/-- Effect recovery for a positive real trace-dominated branch functional on the entire
+space of self-adjoint trace-class operators. The measured effect is a positive contraction. -/
 theorem exists_real_effect_of_trace_dominated (f : signedFiniteTrace b →ₗ[ℝ] ℝ)
     (hf : ∀ T : signedFiniteTrace b, T.val.IsPositive → 0 ≤ f T ∧ f T ≤ signedTrace b T) :
     ∃ A : H →L[ℝ] H, A.IsPositive ∧ (1 - A).IsPositive ∧

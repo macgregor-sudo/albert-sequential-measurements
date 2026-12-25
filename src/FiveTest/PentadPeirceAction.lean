@@ -342,7 +342,7 @@ private theorem evaluate_chain (L : List (Fin 5)) (c d : ℝ) (h : c^2 + d^2 = 1
     simp [e, parameterEval]
     ring
 
-/-- A single rational polynomial, with the proved occurrence bounds, evaluates
+/-- A single rational polynomial evaluates
 to the actual connected trace for every allowed imaginary unit axis. -/
 theorem continuousPentad_connectedTrace (u : Octonion) (hu : octNormSq u = 1)
     (hre : octonionReal u = 0) (hI : octDot u octI = 0) (hJ : octDot u octJ = 0)

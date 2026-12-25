@@ -69,7 +69,7 @@ private theorem L_r3_gram28 (hG : Gram28Rules W τ) (u : List Letter) (i j k : L
   rw [he, he, W.L_reverse, ← W.L_append_A u] at h
   simpa only [add_comm] using h
 
-/-- The printed shorter-word hypotheses suffice for the scalar walk rules. -/
+/-- The rules `Gram28Rules` suffice for the scalar walk rules. -/
 theorem scalarRules_of_gram28Rules (hG : Gram28Rules W τ) : AlgebraicWalkRules τ W.L where
   empty := W.L_nil
   reverse := W.L_reverse

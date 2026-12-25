@@ -70,14 +70,14 @@ theorem signedReflectionTerms_sumNatAbs_budget (c : ι) (w : MarkedWord ι)
   have hc := reflectionSwitchCount_le_length false w
   omega
 
-/-- The scalar upper bound obtained from the two printed worst-entry counters. -/
+/-- The scalar upper bound obtained from the two worst-entry counts of the companion paper. -/
 theorem reflected_companion_coefficient_budget :
     let T : ℚ := (713 / 9)^2 * (17 / 2)
     let Y : ℚ := (713 / 9)^2 * (97 / 2)
     T + 11 / 3888 + (2 * 1944 / 11) * Y^2 < 32750000000000 := by
   norm_num
 
-/-- The printed robust threshold after applying the signed reflection cost. -/
+/-- The robust threshold of the companion paper after applying the signed reflection cost. -/
 theorem reflected_companion_margin_arithmetic :
     (9 / 10^21 : ℚ) < (11 / 11664) / (5^5 * 32750000000000) := by
   norm_num

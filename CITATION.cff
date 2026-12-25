@@ -7,7 +7,7 @@ authors:
     given-names: "Robert R."
     orcid: "https://orcid.org/0009-0003-1734-8054"
 repository-code: "https://github.com/macgregor-sudo/albert-sequential-measurements"
-version: "3.0.1"
+version: "3.0.2"
 license: Apache-2.0
 keywords:
   - Lean 4
@@ -17,34 +17,45 @@ keywords:
   - sequential measurements
   - Lüders rule
 abstract: >-
-  The Albert algebra is the 27-dimensional real Jordan algebra of Hermitian
-  three-by-three octonionic matrices. Its atoms are primitive idempotents, the Jordan
-  counterparts of rank-one projections. Each atom defines an ideal yes–no test.
-  A word records the ordered test choices and answers. A sequential projective
-  representation uses fixed orthogonal projections and applies the Lüders update on
-  each branch. A finite family of atoms admits such a representation for all words
-  from some state exactly when it generates a proper unital Jordan subalgebra. In
-  that case one family of complex projections serves every initial Albert state.
+  The Albert algebra J is the 27-dimensional real Jordan algebra of Hermitian
+  three-by-three octonionic matrices. Its atoms are the trace-one, equivalently
+  primitive, idempotents. Each defines an ideal yes–no Lüders test; words record tests
+  and answers. A representation uses fixed orthogonal projections and a state on a real,
+  complex or quaternionic Hilbert space; an algebraic model uses self-adjoint
+  idempotents in a real star algebra.
 
-  A polynomial in thirteen traces of four atoms is nonnegative and is positive
-  exactly when they generate the Albert algebra. With positive pairwise overlaps,
-  the tetrahedron statistic times the product of the six overlaps equals that
-  polynomial. For bounded idempotents on a real Hilbert space the statistic
-  vanishes under the ordered pair, triangle and quadruple corner relations for
-  four distinct indices, with symmetric overlap and triangle data, positive
-  off-diagonal overlaps and a nonzero base. Every real-linear Jordan
-  homomorphism from the Albert algebra into a real associative algebra is zero,
-  including when the target has no unit.
+  If atoms p₁,…,pₙ generate J, no representation or algebraic model matches all words
+  from any initial element. Not generating J is equivalent to each of: some unital
+  Jordan subalgebra containing them embeds in complex Hermitian matrices; one family of
+  complex projections serves every state; some state has a representation or algebraic
+  model matching all words.
 
-  For a generating quadruple from the maximally mixed state, a twelve-dimensional
-  complex projective model matches every word through length six. On words
-  through length seven beginning with yes on test 0 of the ordered quadruple, the largest absolute
-  probability discrepancy is bounded below by a positive constant that depends
-  only on the quadruple. This holds for every real, complex or quaternionic
-  Hilbert-space projective model. From any initial Albert state, exclusion
-  through length seven holds when all starting tests with first outcome yes
-  are allowed. The README states all fifteen comparisons and links to their Lean sources.
+  Three atoms never generate J; each state has a representation on ℂ³ matching all
+  words. For four atoms, a polynomial in thirteen traces is nonnegative, positive
+  exactly when they generate J. At zero, each state has such a representation on ℂ⁶. A
+  rational quadruple has value 1/5832.
+
+  For a generating quadruple from the maximally mixed state, a representation on ℂ¹²
+  matches all words through length six; seven is the least excluding length. Words
+  through length seven beginning with yes on test 0 exclude representations and
+  algebraic models; every representation errs on one by at least a model-independent
+  positive constant. From the atom of test 0, length six suffices. From every state,
+  words through length seven beginning with any yes exclude representations.
+
+  For symmetric overlaps and shape invariants, with positive off-diagonal overlaps, the
+  tetrahedron statistic times the six overlaps equals the polynomial. With these scalars
+  the statistic vanishes when bounded real Hilbert-space idempotents with nonzero base
+  satisfy the pair, triangle and quadruple corner relations for four distinct indices.
+  Every real-linear Jordan homomorphism from J into a possibly nonunital real
+  associative algebra is zero.
 references:
+  - type: software
+    title: "On sequential ideal measurements in the exceptional Jordan algebra: Lean 4 formalization (Palomar PALOMAR-2026-11-27-000005 v2)"
+    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    repository-code: "https://github.com/macgregor-sudo/albert-sequential-measurements"
+    version: "3.0.1"
+    commit: "4bdf2176b66678627869e7e2af8654bfb4d18685"
+    license: Apache-2.0
   - type: software
     title: "On sequential ideal measurements in the exceptional Jordan algebra: Lean 4 formalization (Palomar PALOMAR-2026-11-27-000005 v1)"
     authors: [{family-names: "MacGregor", given-names: "Robert R."}]
@@ -57,6 +68,36 @@ references:
     authors: [{family-names: "MacGregor", given-names: "Robert R."}]
     repository-code: "https://github.com/macgregor-sudo/cartan-cubic-planes"
     commit: "38a79db212924d3f85f38d86277330d833f8c83f"
+    license: Apache-2.0
+  - type: software
+    title: "On Albert's theorem and the cone without amplitudes (Palomar PALOMAR-2026-12-11-000005)"
+    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    repository-code: "https://github.com/macgregor-sudo/finite-quantum-memory"
+    commit: "cfa30b0baf15776a75eb6007e1189391b1891b56"
+    license: Apache-2.0
+  - type: software
+    title: "At most four mutually unbiased bases in quaternionic dimension three (Palomar PALOMAR-2026-12-10-000057)"
+    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    repository-code: "https://github.com/macgregor-sudo/quaternionic-mub-bound"
+    commit: "12f6e508223a02fe465e4fb7f0c8e454daf720f3"
+    license: Apache-2.0
+  - type: software
+    title: "On Hurwitz's theorem and the faces of a convex body (Palomar PALOMAR-2026-12-18-000165)"
+    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    repository-code: "https://github.com/macgregor-sudo/projective-face-lattices"
+    commit: "d78acdbe78c750816e90d13c31c9cdddbb366f3d"
+    license: Apache-2.0
+  - type: software
+    title: "On Chebyshev's problem and the rigidity of Cartan's cubics (Palomar PALOMAR-2026-12-20-000130)"
+    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    repository-code: "https://github.com/macgregor-sudo/cartan-cubic-rigidity"
+    commit: "1c921b988e92d1661df6d328449ff43a8aab879d"
+    license: Apache-2.0
+  - type: software
+    title: "On entangled quantum loops and the Cayley plane (Palomar PALOMAR-2026-12-23-000118)"
+    authors: [{family-names: "MacGregor", given-names: "Robert R."}]
+    repository-code: "https://github.com/macgregor-sudo/entangled-quantum-loops"
+    commit: "81731d98337fcb01dcb1898badad871b6e1f6fcd"
     license: Apache-2.0
   - type: software
     title: "Finite Observations and Recognition of the Compact Albert Algebra (Palomar PALOMAR-2026-10-16-000013)"
@@ -93,9 +134,9 @@ references:
     authors:
       - family-names: "MacGregor"
         given-names: "Robert R."
-    url: "https://hexagonmath.org/2611.00620v2"
+    url: "https://hexagonmath.org/abs/2611.00620v2"
     version: "2"
-    notes: "Earlier core paper, version 2. PDF also attached to software release v2.0.0."
+    notes: "Version 2 of the paper. PDF also attached to software release v2.0.0."
     license: CC-BY-4.0
 preferred-citation:
   type: article
@@ -104,7 +145,7 @@ preferred-citation:
     - family-names: "MacGregor"
       given-names: "Robert R."
       orcid: "https://orcid.org/0009-0003-1734-8054"
-  version: "3"
-  url: "https://hexagonmath.org/2611.00620v3"
-  notes: "Version 3 of the paper."
+  version: "4"
+  url: "https://hexagonmath.org/abs/2611.00620v4"
+  notes: "Version 4 of the paper, 24 December 2026."
   license: CC-BY-4.0

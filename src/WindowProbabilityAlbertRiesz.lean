@@ -146,7 +146,8 @@ private theorem albertChartRayMeasure_exp_trace_of_mem_openCone {Y : Albert} (hY
       change (∫ X, exp (-(tracePairing (diagonalElement d - albertUnit) X)) ∂albertChartRayMeasure) = _
       rw [hD, ← hg, g.map_cubicNorm]
 
-/-- Literal Appendix B transform on the full interior of the native positive cone. -/
+/-- The transform of Appendix B of the companion paper of version 2, on the full
+interior of the native positive cone. -/
 theorem albertRankOneRiesz_laplace {Y : Albert} (hY : Y ∈ albertOpenPositiveCone) :
     Integrable (fun X => exp (-(tracePairing Y X))) albertRankOneRiesz ∧
     (∫ X, exp (-(tracePairing Y X)) ∂albertRankOneRiesz) = ((albertCubicNorm Y)^4)⁻¹ := by

@@ -12,7 +12,9 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-/-! # Window eight-word trace identity for `thm:glennie` (Step 2)
+/-! # Eight-word trace identity in the complex subalgebra for `thm:glennie` of version 2 (Step 2)
+
+A complex window is a complex subalgebra in the sense of the paper.
 
 Proves:
 1. For unit vectors `u : Fin 3 → ℂ` (`star u ⬝ᵥ u = 1`), `rankOneHermitian u` is a trace-1
@@ -510,7 +512,7 @@ theorem windowLambda_symm_rankOne_sq_eq_cubic_tripleDelta :
 
 end ThreeUnitVectors
 
-/-- Packaged Step 2 window trace identity for arbitrary rank-one atoms `P₀, P₁, P₂ : Hermitian3`. -/
+/-- Packaged Step 2 trace identity for arbitrary rank-one atoms `P₀, P₁, P₂ : Hermitian3`. -/
 theorem windowLambda_symm_sq_of_isAtom (P₀ P₁ P₂ : Hermitian3)
     (h0 : IsAtom (standardComplexWindow.embedding P₀))
     (h1 : IsAtom (standardComplexWindow.embedding P₁))

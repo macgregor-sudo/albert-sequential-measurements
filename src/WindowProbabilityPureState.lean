@@ -3,8 +3,8 @@ module
 
 public import WindowProbabilityGaussian
 
-/-! The deterministic partial-trace identity for the companion's
-complex induced states in the product basis. -/
+/-! The deterministic partial-trace identity for the complex induced states
+of the companion paper in the product basis. -/
 
 @[expose] public section
 noncomputable section

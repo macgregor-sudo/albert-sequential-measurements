@@ -40,7 +40,7 @@ theorem octonion_nonassociative_control :
   have hk := congrArg (fun x : Octonion => x.2.imK) h
   norm_num [octonionMul, octonionI, octonionJ, octonionL] at hk
 
-/-- The coordinate projection API elaborates on sealed carriers. -/
+/-- The coordinate projection API elaborates on the sealed type `Octonion`. -/
 theorem octonion_coordinate_control (x : Octonion) :
     (octonionConj x).2 = -x.2 := rfl
 

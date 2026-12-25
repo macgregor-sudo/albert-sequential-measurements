@@ -3,9 +3,9 @@ module
 
 public import HorizonFive.ShapeFacts
 
-/-! # Final assembly of companion `app:cert:h5`: (eq:cer:h5:goal) from the paper lemmas
+/-! # Final assembly of `app:cert:h5` of the companion paper: (eq:cer:h5:goal) from its lemmas
 
-"Proof of (eq:cer:h5:goal)", hence of core `rem:cer:fivestep`, formalized:
+"Proof of (eq:cer:h5:goal)", hence of `rem:cer:fivestep` of version 2 of the paper, formalized:
 
 * degree nine: each `C_{u_1}⋯C_{u_4}A_x 1` has special value `2·(u x u^R)`, a reduced palindrome of
   length nine determining the symbol; lower symbols reach only words of length at most eight;
@@ -17,7 +17,8 @@ public import HorizonFive.ShapeFacts
 * what remains has degree at most seven and lem:cer:h5:seven applies.
 
 `symbolTransfer_of_lemmas` is fully proved from the three paper-lemma hypotheses;
-`horizonFive_of_lemmas` composes it with the proved reductions to the horizon-five clause. -/
+`horizonFive_of_lemmas` composes it with the proved reductions to `HorizonFiveClause`,
+the statement for words of length at most five. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -121,7 +122,8 @@ theorem albertEvalC_eq (p : Test → Albert) (F : JComb) :
 
 /-! ## The assembly -/
 
-/-- **Final assembly of companion `app:cert:h5` (proved, conditional on the three paper lemmas).** -/
+/-- **Final assembly of `app:cert:h5` of the companion paper (proved, conditional on the three
+lemmas).** -/
 theorem symbolTransfer_of_lemmas (hA : ReflectionClassConsistency) (hB : ReflectionContraction)
     (h7 : TransferThroughSeven) : SymbolTransfer5 := by
   classical
@@ -382,8 +384,8 @@ theorem symbolTransfer_of_lemmas (hA : ReflectionClassConsistency) (hB : Reflect
   rw [← hF'alb]
   exact h7 p hp F' hF'deg (by rw [hF'spec]; exact h0)
 
-/-- **Main conditional theorem.** The horizon-five clause (core `rem:cer:fivestep`,
-every four atoms, any state) follows from the three paper lemmas
+/-- **Main conditional theorem.** The clause for words of length at most five
+(`rem:cer:fivestep` of version 2, every four atoms, any state) follows from the three paper lemmas
 lem:cer:h5:refl(a), lem:cer:h5:refl(b) and lem:cer:h5:seven.  Everything between them and the
 clause (words → operator words → canonical symbols → degree nine/eight elimination) is proved. -/
 theorem horizonFive_of_lemmas (hA : ReflectionClassConsistency) (hB : ReflectionContraction)

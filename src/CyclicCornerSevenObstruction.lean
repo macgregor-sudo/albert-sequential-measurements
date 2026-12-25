@@ -104,8 +104,9 @@ theorem cyclic_seven_corner_defects_on_closed_orbit (p : Fin 4 → Albert) (hp :
     exact lift _ (inCyclicAnchorCorner_sub M (cyclicCorner_hermitianPart M hTriple)
       (inCyclicAnchorCorner_smul M hJ _)) hcubic
 
-/-- The corner-tracial or faithful argument uses only the anchored seven-letter
-probabilities. It yields the discriminant identity without dividing by the preparation mass. -/
+/-- The corner-tracial or faithful argument uses only probabilities of words of length at most
+seven that begin with yes on test 0. It yields the discriminant identity without dividing by the
+probability of the first yes. -/
 theorem cyclic_anchoredSeven_corner_discriminant (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) (ρ : Albert) (hm : CyclicAnchoredSevenMatch M p ρ)
     (hstate : CyclicWordStateFaithful M ∨ CyclicAnchorStateTracial M) :
@@ -181,7 +182,7 @@ theorem cyclic_anchoredSeven_corner_discriminant (p : Fin 4 → Albert) (hp : �
   rw [CliffordScalarParameters.discriminant_eq_det]
   exact hd.2.2
 
-/-- The core Remark 6.14 exclusion obtained from the two-sided corner kernel. -/
+/-- The exclusion of Remark 6.14 of version 2, obtained from the two-sided corner kernel. -/
 theorem cyclic_anchoredSeven_e3_not_match_of_faithful_or_tracial (p : Fin 4 → Albert)
     (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (hstate : CyclicWordStateFaithful M ∨ CyclicAnchorStateTracial M) :

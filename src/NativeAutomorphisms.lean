@@ -5,7 +5,7 @@ public import NativeSquareCone
 public import Interfaces.Geometry
 
 /-! Basic maps for the existing shared native automorphism structure. No new
-automorphism interface, orbit assumption or Jordan law is introduced. -/
+automorphism structure, orbit assumption or Jordan law is introduced. -/
 
 @[expose] public section
 noncomputable section

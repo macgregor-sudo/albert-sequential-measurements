@@ -4,7 +4,8 @@ module
 public import CompanionLeftMultiplicationNormalForm
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 
-/-! The circle parameter in the proof sketch of companion Proposition 2.7. -/
+/-! The circle parameter in the proof sketch of Proposition 2.7 of the companion paper
+of version 2. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

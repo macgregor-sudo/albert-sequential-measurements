@@ -4,7 +4,7 @@ module
 public import LengthSeven.AlgebraicWalkSpace
 public import Mathlib.Algebra.MvPolynomial.Eval
 
-/-! A checked exhaustive reduction for the four-letter walks of core Lemma 6.6.
+/-! A checked exhaustive reduction for the four-letter walks of Lemma 5.5.
 A candidate records its original word, two possible descendants and the exact
 scalar identity justifying the substitution. -/
 
@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 namespace AlbertSequential.LengthSeven
 
-/-- Six overlaps, four unordered triple values, and the three middle-letter values. -/
+/-- Six overlaps, four shape invariants, and the three values indexed by the middle letter. -/
 noncomputable def walkTraceCoordinates (τ : TraceData) : Fin 13 → ℝ :=
   ![τ.o 0 1, τ.o 0 2, τ.o 0 3, τ.o 1 2, τ.o 1 3, τ.o 2 3,
     τ.R 0 1 2, τ.R 0 1 3, τ.R 0 2 3, τ.R 1 2 3, τ.om 1, τ.om 2, τ.om 3]

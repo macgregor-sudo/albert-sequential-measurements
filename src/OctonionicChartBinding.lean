@@ -222,7 +222,7 @@ private theorem affine_ghost (B B₁ C C₁ C₂ C₃ D : ℝ) (X Y : Octonion)
   rw [hfp, fac, ho01, ho02, ho03]
   field_simp [hB.ne', hC.ne', hD.ne']
 
-/-- Every generating quartet admits a chart with the prescribed independent traces
+/-- Every generating quadruple admits a chart with the prescribed independent traces
 and a nonzero reflection normal. -/
 theorem exists_chart_native_traces_with_ghost (q : Fin 4 → Albert) (hq : ∀ i, IsAtom (q i))
     (hA : 0 < fourPointInvariant q) :

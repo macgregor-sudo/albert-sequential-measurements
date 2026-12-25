@@ -5,8 +5,9 @@ public import HorizonFive.Symbols
 
 /-! # Reduced words of `G = ℤ₂^{*4}` inside the universal projection algebra
 
-The paper's special target is `ℝ[G]^+`, `G = ℤ₂^{*4}` with generators `r_i`; here it is the
-universal projection algebra with `r_i = 2P_i - 1` (so `r_i² = 1`).  The degree-nine and
+In this file "the paper", and the labels beginning eq:cer:h5, refer to the companion paper of
+version 2.  The paper's special target is `ℝ[G]^+`, `G = ℤ₂^{*4}` with generators `r_i`; here it is
+the universal projection algebra with `r_i = 2P_i - 1` (so `r_i² = 1`).  The degree-nine and
 degree-eight steps of the final assembly read off coefficients of reduced words, i.e. they use
 that the reduced words are linearly independent.  This file proves that, by the classical
 action of `G` on the free vector space on reduced words (`r_i` acts by `flipWord i`, which
@@ -18,7 +19,7 @@ deletes a leading `i` or prepends one):
   (`groupElt_linearIndependent`);
 * (eq:cer:h5:filter), length form: the special value of an operator word with `a` operators `A`
   and `b` operators `C` lies in the span of words of length at most `a + 2b`
-  (`opSpecial_single_mem_wordSpan`), so `coef g` kills it when `|g| > a + 2b`. -/
+  (`specialEval_opPoly_mem_wordSpan`), so `coef g` kills it when `|g| > a + 2b`. -/
 
 set_option autoImplicit false
 @[expose] public section

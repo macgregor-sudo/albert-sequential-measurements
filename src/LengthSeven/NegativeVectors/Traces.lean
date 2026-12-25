@@ -8,15 +8,15 @@ import Mathlib.Tactic.Linarith
 /-!
 # Lemma B, part 7: the dictionary from the thirteen traces
 
-Paper: core `sec:cer`, "The comparison form" (definitions of `m_x`, `ĉ_a`, `M̂_ab`,
-`Ŝ`, `b̂`, `D̂`, eq:cer:Dhat), and core `sec:four` (def:traces, eq:fp:tracerel,
+Paper: version 2, `sec:cer`, "The comparison form" (definitions of `m_x`, `ĉ_a`, `M̂_ab`,
+`Ŝ`, `b̂`, `D̂`, eq:cer:Dhat), and `sec:four` (def:traces, eq:fp:tracerel,
 eq:A:Acal52). Proved here, with no trace relation:
 
 * `D̂ = m³ 𝒜` (eq:cer:Dhat, first equality chain), as an identity of rational functions of the
   thirteen traces with `o_AB o_AC o_AD ≠ 0`;
 * `τ = 2 m (RHS - LHS)` of eq:fp:tracerel, so the trace relation gives `τ = 0` (the one place it
   enters lem:cer:negative);
-* the normalised determinant in the paper's form `-4 D̂³ / ∏_x (1 - o_Ax)`.
+* the normalized determinant in the paper's form `-4 D̂³ / ∏_x (1 - o_Ax)`.
 
 Conventions: `ω_r = t_1 + t_2 + t_3 - 2 t_r`; `ω_B = ω_1, ω_C = ω_2, ω_D = ω_3` (middle-letter
 convention of lem:cer:short); `R_ADB` is stored as `RABD` (the shape invariants are symmetric).
@@ -117,7 +117,7 @@ theorem Dhat_toParams (hB : τd.oAB ≠ 0) (hC : τd.oAC ≠ 0) (hD : τd.oAD �
   field_simp
   ring
 
-/-- The normalised determinant of lem:cer:negative in the paper's form:
+/-- The normalized determinant of lem:cer:negative in the paper's form:
 for `E_x = Ξ_x / (2 α_x)`, `det Gram(E) = -4 D̂³ / ∏_x (1 - o_Ax)`. -/
 theorem det_gram_normalised_traces (hTR : τd.TraceRelation)
     (hB : τd.oAB ≠ 0) (hC : τd.oAC ≠ 0) (hD : τd.oAD ≠ 0)

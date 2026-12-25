@@ -5,7 +5,7 @@ public import HilbertTraceSandwich
 public import Robustness.ComplexificationPositivity
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
 
-/-! The signed finite-trace carrier and the operator modulus. -/
+/-! The space of differences of positive finite-trace operators, and the operator modulus. -/
 
 @[expose] public section
 
@@ -65,7 +65,8 @@ private theorem signedFiniteTrace_iff_finiteTrace_parts
   · rintro ⟨hu, hv⟩
     exact ⟨U, V, ⟨hU, hu⟩, ⟨hV, hv⟩, hT⟩
 
-/-- For a self-adjoint complex Hilbert operator the signed carrier is exactly `Tr |T| < ∞`. -/
+/-- A self-adjoint operator `T` on a complex Hilbert space lies in `signedFiniteTrace` exactly
+when `Tr |T| < ∞`. -/
 theorem complex_mem_signedFiniteTrace_iff_modulus [InnerProductSpace ℂ H] (c : HilbertBasis ι ℂ H)
     (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) :
     T ∈ signedFiniteTrace c ↔ positiveTrace c (CFC.abs T) ≠ ∞ := by
@@ -149,7 +150,8 @@ theorem real_mem_signedFiniteTrace_iff_modulus (c : HilbertBasis ι ℝ H)
   exact signedFiniteTrace_iff_finiteTrace_parts c (real_signedFiniteTrace_sandwich c)
     hUp hVp hUV hVU hTparts
 
-/-- Actual trace-norm mass of the Jordan decomposition of a real trace-class increment. -/
+/-- The traces of the positive and negative parts of a real trace-class increment add up to
+its trace norm. -/
 theorem real_signedTrace_jordan_decomposition (c : HilbertBasis ι ℝ H)
     (X : signedFiniteTrace c) (D : H →L[ℝ] H) (hD : D.IsPositive)
     (hDsq : D * D = X.val * X.val) :

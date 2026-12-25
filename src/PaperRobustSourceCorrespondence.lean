@@ -11,7 +11,8 @@ namespace AlbertSequential.LengthSeven.Robust
 
 open AlbertSequential.BlockB
 
-/-- A rational coefficient of the printed expression, after the mandatory leading yes on A. -/
+/-- A rational coefficient of the expression in Appendix A.2 of the companion paper of version 2,
+after the mandatory leading yes on A. -/
 def sourceCoefficient (w : Word Letter) (L : List (ℚ × Word Letter)) : ℚ :=
   (L.map fun m => if addYesA m.2 = w then m.1 else 0).sum
 
@@ -40,7 +41,7 @@ theorem toE3Functional_coefficient_eq_source (L : List (ℚ × Word Letter)) (w 
       simp [Finsupp.single_eq_same]
     · simp only [h, ↓reduceIte, Finsupp.single_eq_of_ne (Ne.symm h), zero_add]
 
-/-- One occurrence's four contributions in A.2; every equality test is on
+/-- One occurrence's four contributions in Appendix A.2 of that paper; every equality test is on
 the actual prefixed word, so multiple contributions to one word are retained. -/
 def sourceDefectCoefficient (T : TraceTable) (θ k : ℚ) (d : Defect) (w : Word Letter) : ℚ :=
   let ε := epsQ T θ d.α
@@ -51,7 +52,7 @@ def sourceDefectCoefficient (T : TraceTable) (θ k : ℚ) (d : Defect) (w : Word
   (if addYesA d.short = w then z * (d.c * d.c) / (2 * ε) else 0)
 
 /-- Coefficients of the accompanying recorded Gram derivation are exactly those
-of the deposited table-plus-AGM formula on that derivation. -/
+of that paper's formula, table terms plus AM–GM terms, on that derivation. -/
 theorem robust_coefficient_recorded_formula (T : TraceTable) (θ : ℚ) (pairs : List (ℚ × Entry))
     (w : Word Letter) :
     (toE3Functional (lam2 T θ pairs)).coefficients w =
@@ -73,8 +74,8 @@ theorem robust_coefficient_recorded_formula (T : TraceTable) (θ : ℚ) (pairs :
     simp only [sourceCoefficient, defTerms, List.map_cons, List.map_nil, List.sum_cons,
       List.sum_nil, add_zero, sourceDefectCoefficient, add_assoc]
 
-/-- The RR example uses the letter D on the left of the exact same R2 residual
-that is already in D's range. Drop it only from the final three records. -/
+/-- This example, which pairs two vectors `[xyzx]`, uses the letter D on the left of the exact same
+R2 residual that is already in D's range. Drop it only from the final three records. -/
 def eM_301_literalAlpha : Entry :=
   { eM_301 with defs := eM_301.defs.take 3 ++
       ((eM_301.defs.drop 3).map fun d => { d with α := d.α.dropLast }) }
@@ -89,7 +90,7 @@ theorem residual301_removal_changes_probability_bucket :
     piQ tableM ([3, 2, 1, 3].map lt) = 1 / 81 ∧
     piQ tableM ([3, 2, 1].map lt) = 1 / 27 := by decide +kernel
 
-/-- Transposing the symmetric HH inner product gives another local derivation
+/-- Transposing the symmetric inner product of two vectors `[xyz]` gives another local derivation
 preserving the two absolute counters. The outer Gram arguments stay fixed. -/
 def eM_41_transposedDerivation : Entry :=
   { eM_92 with u1 := eM_41.u1, u2 := eM_41.u2 }

@@ -4,7 +4,7 @@ module
 public import FixedSCornerScalars
 public import Mathlib.Tactic.Positivity
 
-/-! The constructor's scalar-only conditions for every literal fixed-S base.
+/-! The scalar conditions of the construction for every literal fixed-S base.
 Pair/triple numbers are reused, not recomputed in coordinates. -/
 @[expose] public section
 set_option autoImplicit false

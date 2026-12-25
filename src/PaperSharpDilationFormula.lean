@@ -4,7 +4,7 @@ module
 public import CompletelyPositiveFactorization
 public import RealSupportedSharpDilation
 
-/-! The displayed finite CP channel factor and the real-data version of the
+/-! The finite completely positive (CP) channel factor and the real-data version of the
 doubled sharp dilation, stated for ordinary complex-linear CP maps. -/
 set_option autoImplicit false
 @[expose] public section
@@ -21,7 +21,7 @@ private theorem matrixMapEffect_eq_kraus {d : ℕ}
     rw [choiAction_linearMapChoi, hK]
   rw [matrixMapEffect, choi_kraus_effect_binding _ K h, Matrix.transpose_transpose]
 
-/-- The printed factor channel for a supplied density, as a complex-linear
+/-- The factor channel for a supplied density, as a complex-linear
 completely positive trace-preserving map on every input. -/
 theorem exists_displayed_completelyPositive_channel_factorization {d : ℕ}
     (E : ComplexMatrix d →ₗ[ℂ] ComplexMatrix d)
@@ -77,8 +77,9 @@ def HasRealCPBranchKraus {d : ℕ} {X : Type*} (ρ : ComplexMatrix d)
     ∀ x a, ∃ K : List (ComplexMatrix d), (∀ Y, E x a Y = krausAction K Y) ∧
       ∀ V ∈ K, HasRealEntries V
 
-/-- The same sharp dilation handles the all-input simulation, the support
-hypothesis for repeatability, and the real-data clause for an ordinary CP menu. -/
+/-- The same sharp dilation handles the realization on every input, the support
+hypothesis for repeatability, and the real-data clause for a family of tests given by ordinary CP
+maps. -/
 theorem exists_completelyPositive_same_choice_sharpDilation {d : ℕ} {X : Type*}
     (ρ : ComplexMatrix d) (hρ : IsMatrixDensity ρ)
     (E : X → Bool → ComplexMatrix d →ₗ[ℂ] ComplexMatrix d)

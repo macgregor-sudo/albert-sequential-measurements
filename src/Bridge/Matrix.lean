@@ -120,7 +120,7 @@ theorem matrixRepresentation_probability {n : ℕ} (P : Fin n → Matrix (Fin d)
   change (Matrix.trace (σ * clmMatrix (AlbertChallenge.wordOperator (fun i => matToCLM (P i)) w))).re = _
   rw [hop, clmMatrix_matToCLM]
 
-/-- A normalised rank-one matrix `v v*` is a Hermitian idempotent. -/
+/-- A normalized rank-one matrix `v v*` is a Hermitian idempotent. -/
 theorem rankOne_hermitian_idem {P : Matrix (Fin 3) (Fin 3) ℂ}
     (h : AlbertSequential.IsComplexRankOneProjection P) : P.IsHermitian ∧ P * P = P := by
   obtain ⟨v, hv, hP⟩ := h

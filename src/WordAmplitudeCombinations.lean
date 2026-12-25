@@ -6,8 +6,9 @@ public import PositiveFunctionalNull
 public import Interfaces.SeparationAndConverse
 public import Mathlib.Tactic.Linarith
 
-/-! Explicit finite combinations of genuine word amplitudes and their universal
-coefficient bounds. The raw coefficient bound is not a merged functional norm. -/
+/-! Explicit finite combinations of word amplitudes (the ordered product of the outcome
+projections of a word) and their universal coefficient bounds. The bound is the sum of the absolute
+values of the listed coefficients, without first combining repeated words. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

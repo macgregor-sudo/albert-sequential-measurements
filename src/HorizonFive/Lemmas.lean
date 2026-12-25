@@ -9,7 +9,9 @@ public import Mathlib.Algebra.Star.Free
 Nothing in this file is assumed globally: each statement is a `Prop` (a `def`), used only as an
 explicit hypothesis of a theorem.  The proved sub-lemmas at the end are unconditional.
 
-Paper lemmas (hypotheses of the assembly theorem `horizonFive_of_lemmas`; each is proved elsewhere):
+Lemmas of the companion paper of version 2, "the paper" in this file (the assembly theorem
+`horizonFive_of_lemmas` takes the first, second and fourth as hypotheses, and the third is used in
+the proof of the fourth; each is proved elsewhere):
 
 * `ReflectionClassConsistency`  = lem:cer:h5:refl(a), proved as `reflectionClassConsistency` (ReflA);
 * `ReflectionContraction`       = lem:cer:h5:refl(b), proved as `reflectionContraction` (Contraction);
@@ -107,9 +109,9 @@ def TransferThroughSeven : Prop :=
   ∀ p : Test → Albert, (∀ i, IsAtom (p i)) →
     ∀ F : JComb, (∀ G ∈ F.support, G.deg ≤ 7) → specialEvalC F = 0 → albertEvalC p F = 0
 
-/-! ## Imported results (hypotheses only) -/
+/-! ## Imported results (stated, not used) -/
 
-/-- Multihomogeneity of a Jordan expression, with letter weights `wt`. -/
+/-- Multihomogeneity of a Jordan expression, with weights `wt` of the variables. -/
 inductive IsHomog {Y : Type} (wt : Y → Test → ℕ) : (Test → ℕ) → JPoly Y → Prop
   | one : IsHomog wt 0 .one
   | var (y : Y) : IsHomog wt (wt y) (.var y)
@@ -129,7 +131,7 @@ def freeWord (w : List Test) : FreeAssoc := (w.map (FreeAlgebra.ι ℝ)).prod
 def homogSpan (μ : Test → ℕ) : Submodule ℝ FreeAssoc :=
   Submodule.span ℝ (freeWord '' {w | ∀ i, w.count i = μ i})
 
-/-- The associative expansion of a Jordan expression (letters `x_i ↦ x_i`). -/
+/-- The associative expansion of a Jordan expression (variables `x_i ↦ x_i`). -/
 def assocExpansion (K : JPoly Test) : FreeAssoc :=
   (specialTarget FreeAssoc).eval (FreeAlgebra.ι ℝ) K
 
@@ -137,23 +139,23 @@ def assocExpansion (K : JPoly Test) : FreeAssoc :=
 def tetrad (σ : Equiv.Perm Test) : FreeAssoc :=
   freeWord [σ 0, σ 1, σ 2, σ 3] + freeWord [σ 3, σ 2, σ 1, σ 0]
 
-/-- Expansion of Jordan expressions in the letters and one extra letter `none ↦ tetrad`. -/
+/-- Expansion of Jordan expressions in the variables and one extra variable `none ↦ tetrad`. -/
 def tetradExpansion (σ : Equiv.Perm Test) (K : JPoly (Option Test)) : FreeAssoc :=
   (specialTarget FreeAssoc).eval (fun y => match y with
     | none => tetrad σ
     | some i => FreeAlgebra.ι ℝ i) K
 
-/-- Letter weights: `x_i` has multidegree `e_i`, the tetrad has `(1,1,1,1)`. -/
+/-- Weights of the variables: `x_i` has multidegree `e_i`, the tetrad has `(1,1,1,1)`. -/
 def tetradWeight : Option Test → Test → ℕ
   | none => fun _ => 1
   | some i => Pi.single i 1
 
-/-- **Imported (Cohn's reversible theorem, as used in companion `app:cert:h5`; hypothesis only).**
-Over `ℝ`, a reversible (star-fixed) element of multidegree `μ`:
-(three) if `μ` involves at most three letters, is the associative expansion of a Jordan
+/-- **Imported (Cohn's reversible theorem, as in companion `app:cert:h5`; stated, not
+used).** Over `ℝ`, a reversible (star-fixed) element of multidegree `μ`:
+(three) if `μ` involves at most three variables, is the associative expansion of a Jordan
 polynomial of multidegree `μ`;
-(four) for every ordering `σ` of the four letters, is the expansion of a Jordan expression of
-multidegree `μ` in the letters and the one tetrad `{x_{σ0}x_{σ1}x_{σ2}x_{σ3}}`. -/
+(four) for every ordering `σ` of the four variables, is the expansion of a Jordan expression of
+multidegree `μ` in the variables and the one tetrad `{x_{σ0}x_{σ1}x_{σ2}x_{σ3}}`. -/
 structure CohnReversibleTheorem : Prop where
   three : ∀ μ : Test → ℕ, (Finset.univ.filter fun i => μ i ≠ 0).card ≤ 3 →
     ∀ y ∈ homogSpan μ, star y = y →
@@ -196,7 +198,7 @@ structure IsTreeAdj {V : Type} (adj : V → V → Prop) : Prop where
 def minDisplacement {V : Type} (adj : V → V → Prop) (s : V ≃ V) : ℕ :=
   sInf (Set.range fun P => treeDist adj P (s P))
 
-/-- **Imported (Serre, Trees, Ch. I §6.4 Prop. 24, case without fixed vertex; hypothesis only).**
+/-- **Imported (Serre, Trees, Ch. I §6.4 Prop. 24, case without fixed vertex; stated, not used).**
 For an automorphism `s` of a tree without inversion and without fixed vertex, the least
 displacement `m` is positive and the set `Min(s)` of vertices of least displacement is a line
 (a bi-infinite path) on which `s` acts by a translation of amplitude `m`. -/
@@ -334,8 +336,8 @@ theorem symbol_degree_bookkeeping (a b : ℕ) (ha : 1 ≤ a) (hab : a + b ≤ 5)
     a + 2 * b ≤ 10 - a ∧ (a + 2 * b = 9 → a = 1 ∧ b = 4) ∧ (a + 2 * b = 8 → a = 2 ∧ b = 3) := by
   omega
 
-/-- Lemma seven's use of the bound: four positive multiplicities with sum at most seven include a
-one; at degree eight the balanced multidegree `(2,2,2,2)` has none. -/
+/-- Use of the bound in lem:cer:h5:seven: four positive multiplicities with sum at most seven
+include a one; at degree eight the balanced multidegree `(2,2,2,2)` has none. -/
 theorem four_positive_le_seven_has_one (μ : Test → ℕ) (hpos : ∀ i, 0 < μ i)
     (hsum : μ 0 + μ 1 + μ 2 + μ 3 ≤ 7) : ∃ j, μ j = 1 := by
   by_contra h

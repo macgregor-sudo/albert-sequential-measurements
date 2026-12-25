@@ -31,7 +31,8 @@ def p3Cost (τ : TraceData) (x y z : Letter) : ℝ :=
 
 def r3Cost (τ : TraceData) : ℝ := (p3Cost τ 1 2 3 + p3Cost τ 2 3 1 + p3Cost τ 3 2 1) / 2
 
-/-- Quantitative R1, with its literal purity constant and its original forcing words. -/
+/-- Quantitative (R1), with its literal purity constant and its original forcing words (the
+words whose probabilities imply the rule). -/
 theorem r1_within (h : W.Approximates S f ε) (hT : TableValues τ f)
     (hε : 0 ≤ ε) (t : Word Letter) (q v : Letter) (hS : Covers S (r1Words t q v))
     (r : Word Letter) (a : V) (ha : W.normSq a ≤ 1) :
@@ -85,7 +86,8 @@ theorem r2_within (h : W.Approximates S f ε) (hT : TableValues τ f)
   rw [he, ← ht, add_mul, sub_mul]
   exact h₀
 
-/-- Quantitative P3, using the actual four length-seven palindromes before deleting yes A. -/
+/-- Quantitative (P3), the sum of two instances of (R3_0) with different middle letters, using the
+actual four length-seven palindromes before deleting yes A. -/
 theorem p3_within (h : W.Approximates S f ε) (hT : TableValues τ f)
     (hε : 0 ≤ ε) (x y z : Letter) (ho : IsOrderingBCD x y z)
     (hS : Covers S (p3Words x y z)) (r : Word Letter) (a : V) (ha : W.normSq a ≤ 1) :
@@ -164,7 +166,8 @@ theorem r3_within (h : W.Approximates S f ε) (hT : TableValues τ f)
   · exact .inr (.inl rfl)
   · exact .inr (.inr rfl)
 
-/-- Lemma D's error is half the sum of the three probability errors. -/
+/-- The error of the deletion rule (Lemma D; see `TableRules`) is at most half the sum of the three
+probability errors. -/
 theorem delete_within (h : W.Approximates S f ε) (hT : TableValues τ f)
     (u : List Letter) (a n : Letter) (r : List Letter) (hS : Covers S (lemmaDWords u a n r)) :
     Within ε (3 / 2) (W.form (W.pathVec (u ++ a :: n :: r)) (W.pathVec (u ++ n :: r)))

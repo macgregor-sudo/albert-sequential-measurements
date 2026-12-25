@@ -3,12 +3,12 @@ module
 
 public import HorizonFive.Window
 
-/-! # Step 1 of lem:cer:h5:seven: one passive letter
+/-! # Step 1 of lem:cer:h5:seven: a variable of degree one
 
-Paper (companion `app:cert:h5`, proof of lem:cer:h5:seven, Step 1): if `F` has degree one in `x_j` and `σ̂(F) = 0`,
-then `ν̂(F) = 0`, for any four atoms.  The paper moves the three other atoms into `H₃(ℂ_i)` by
-lem:A:three, uses that `M₃(ℂ_i) ⊕ M₃(𝕆)` is associative (Artin), and reads off coefficients of the
-free letter.
+Companion paper of version 2 ("the paper" below; `app:cert:h5`, proof of lem:cer:h5:seven, Step 1):
+if `F` has degree one in `x_j` and `σ̂(F) = 0`, then `ν̂(F) = 0`, for any four atoms.  The paper
+moves the three other atoms into `H₃(ℂ_i)` by lem:A:three, uses that `M₃(ℂ_i) ⊕ M₃(𝕆)` is
+associative (Artin), and reads off coefficients of the variable `x_j`.
 
 Lean route (same statement, different bookkeeping):
 
@@ -374,7 +374,7 @@ theorem psi_symm (ha : ∀ i, i ≠ j → a i * a i = 1) (i : Test) :
 /-- Matrix value (`x_j ↦ a_j`, irrelevant on expressions free of `x_j`). -/
 def matVal (F : JPoly Test) : ComplexMatrix3 := (specialTarget ComplexMatrix3).eval a F
 
-/-- The linear readout: the `M₃(𝕆)` part of the evaluation in the split-null extension. -/
+/-- The linear part: the `M₃(𝕆)` part of the evaluation in the split-null extension. -/
 def linVal : JPoly Test → NativeOctonionMatrix
   | .one => 0
   | .var i => if i = j then m else 0
@@ -442,7 +442,8 @@ theorem eval_linear (F : JPoly Test) (hF : F.LinearIn j) :
     simp only [linVal, linVal_free j a m F hF, lmul_zero_right, rmul_zero_left, zero_add]
     try rw [add_comm]
 
-/-- **The readout.** If `σ̂(F) = 0` and `F` has degree one in `x_j`, then `linVal F = 0`. -/
+/-- **The linear part vanishes.** If `σ̂(F) = 0` and `F` has degree one in `x_j`, then
+`linVal F = 0`. -/
 theorem linVal_eq_zero (ha : ∀ i, i ≠ j → a i * a i = 1) (F : JPoly Test) (hF : F.LinearIn j)
     (h0 : specialEval F = 0) : linVal j a m F = 0 := by
   obtain ⟨c, hc⟩ := eval_linear j a m F hF
@@ -598,7 +599,8 @@ end AlbertSide
 
 theorem complexHermToAlbert_one : complexHermToAlbert 1 = albertUnit := standardComplexWindow.unit
 
-/-- In the standard window, a Hermitian matrix whose image is idempotent is idempotent. -/
+/-- In the standard complex subalgebra, a Hermitian matrix whose image is idempotent is idempotent.
+-/
 theorem herm_idem_of_atom (X : Hermitian3) (h : IsAtom (complexHermToAlbert X)) :
     (X : ComplexMatrix3) * X = X := by
   let W := standardComplexWindow
@@ -617,7 +619,8 @@ theorem herm_idem_of_atom (X : Hermitian3) (h : IsAtom (complexHermToAlbert X)) 
 theorem succAbove_surj' (j x : Test) (h : x ≠ j) : ∃ k : Fin 3, j.succAbove k = x :=
   succAbove_surj j x h
 
-/-- Three atoms other than `p j`, moved into the standard complex window. -/
+/-- Three atoms other than `p j`, moved into the standard complex subalgebra
+(`standardComplexWindow`). -/
 theorem three_in_standard (p : Test → Albert) (hp : ∀ i, IsAtom (p i)) (j : Test) :
     ∃ g : NativeAlbertAutomorphism, ∀ i, i ≠ j →
       standardComplexWindow.Contains (g.linearEquiv (p i)) := by

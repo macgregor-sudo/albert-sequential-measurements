@@ -15,7 +15,7 @@ namespace AlbertSequential.AppF
 open scoped BigOperators
 open MvPolynomial
 
-/-- The exponent vector of the coefficient in the printed formula for F. -/
+/-- The exponent vector of the coefficient in the formula for F in version 2 of the paper. -/
 def glennieCoefficientExponent : Fin 3 →₀ ℕ :=
   ∑ j : Fin 3, Finsupp.single j 2
 
@@ -139,7 +139,7 @@ def glenniePlacementExponent (placement : Fin 6 → Bool) : Fin 3 →₀ ℕ :=
   ∑ k : Fin 6, Finsupp.single (glennieSlotVariable k (placement k)) 1
 
 /-- Scalar polynomial obtained from the literal native Shestakov expression
-by an arbitrary real-linear readout. -/
+by an arbitrary real-linear functional. -/
 def nativePsiPolynomial (f : Albert →ₗ[ℝ] ℝ) (a b c d : Albert) : MvPolynomial (Fin 3) ℝ :=
   ∑ placement : Fin 6 → Bool,
     monomial (glenniePlacementExponent placement)
@@ -164,7 +164,7 @@ theorem eval_nativePsiPolynomial (f : Albert →ₗ[ℝ] ℝ) (a b c d : Albert)
   simp [map_prod,← X_pow_eq_monomial,mul_comm]
 
 /-- There is exactly one polynomial realizing the native expression after
-each linear readout. -/
+each linear functional is applied. -/
 theorem nativePsiPolynomial_unique (f : Albert →ₗ[ℝ] ℝ) (a b c d : Albert)
     (g : MvPolynomial (Fin 3) ℝ)
     (h : ∀ v : Fin 3 → ℝ,
@@ -205,7 +205,7 @@ private theorem filter_placements :
   simp_rw [he]
   decide +kernel
 
-/-- The literal multivariate coefficient is the readout of the native
+/-- The literal multivariate coefficient is the value of `f` on the native
 nine-placement Glennie value, for all four Albert inputs. -/
 theorem coeff_nativePsiPolynomial (f : Albert →ₗ[ℝ] ℝ) (a b c d : Albert) :
     (nativePsiPolynomial f a b c d).coeff glennieCoefficientExponent =

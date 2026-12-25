@@ -5,7 +5,7 @@ public import Mathlib.Probability.Moments.ComplexMGF
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 
 /-! Local exponential-transform uniqueness, for comparing the finite tilted
-rank-one law and the complex Gram law in companion Proposition 5.1. -/
+rank-one law and the complex Gram law in Proposition 5.1 of the companion paper of version 2. -/
 
 @[expose] public section
 noncomputable section

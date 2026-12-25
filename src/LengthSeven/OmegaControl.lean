@@ -9,8 +9,8 @@ import Mathlib.Tactic.LinearCombination
 
 /-! # ω index control at an asymmetric rational configuration
 
-`S` and `M` have three equal ω, so they cannot detect a rotated ω index.  Here is a
-rational configuration of four atoms of `J` whose three ω are pairwise different:
+`fixedS` and `maximizerConfig` have three equal ω, so they cannot detect a rotated ω index.  Here is
+a rational configuration of four atoms of `J` whose three ω are pairwise different:
 the real rank-one projections onto
 
 `v_A = (1,0,0)`, `v_B = (3,4,0)/5`, `v_C = (3,0,4)/5`, `v_D = (2,1,2)/3`,
@@ -20,10 +20,10 @@ quatEmbed1` (real symmetric matrices; `jordanMul_quatMatrixToAlbert`).  For real
 atoms `ω_B = g_AC g_AD g_BC g_BD`, `ω_C = g_AB g_AD g_BC g_CD`,
 `ω_D = g_AB g_AC g_BD g_CD` with `g` the Gram matrix of the vectors, here
 `ω_B = 12/125`, `ω_C = 84/625`, `ω_D = 28/125` (computed below in Lean from the native
-double pairings; the closed forms are only a comment).  The control:
+double-pair traces; the closed forms are only a comment).  The control:
 
 * `omegaControl_om`: the three values of `nativeTraceData` at this configuration;
-* `omegaAsymmetricControl`: the interface contract `OmegaAsymmetricControl`
+* `omegaAsymmetricControl`: such a configuration exists
   (three distinct values, each `= ⟨p_A, {p_x p_y p_z}⟩` with `y` the middle letter);
 * `omegaControl_rotation_detected`: binding `om` through the indices of
   `nativeCornerQ` (which is rotated, index 0 ↦ ω_C) gives different values here;
@@ -78,7 +78,7 @@ theorem symm_jordanHalf (M N : Matrix (Fin 3) (Fin 3) ℝ)
   rw [add_comm]
   congr 1 <;> apply Finset.sum_congr rfl <;> intro k _ <;> rw [hM, hN, mul_comm]
 
-/-- The double pairing of four real symmetric matrices, as a real matrix trace. -/
+/-- The double-pair trace of four real symmetric matrices, as a real matrix trace. -/
 theorem doublePair_realSymAlbert (A B C D : Matrix (Fin 3) (Fin 3) ℝ)
     (hA : ∀ i j, A j i = A i j) (hB : ∀ i j, B j i = B i j)
     (hC : ∀ i j, C j i = C i j) (hD : ∀ i j, D j i = D i j) :
@@ -192,7 +192,8 @@ theorem nativeCornerQ_eq_om (p : Fin 4 → Albert) :
   · exact (nativeTraceData_om_eq_triple p 2 3 1 (by decide)).symm
   · exact (nativeTraceData_om_eq_triple p 3 1 2 (by decide)).symm
 
-/-- The error bounds for the asymmetric corner relations. -/
+/-- There are four atoms with three different ω, each `ω_y` the trace pairing of `p_A` with the
+Jordan triple product with middle letter `y`. -/
 theorem omegaAsymmetricControl :
     ∃ p : Fin 4 → Albert, (∀ i, IsAtom (p i)) ∧
       (nativeTraceData p).om 1 ≠ (nativeTraceData p).om 2 ∧
@@ -206,7 +207,7 @@ theorem omegaAsymmetricControl :
   · norm_num [h1, h2, h3]
 
 /-- Negative control: binding `om y` through `nativeCornerQ` at index `y - 1`
-(the rotation trap) gives wrong values at this configuration, for every letter. -/
+(a rotated index) gives wrong values at this configuration, for every letter. -/
 theorem omegaControl_rotation_detected :
     (nativeTraceData omegaControlConfig).om 1 ≠ nativeCornerQ omegaControlConfig 0 ∧
       (nativeTraceData omegaControlConfig).om 2 ≠ nativeCornerQ omegaControlConfig 1 ∧

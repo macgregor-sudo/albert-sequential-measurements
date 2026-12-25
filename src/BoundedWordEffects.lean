@@ -5,7 +5,7 @@ public import HilbertProjectiveData
 
 /-! Concrete chronological operator effects and their exact class-(I) state
 values. The raw Hilbert-space definitions use composition and adjoint; the
-algebraic word definitions are bound to them for every outcome word. -/
+algebraic word definitions agree with them for every outcome word. -/
 
 set_option autoImplicit false
 @[expose] public section

@@ -11,7 +11,7 @@ public import SubalgebraCoordsAndLine
 
 For atoms `p₁, …, p_n` that do not generate `J`, some proper unital subalgebra `B` contains them.
 By the subalgebra dichotomy `lem_five_sub` (case `𝕆`), `B` lies in a line subalgebra or in a
-quaternionic window, which carry the supplied unital Jordan embeddings `lineCliffordEmbed` (into
+quaternionic subalgebra, which carry the supplied unital Jordan embeddings `lineCliffordEmbed` (into
 `24 × 24` complex Hermitian matrices, trace form scaled by `8`) and `symplecticQuatEmbed` (into
 `6 × 6`, scaled by `2`). The images `P_i` of the atoms are Hermitian idempotents that do not depend
 on the state; for each state `ρ`, `suppliedEmbedding_scaled_state_transport` gives a density matrix

@@ -7,7 +7,8 @@ public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.RingTheory.MvPolynomial.DeterminantalIdeal
 
-/-! The rank of the Gaussian Gram sample from companion Proposition 5.1. -/
+/-! The rank of the Gaussian Gram sample from Proposition 5.1 of the companion paper of
+version 2. -/
 
 @[expose] public section
 noncomputable section

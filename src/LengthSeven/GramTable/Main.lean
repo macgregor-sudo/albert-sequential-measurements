@@ -8,17 +8,19 @@ public import LengthSeven.GramTable.EntriesC
 public import LengthSeven.GramTable.EntriesD
 public import Mathlib.Tactic.FinCases
 
-/-! # Lemma A (lem:cer:gram28): the table fixes the Gram matrix of the 28 path vectors
+/-! # Lemma A (lem:cer:gram28): the table fixes the Gram matrix of the 28 history vectors
 
-* `lemmaA`: from the rule package `UsedRules` (the generated finite list of rule instances at every
+* `lemmaA`: from the rules `UsedRules` (the generated finite list of rule instances at every
   ordering of `B, C, D`, plus (R3_0)), all 784 entries `⟨[w_i], [w_j]⟩ = gram28 τ i j`.
-* `lemmaA_of_gram28Rules`: the same from the interface package `Gram28Rules` (pure walk-form
-  algebra); `lemmaA_contract` packages the resulting Gram identities.
+* `lemmaA_of_gram28Rules`: the same from the rules `Gram28Rules` (pure walk-form
+  algebra); `lemmaA_contract` states this for every walk form at once.
 * `lemmaA_of_gram28Hyp`: hypotheses (i)-(iii) of lem:cer:gram28 on a word set `S`.
-* `lemmaA_on`: finite-route form: the table on `S` with the used forcing words in `S`.
-* `lemmaA_e3`, `lemmaA_budget`: the two word sets of the paper, coverage by `decide`:
+* `lemmaA_on`: the same from the table on `S`, when `S` contains the words whose probabilities
+  imply the used rule instances.
+* `lemmaA_e3`, `lemmaA_budget`: the word set of the paper and a second one, checked by `decide`:
   words from `p_A` of length at most six (= A-initial words of length at most seven from `e/3`),
-  and the five-test budget `|u| + ν(u) ≤ 10` (reflected letters `C`, `D`). -/
+  and the words with `|u| + ν(u) ≤ 10` (reflected letters `C`, `D`), a bound that version 4 does
+  not use; the `FiveTest` modules use it. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -180,12 +182,12 @@ theorem lemmaA (h : UsedRules W τ) (i j : Fin 28) :
   fin_cases i
   exacts [gram_row_0 h j, gram_row_1 h j, gram_row_2 h j, gram_row_3 h j, gram_row_4 h j, gram_row_5 h j, gram_row_6 h j, gram_row_7 h j, gram_row_8 h j, gram_row_9 h j, gram_row_10 h j, gram_row_11 h j, gram_row_12 h j, gram_row_13 h j, gram_row_14 h j, gram_row_15 h j, gram_row_16 h j, gram_row_17 h j, gram_row_18 h j, gram_row_19 h j, gram_row_20 h j, gram_row_21 h j, gram_row_22 h j, gram_row_23 h j, gram_row_24 h j, gram_row_25 h j, gram_row_26 h j, gram_row_27 h j]
 
-/-- Lemma A from the interface rule package (no table, no word set). -/
+/-- Lemma A from the rules `Gram28Rules` (no table, no word set). -/
 theorem lemmaA_of_gram28Rules (h : Gram28Rules W τ) (i j : Fin 28) :
     W.form (W.pathVec (word28 i)) (W.pathVec (word28 j)) = gram28 τ i j :=
   lemmaA (usedRules_of_gram28Rules h) i j
 
-/-- The index, spanning, and entry conditions for the Gram matrix. -/
+/-- The 28 × 28 Gram entries of the walk form, for any walk form satisfying `Gram28Rules`. -/
 theorem lemmaA_contract : ∀ (V : Type) [AddCommGroup V] [Module ℝ V] (W : WalkForm V)
     (τ : TraceData), Gram28Rules W τ → ∀ i j : Fin 28,
       W.form (W.pathVec (word28 i)) (W.pathVec (word28 j)) = gram28 τ i j :=
@@ -197,7 +199,7 @@ theorem lemmaA_of_gram28Hyp {S : Set (Word Letter)} {f : Word Letter → ℝ}
     W.form (W.pathVec (word28 i)) (W.pathVec (word28 j)) = gram28 τ i j :=
   lemmaA_of_gram28Rules (WalkForm.Gram28Hyp.rules hS hrep hT) i j
 
-/-- Lemma A, finite-route form: the forcing words of the used instances lie in `S`. -/
+/-- Lemma A from the table on `S`, when `S` contains the words that imply the used instances. -/
 theorem lemmaA_on {S : Set (Word Letter)} {f : Word Letter → ℝ}
     (hrep : W.Reproduces S f) (hT : TableValues τ f)
     (hcov : ∀ x y z : Letter, IsOrderingBCD x y z → ∀ π ∈ usedInsts, π.Covered S x y z)

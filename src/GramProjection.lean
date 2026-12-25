@@ -4,8 +4,11 @@ module
 public import FiniteGramModel
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
-/-! The M2/M3 projection mechanism on a genuine spanning Gram family.
-No positive-mass condition or division by a Gram diagonal is used. -/
+/-! Orthogonal projections from a genuine spanning Gram family. Two conditions are used: the
+vectors of a word continued by yes and by no on a test add up to the vector of the word, and the
+vectors of words that end with yes and with no on the same test are orthogonal. These are (M2)
+and (M3) in version 2 of the paper. No probability has to be positive, and nothing is divided by
+a Gram diagonal entry. -/
 
 @[expose] public section
 noncomputable section

@@ -10,7 +10,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
 /-! The coordinate basis of the 15/12 eigenspaces and the 27-dimensional
-rational form of Appendix C.5. -/
+rational form of Appendix C.5 of version 2 of the paper. -/
 
 @[expose] public section
 
@@ -354,7 +354,7 @@ theorem horizonRationalBasis_quadratic_coefficients {x : Albert} (hx : horizonRa
       (quadraticMap x (horizonRationalBasis j))) = fun k => (v k : ℝ) :=
   horizonRationalForm_twisted_coordinate_values (horizonRationalForm_quadratic hx (horizonRationalBasis_mem j))
 
-/-- The standard coordinates of M lie in the real quadratic extension Q(√2). -/
+/-- The standard coordinates of `maximizerConfig` lie in the real quadratic extension Q(√2). -/
 def horizonMOriginalEntryField : IntermediateField ℚ ℝ :=
   IntermediateField.adjoin ℚ {Real.sqrt 2}
 

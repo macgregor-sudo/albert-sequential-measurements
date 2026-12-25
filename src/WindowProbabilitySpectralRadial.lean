@@ -200,7 +200,7 @@ theorem lintegral_traceSimplexRegion_product (f : ℝ → ℝ≥0∞) (g : ℝ �
   rw [ht, ← Measure.prod_restrict, lintegral_prod_mul hf.aemeasurable hg.aemeasurable]
 
 /-- Normalizing positive eigenvalues by their trace sends their exact
-four-column weight to the printed simplex weight, with the radial gamma factor. -/
+four-column weight to the simplex weight of the companion paper, with the radial gamma factor. -/
 theorem fourColumnEigenvalueWeight_simplex_integral (φ : ℝ × ℝ → ℝ≥0∞) (hφ : Measurable φ) :
     (∫⁻ x in positiveEigenvalueOrthant,
       ENNReal.ofReal (Real.exp (-(∑ i, x i)) * fourColumnEigenvalueWeight x) *

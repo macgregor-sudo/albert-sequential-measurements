@@ -4,7 +4,7 @@ module
 public import FiveTest.Budget
 public import ElevenWords.ElevenTheorem
 
-/-! The finite reflection-depth obstruction for arbitrary atom menus.
+/-! The finite reflection-depth obstruction for arbitrary families of atoms.
 A signed orbit corner costs at most twice its reflection depth plus one. -/
 
 set_option autoImplicit false
@@ -120,7 +120,8 @@ theorem liftSpace_reflectionOrbitWord (M : AlgebraicProjectiveData ι A) (p : ι
       omega
     exact liftSpace_mono M.projection (nativeWordEffect p) hL hx
 
-/-- Agreement through the original horizon transfers to the reflected menus. -/
+/-- Agreement on words of length at most `L` gives agreement for the reflected atoms on words `w`
+with `|w|(2d+1) ≤ L`. -/
 theorem reflectionOrbitModel_probability (M : AlgebraicProjectiveData ι A)
     (p : ι → Albert) (hp : ∀ i, IsAtom (p i)) (α : κ → ReflectionOrbitLabel ι)
     (d : ℕ) (hdepth : ∀ k, (α k).1.length ≤ d) (ρ : Albert) (L : ℕ)
@@ -138,7 +139,7 @@ theorem reflectionOrbitModel_probability (M : AlgebraicProjectiveData ι A)
 
 end Orbit
 
-/-- Explicit list of original words through the given horizon. It includes
+/-- Explicit list of original words through the given length. It includes
 all expansions needed by the reflection-depth certificate. -/
 def boundedReflectionWords (n : ℕ) : ℕ → List (Word (Fin n))
   | 0 => [[]]

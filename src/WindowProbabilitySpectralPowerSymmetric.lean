@@ -41,7 +41,7 @@ private theorem powerSimplexWeight_zero_outside_chambers (m : ℕ) {p : ℝ × �
   exact (h (mem_iUnion_labelledEigenvalueSimplex hp h₁ h₂ h₃)).elim
 
 /-- Integrating the symmetric polynomial on the whole simplex is exactly the sum of
-the six volume-preserving relabelled integrals on the descending chamber. -/
+the six volume-preserving relabelled integrals on the ordered simplex. -/
 theorem lintegral_powerSimplexWeight_partition (m : ℕ) (g : ℝ × ℝ → ℝ≥0∞) (hg : Measurable g) :
     (∫⁻ p in positiveEigenvalueSimplex, powerSimplexWeight m p * g p) =
       ∑ i : Fin 6, ∫⁻ p in orderedSimplexInTwoCoordinates, powerSimplexWeight m p * g (simplexRelabel i p) := by
@@ -84,12 +84,12 @@ theorem powerSimplexWeight_mass (m : ℕ) :
   have he := lintegral_powerSimplexWeight_partition m (fun _ => 1) measurable_const
   simpa [Finset.sum_const, nsmul_eq_mul] using he
 
-/-- The normalized printed polynomial density on the whole simplex. -/
+/-- The normalized polynomial density of the companion paper on the whole simplex. -/
 def normalizedPowerSymmetricSimplexDensity (m : ℕ) : Measure (ℝ × ℝ) :=
   (∫⁻ p in positiveEigenvalueSimplex, powerSimplexWeight m p)⁻¹ •
     (volume.restrict positiveEigenvalueSimplex).withDensity (powerSimplexWeight m)
 
-/-- Uniform relabelling of the normalized descending-chamber density gives the symmetric density. -/
+/-- Uniform relabelling of the normalized ordered-simplex density gives the symmetric density. -/
 theorem relabelled_powerOrderedSimplexDensity_eq_symmetricDensity (m : ℕ) :
     let μ := (∫⁻ p in orderedSimplexInTwoCoordinates, powerSimplexWeight m p)⁻¹ •
       (volume.restrict orderedSimplexInTwoCoordinates).withDensity (powerSimplexWeight m)
@@ -122,7 +122,7 @@ def uniformlyRelabelledGramEigenvalueLaw (k : ℕ) : Measure (ℝ × ℝ) :=
   (6 : ℝ≥0∞)⁻¹ • ∑ i : Fin 6,
     ((standardComplexGaussianMatrix k).map (normalizedGramEigenvaluePair k)).map (simplexRelabel i)
 
-/-- The printed symmetric eigenvalue density on the positive simplex for every `k ≥ 3`. -/
+/-- The symmetric eigenvalue density on the positive simplex for every `k ≥ 3`. -/
 theorem uniformlyRelabelledGramEigenvalueLaw_eq_density (k : ℕ) (hk : 3 ≤ k) :
     uniformlyRelabelledGramEigenvalueLaw k = normalizedPowerSymmetricSimplexDensity (k - 3) := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, k = m + 3 := ⟨k - 3, (Nat.sub_add_cancel hk).symm⟩

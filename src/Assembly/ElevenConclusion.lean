@@ -8,19 +8,20 @@ public import Mathlib.Data.Fin.VecNotation
 -- build order only: keeps large modules from compiling concurrently (memory)
 import ComplexWindowDeterminantAndMax
 
-/-! # thm:eleven, the count of the eleven-step list
+/-! # thm:eleven of version 2, the count of the eleven-step list
 
 The list `𝓕_A` is defined here by the disjoint-language description of the eleven-step list
-(companion `app:cert:count`, `eq:cer:elevenlist` and the table `tab:cer:tails`). Base `j = A = 0`, `X = {k, l, m} = {B, C, D} = {1, 2, 3}`, cyclic orientation
+(`app:cert:count`, `eq:cer:elevenlist` and the table `tab:cer:tails` of the companion paper of
+version 2). Base `j = A = 0`, `X = {k, l, m} = {B, C, D} = {1, 2, 3}`, cyclic orientation
 `E = {(k,l), (l,m), (m,k)}`, `E^op` its reverse; `x̄` is the outcome "no" on `x`, plain letters are
 "yes". Holonomy prefixes `H_d = {j x₁y₁ j ⋯ x_d y_d j : x_i ≠ y_i}`.
 
-* scalar-part and unitarity tests: `T b` for `T ∈ H₀ ∪ H₁ ∪ H₂` and the forty tails `b ∈ B`
+* scalar-part and unitarity words: `T b` for `T ∈ H₀ ∪ H₁ ∪ H₂` and the forty tails `b ∈ B`
   (lengths 0..4: `∅`; `x`; `xj`, `xy` (x≠y), `x̄y` ((x,y)∈E); `xyx`, `xyj` (x≠y);
   `xyjy` (x≠y), `xyxj`, `x̄yx̄j` ((x,y)∈E));
-* anticommutator tests: `T d` for `T ∈ H₀ ∪ H₁` and the 57 tails `d ∈ D` (`x̄y` ((x,y)∈E^op);
+* anticommutator words: `T d` for `T ∈ H₀ ∪ H₁` and the 57 tails `d ∈ D` (`x̄y` ((x,y)∈E^op);
   `σx τy z` (distinct); `σx y σx j` ((x,y)∈E^op); `σx τy z τy σx j` (distinct));
-* far-face tests: `jkmlj, jklmj, jklmlk, jk l̄ m l̄ k, jkmljl, jklmjm`.
+* far-face words: `jkmlj, jklmj, jklmlk, jk l̄ m l̄ k, jkmljl, jklmjm`.
 
 Reading of the table: at lengths 2 and 4 the restriction "((x,y) ∈ E)" applies to the
 `x̄`-items and, at length 4, also to `xyxj` (the row counts 12 force this; the appendix's
@@ -29,7 +30,7 @@ derivation "the scalar-part relations use E" says the same).
 Proved: the union (duplicates removed) is an `ElevenWordList` (the structure of
 `Interfaces.WordsAndCertificates`): 2,041 words, each reduced, beginning with "yes" on `A`, of length
 ≤ 11, with length histogram 1, 3, 15, 36, 32, 94, 240, 180, 432, 576, 432. Not proved in this file:
-that the relation ledger of thm:eleven (a) generates this list (`BlockB.ElevenSupport`,
+that the list of relations in thm:eleven (a) generates this list (`BlockB.ElevenSupport`,
 `elevenLedgerWords_eq_elevenBase`), and thm:eleven (a)–(c) (`BlockB.ElevenTheorem`). -/
 
 @[expose] public section
@@ -59,7 +60,7 @@ def prefixes012 : List (Word (Fin 4)) :=
   prefixes01 ++ distinctPairs.flatMap (fun p => distinctPairs.map (fun q =>
     [yes 0, yes p.1, yes p.2, yes 0, yes q.1, yes q.2, yes 0]))
 
-/-- The forty tails `B` of the scalar-part and unitarity tests. -/
+/-- The forty tails `B` of the scalar-part and unitarity words. -/
 def tailsB : List (Word (Fin 4)) :=
   [[]] ++ letters.map (fun x => [yes x]) ++
   letters.map (fun x => [yes x, yes 0]) ++ distinctPairs.map (fun p => [yes p.1, yes p.2]) ++
@@ -70,7 +71,7 @@ def tailsB : List (Word (Fin 4)) :=
   cyclicE.map (fun p => [yes p.1, yes p.2, yes p.1, yes 0]) ++
   cyclicE.map (fun p => [no p.1, yes p.2, no p.1, yes 0])
 
-/-- The 57 new tails `D` of the anticommutator tests. -/
+/-- The 57 new tails `D` of the anticommutator words. -/
 def tailsD : List (Word (Fin 4)) :=
   cyclicEop.map (fun p => [no p.1, yes p.2]) ++
   distinctTriples.flatMap (fun t => signs.flatMap (fun s => signs.map (fun u =>
@@ -85,7 +86,7 @@ def farFace : List (Word (Fin 4)) :=
    [yes 0, yes 1, yes 2, yes 3, yes 2, yes 1], [yes 0, yes 1, no 2, yes 3, no 2, yes 1],
    [yes 0, yes 1, yes 3, yes 2, yes 0, yes 2], [yes 0, yes 1, yes 2, yes 3, yes 0, yes 3]]
 
-/-- The ledger language with repetitions (2,125 entries). -/
+/-- The list of words with repetitions (2,125 entries). -/
 def elevenList : List (Word (Fin 4)) :=
   prefixes012.flatMap (fun T => tailsB.map (T ++ ·)) ++
   prefixes01.flatMap (fun T => tailsD.map (T ++ ·)) ++ farFace
@@ -355,9 +356,9 @@ theorem elevenBase_card : elevenBase.card = 2041 :=
     card_length_1 card_length_2 card_length_3 card_length_4 card_length_5 card_length_6
     card_length_7 card_length_8 card_length_9 card_length_10 card_length_11
 
-/-- **thm:eleven, the count**: the ledger language of the counting appendix inhabits the
+/-- **thm:eleven, the count**: the list of words of the counting appendix satisfies the
 structure `ElevenWordList` (2,041 reduced words from "yes" on `A`, length ≤ 11, with the length
-histogram of the paper). -/
+histogram of version 2). -/
 def elevenWordList : ElevenWordList where
   baseWords := elevenBase
   cardinality := elevenBase_card

@@ -5,7 +5,7 @@ public import CompanionOctonionLeftMultiplication
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-/-! The two quaternionic sectors in companion Proposition 2.7. -/
+/-! The two quaternionic sectors in Proposition 2.7 of the companion paper of version 2. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

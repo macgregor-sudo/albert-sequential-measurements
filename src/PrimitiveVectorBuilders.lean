@@ -6,8 +6,8 @@ public import HolonomyPathCombinations
 public import CornerPrimitiveBinding
 public import PrimitiveWordSupport
 
-/-! Actual primitive vector lists and measured-history bounds used by the full
-constructor. Efficient base-0 paths do not acquire a spurious extra base letter. -/
+/-! Actual primitive vector lists and measured-history bounds used in building the full residual
+expansion. Efficient base-0 paths do not acquire a spurious extra base letter. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

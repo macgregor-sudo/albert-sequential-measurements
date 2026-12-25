@@ -8,7 +8,7 @@ noncomputable section
 
 namespace AlbertSequential
 
-/-- The signed Gram matrix and oriented scalar in Lemma A.5, with the paper's positive anchors. -/
+/-- The signed Gram matrix and oriented scalar in Lemma A.6(b), for positive `B₀`, `C₀`, `D₀`. -/
 theorem sparseFourConfigOct_signedGram
     (B₀ B₁ C₀ C₁ C₂ C₃ D₀ : ℝ) (X Y : Octonion)
     (hB : 0 < B₀) (hC : 0 < C₀) (hD : 0 < D₀) :

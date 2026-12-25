@@ -1,5 +1,5 @@
 /- SPDX-License-Identifier: Apache-2.0
-   Mathematical source: core lem:cer:recon. -/
+   Mathematical source: lem:cer:recon of version 2. -/
 module
 
 public import Interfaces.WordsAndCertificates

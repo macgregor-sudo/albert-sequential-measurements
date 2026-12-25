@@ -5,20 +5,21 @@ public import LengthSeven.ShortRules
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 
-/-! # Formal defect identities for the robust certificates (thm:cer:seven(b))
+/-! # Formal defect identities for the robust certificates (thm:cer:seven(b) of version 2)
 
 A **defect decomposition** of a Gram entry `⟨[u₁],[u₂]⟩` is an identity, valid in every `WalkForm`,
 ```
 ⟨[u₁],[u₂]⟩ = Σ_k λ_k g(w_k) + Σ_j y_j ⟨[α_j], r_j⟩,   r_j = [t q v v̄ q] − c [t q],   g(w) = ‖[w]‖²,
 ```
-where `[w] = vec w` (outcome words from `ξ`), `v̄ = purityMirror v`.  It records one application of the
-paper's derivation of lem:cer:gram7 *without assuming any word is matched*: every use of (R1), (R2),
-(R3) leaves the purity residual `r_j` paired with a left path vector `[α_j]`.
+where `[w] = vec w` (outcome words from `ξ`), `v̄ = purityMirror v`.  It records one application of
+the derivation of lem:cer:gram7 in version 2 *without assuming any word is matched*: every use of
+(R1), (R2), (R3) leaves the purity residual (the defect) `r_j` paired with a left history vector
+`[α_j]`.
 
 An `Entry` carries such a decomposition as data.  `Entry.ok` is a Boolean check (kernel `decide`):
 both sides are expanded into walk values `L(w)` (`expand`: `1 − P` on "no" letters; `form_pathVec`),
-walks are normalised by `canon`, and all coefficients must cancel.  `Entry.sound` turns `ok` into the
-identity in every `WalkForm`.  Nothing about the route is trusted: only the check. -/
+walks are normalized by `canon`, and all coefficients must cancel.  `Entry.sound` turns `ok` into
+the identity in every `WalkForm`.  Nothing about the route is trusted: only the check. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -64,7 +65,7 @@ theorem LC.eval_flatMap {α : Type} (W : WalkForm V) (l : List α) (f : α → L
   | nil => simp [LC.eval]
   | cons a l ih => rw [List.flatMap_cons, LC.eval_append, ih, List.map_cons, List.sum_cons]
 
-/-! ## Expansion of outcome words into path vectors -/
+/-! ## Expansion of outcome words into history vectors -/
 
 /-- `vec u = Σ c [s]`: a "no" letter `i` contributes `1 − P_i`. -/
 def expand : Word Letter → List (ℤ × List Letter)
@@ -217,7 +218,7 @@ theorem eval_canonize (W : WalkForm V) (p : LC) : LC.eval W (canonize p) = LC.ev
 /-! ## Table words, defects, entries -/
 
 /-- Table words of the decompositions: all-"yes" words (W1) and words with one interior "no"
-(W2, polarisation), both read from `p_A`. -/
+(W2, polarization), both read from `p_A`. -/
 inductive TabWord where
   | yes (u : List Letter)
   | one (u : List Letter) (a n : Letter) (r : List Letter)
@@ -227,7 +228,7 @@ def TabWord.toWord : TabWord → Word Letter
   | .yes u => yesWord u
   | .one u a n r => yesWord u ++ (a, false) :: yesWord (n :: r)
 
-/-- A purity defect `y ⟨[α], vec(t q v v̄ q) − c vec(t q)⟩`. -/
+/-- A purity residual paired with a left vector, `y ⟨[α], vec(t q v v̄ q) − c vec(t q)⟩`. -/
 structure Defect where
   y : ℚ
   α : List Letter
@@ -241,7 +242,7 @@ def Defect.long (d : Defect) : Word Letter :=
 def Defect.mid (d : Defect) : Word Letter := d.t ++ [(d.q, true)] ++ d.v
 def Defect.short (d : Defect) : Word Letter := d.t ++ [(d.q, true)]
 
-/-- The defect vector `vec(t q v v̄ q) − c vec(t q)`. -/
+/-- The purity residual `vec(t q v v̄ q) − c vec(t q)`. -/
 def Defect.resid (W : WalkForm V) (d : Defect) : V := W.vec d.long - (d.c : ℝ) • W.vec d.short
 
 /-- A defect decomposition of `⟨[u₁],[u₂]⟩`. -/

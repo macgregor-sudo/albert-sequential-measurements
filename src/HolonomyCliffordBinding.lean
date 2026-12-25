@@ -3,8 +3,9 @@ module
 
 public import HermitianDefectTelescope
 
-/-! Exact action-side binder to the already proved scalar Clifford telescope.
-Local-unit-to-vector substitution always exposes J*xi=xi. -/
+/-! The corner defects acting on a vector xi, rewritten in terms of the Clifford defects
+of `CliffordDefectData`. Replacing J*xi by xi always uses the
+explicit hypothesis J*xi=xi. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

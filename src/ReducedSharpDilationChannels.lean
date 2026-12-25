@@ -5,7 +5,8 @@ public import SharpDilationChannelFrame
 public import BinaryKrausDilation
 
 /-! Finite Kraus channel transport through the partial-isometry ranges in
-companion Proposition 6.4. All action and intertwining formulas take arbitrary matrices. -/
+Proposition 6.4 of the companion paper of version 2. All action and intertwining formulas take
+arbitrary matrices. -/
 
 @[expose] public section
 
@@ -115,7 +116,7 @@ private theorem sharpFrameEmbed_add_smul {d D : ℕ} (J : Matrix (Fin D) (Fin d)
     sharpFrameEmbed J (X + c • Y) = sharpFrameEmbed J X + c • sharpFrameEmbed J Y := by
   simp [sharpFrameEmbed, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul]
 
-/-- Apply the published inner Kraus completion and then its rectangular channel lift. -/
+/-- Apply the Kraus completion `completedKraus` and then its rectangular channel lift. -/
 def sharpFrameChannelKraus {d D : ℕ} (K : List (ComplexMatrix d))
     (s : FiniteSpectralSupport (krausEffect K)) {J : Matrix (Fin D) (Fin d) ℂ}
     {R : ComplexMatrix D} (f : SharpDilationChannelFrame J R s.root) (B : ComplexMatrix d) :

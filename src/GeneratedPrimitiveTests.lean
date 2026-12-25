@@ -9,7 +9,7 @@ namespace AlbertSequential.UnitalJordanProduct
 variable {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable (P : UnitalJordanProduct E) (p : ι → E)
 
-/-- Definition 4.10 applied to one member of a specified menu. -/
+/-- Definition 4.10 of version 2 applied to one member of a specified family of tests. -/
 def IsBPrimitiveTest (i : ι) : Prop :=
   let B := P.generatedMenuProduct p
   let q := P.generatedMenuTest p i

@@ -4,7 +4,8 @@ module
 public import NativeCornerSpectralCoordinates
 import Mathlib.Tactic.Module
 
-/-! The one- and two-reflection formulas in the actual native Clifford action. -/
+/-! The one- and two-reflection formulas in the actual native Clifford action.
+The printed formulas cited below are those of version 2 of the paper. -/
 @[expose] public section
 noncomputable section
 

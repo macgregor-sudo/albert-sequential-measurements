@@ -316,8 +316,8 @@ private theorem quat_ideal_of_compression {P : Op} (hP : IsStarProjection P)
     rw [hzero] at hFT
     exact zero_ne_one hFT
 
-/-- The right-quaternionic Hilbert case of the ideal-test classification, including its measured
-projection and both trivial outcomes. -/
+/-- The right quaternionic Hilbert-space case of the ideal-test classification, including its
+measured projection and both trivial outcomes. -/
 theorem idealTest_iff_projection : M.IsIdealTest b S ↔ ∃ P : Op, IsStarProjection P ∧
     M.branchOne = quaternionicSandwich b S P ∧ M.branchZero = quaternionicSandwich b S (1 - P) ∧
     ∀ X, M.massOne b S X = qPair P X := by

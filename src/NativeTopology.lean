@@ -4,9 +4,9 @@ module
 public import Defs
 public import Mathlib.Analysis.Quaternion
 
-/-! Coordinate topology for the native carriers. This is the ordinary finite
+/-! Coordinate topology for `Octonion` and `Albert`. This is the ordinary finite
 product topology on real quaternion coordinates. No norm, multiplication, unit
-or star instance is exported on either native carrier. Topological compatibility
+or star instance is exported on either type. Topological compatibility
 of the explicitly defined native operations is not proved in this module. -/
 
 @[expose] public section

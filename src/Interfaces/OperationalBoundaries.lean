@@ -8,10 +8,11 @@ public import Mathlib.Analysis.Convex.Hull
 public import NativeTopology
 
 /-!
-Exact operational boundary statements for the core paper. These structures are
-statements, not proofs or axioms; other modules prove them. A supplied witness is explicitly
+Statements on sharp dilation, dimension bounds and reachable states. These structures are
+statements, not proofs or axioms; other modules prove them. An object given as data is explicitly
 distinguished from the obligation to construct one for every admissible input.
-Source: core `sec:ins` (prop:ins:sharpdilation, prop:ins:lower) and companion prop:ins:reachable.
+Source: version 2 of the paper, `sec:ins` (prop:ins:sharpdilation, prop:ins:lower), and its
+companion paper, prop:ins:reachable.
 -/
 @[expose] public section
 noncomputable section
@@ -83,7 +84,7 @@ def IsRealSharpDilation {d : ℕ} {X : Type*} (s : SharpDilationData d X) : Prop
 /-- Existence is not stored in the input data. It is the main obligation.
 Repeatability and reality are required of the SAME chosen dilation. No A≠0,1
 hypothesis removes the zero/unit cases. Finite-Kraus completeness for arbitrary
-finite complex CP instruments is separately ChoiKrausObligations. -/
+finite complex completely positive instruments is separately ChoiKrausObligations. -/
 structure SharpDilationObligations (d : ℕ) (X : Type*) : Prop where
   inclusion_isometry : (firstBlockInclusion d).conjTranspose * firstBlockInclusion d = 1
   existence : ∀ r : BinaryKrausRealization d X, ∃ s : SharpDilationData d X,
@@ -91,10 +92,10 @@ structure SharpDilationObligations (d : ℕ) (X : Type*) : Prop where
     (HasCertaintySupportedOutputs r → IsRepeatableSharpDilation s) ∧
     (IsRealKrausRealization r → IsRealSharpDilation s)
 
-/-- The construction-level strengthening needed to derive the real, all-state
-repeatable sharp simulations in dimensions 2(17n+1) and 34n. This asks for a
-particular supported simulator; it does not assert that EVERY realization of
-the same table has certainty-supported outputs. -/
+/-- The stronger statement needed to derive the real sharp dilations, repeatable on all states, in
+dimensions 2(17n+1) and 34n. This asks for a particular completely positive realization with
+certainty-supported outputs (`HasCertaintySupportedOutputs`); it does not assert that EVERY
+realization of the same table has them. -/
 structure NativeSupportedSimulationObligations : Prop where
   general : ∀ (n : ℕ) (p : Fin n → Albert), (∀ i, IsAtom (p i)) →
     ∀ ρ, IsDensity ρ → ∃ r : BinaryKrausRealization (17 * n + 1) (Fin n),
@@ -109,7 +110,8 @@ structure NativeSupportedSimulationObligations : Prop where
       ∀ w, binaryKrausProbability r w = nativeWordProbability p ρ w
 
 /-- Finite restrictions of the controlled Hankel array, in real scalars.
-u++v means u is performed before v; no iid/random-setting weighting appears. -/
+u++v means u is performed before v; no weighting by independent random settings
+appears. -/
 def finiteHankelMatrix {X : Type*} (f : Word X → ℝ)
     {m n : ℕ} (u : Fin m → Word X) (v : Fin n → Word X) : Matrix (Fin m) (Fin n) ℝ :=
   fun i j => f (u i ++ v j)
@@ -150,8 +152,9 @@ def IsAffineOperationalEffect (C : Set Albert) (f : Albert → ℝ) : Prop :=
   ∀ x ∈ C, ∀ y ∈ C, ∀ t : ℝ, 0 ≤ t → t ≤ 1 →
     f (t • x + (1 - t) • y) = t * f x + (1 - t) * f y
 
-/-- Source permits idempotents of EVERY rank, including 0 and e. Sh is stated
-literally as no third state/effect separating both certainty faces. -/
+/-- Source permits idempotents of EVERY rank, including 0 and e. (Sh) is stated
+literally: no state and effect have value one together while the effect is zero on every state that
+gives the test a certain answer. -/
 structure ReachableIdealityObligations (X : Type*) : Prop where
   states_are_density : ∀ p : X → Albert, (∀ i, jordanMul (p i) (p i) = p i) →
     ∀ ρ ∈ nativeReachableStateSpace p, IsDensity ρ
@@ -172,14 +175,14 @@ structure ReachableIdealityObligations (X : Type*) : Prop where
       f σ = 1 ∧ ∀ ρ ∈ nativeReachableStateSpace p,
         (tracePairing ρ (p i) = 0 ∨ tracePairing ρ (p i) = 1) → f ρ = 0
 
-/- Native sharp 138/136 corollaries require composing the strengthened
+/- The corollaries with dimensions 138 and 136 (n = 4) require composing the strengthened
 NativeSupportedSimulationObligations with SharpDilationObligations. The
 table-only NativeFiniteSimulationObligations cannot provide the supported-output
-proof. NativeSupportedSimulationObligations is the explicit
-construction-level bridge (proved as `nativeSupportedSimulationObligations`). The dimension is (17n+1)+(17n+1) or 17n+17n.
+proof. NativeSupportedSimulationObligations supplies it (proved as
+`nativeSupportedSimulationObligations`). The dimension is (17n+1)+(17n+1) or 17n+17n.
 
 Reachable positivity refers to the specified state cone only. There is no
-affine encoding into the finite CP simulator, no premise of density in OP²,
+affine encoding into the finite completely positive realization, no premise of density in OP²,
 and no assertion of ideality on its larger hidden quantum state space.
 -/
 

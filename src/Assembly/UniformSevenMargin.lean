@@ -8,7 +8,7 @@ public import FieldDimensionTableEquivalence
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Data.Set.Finite.List
 
-/-! The positive attained maximum-error minimum of Theorem 6.1(b). -/
+/-! The positive attained maximum-error minimum of Theorem 5.1(b). -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -21,7 +21,7 @@ open LengthSeven.Uniform
 
 attribute [local irreducible] fourPointInvariant
 
-/-- All signed words through length seven whose first letter is A-yes. -/
+/-- All words of length at most seven whose first outcome is "yes" on `A`. -/
 def sevenAYesWords : Finset (Word (Fin 4)) :=
   ((List.finite_length_le (Outcome (Fin 4)) 7).subset (fun _ (hw : _ ∈ wordsE3Seven) => hw.1)).toFinset
 
@@ -30,7 +30,7 @@ def sevenAYesWords : Finset (Word (Fin 4)) :=
   unfold sevenAYesWords
   exact Set.Finite.mem_toFinset _
 
-/-- The exact set used in the proof of Theorem 6.1(b). -/
+/-- The exact set used in the proof of Theorem 5.1(b). -/
 def reducedSevenAYesWords : Finset (Word (Fin 4)) := by
   classical
   exact sevenAYesWords.filter IsReducedWord
@@ -99,12 +99,12 @@ theorem sevenAYesWordError_eq_reduced
     exact Finset.le_sup' (fun v => |M.probability v - nativeWordProbability p ρ v|)
       ((mem_sevenAYesWords _).mpr ((mem_reducedSevenAYesWords _).mp hw).1)
 
-/-- The unrounded maximum error on the printed reduced word set. -/
+/-- The unrounded maximum error on the set of reduced words above. -/
 def uniformSevenError (p : Fin 4 → Albert) (g : Word (Fin 4) → ℝ) : ℝ :=
   finiteWordError reducedSevenAYesWords reducedSevenAYesWords_nonempty g
     (nativeWordProbability p ((1 / 3 : ℝ) • albertUnit))
 
-/-- The paper's named gap, as an infimum of these errors on the all-word
+/-- The margin, as the infimum of these errors on the all-word
 moment domain. Attainment and positivity are proved below. -/
 def uniformSevenMargin (p : Fin 4 → Albert) : ℝ :=
   sInf ((fun m => uniformSevenError p (momentWordProbability m)) '' projectionMomentDomain 4)
@@ -212,8 +212,8 @@ private theorem liftAlgebraicProjectiveData_probability (M : AlgebraicProjective
   rw [hamp]
   rfl
 
-/-- All admissible moment tables are physically realizable in every carrier
-universe, by lifting the algebraic carrier before real cyclic completion. -/
+/-- The admissible moment tables are exactly the tables of real Hilbert-space models, in every
+universe. The proof lifts the algebra to that universe before the real cyclic completion. -/
 theorem hilbertProjectiveTables_real_eq_moment_image (n : ℕ) :
     hilbertProjectiveTables.{u} ℝ n =
       (fun m => momentWordProbability m) '' projectionMomentDomain n := by
@@ -240,7 +240,7 @@ end LiftModel
 
 universe u
 
-/-- The same positive optimum is attained in each physical field and carrier
+/-- The same minimum is attained by real, complex and quaternionic Hilbert-space models, in every
 universe. The set of words is exactly the one specified in the proof. -/
 theorem uniformSevenMargin_physical_minima (p : Fin 4 → Albert) :
     IsLeast (uniformSevenError p '' hilbertProjectiveTables.{u} ℝ 4) (uniformSevenMargin p) ∧
@@ -252,9 +252,9 @@ theorem uniformSevenMargin_physical_minima (p : Fin 4 → Albert) :
     exact uniformSevenMargin_moment_minimum p
   exact ⟨hreal, by rwa [← real_complex_projectiveTables_eq], by rwa [← real_quaternionic_projectiveTables_eq]⟩
 
-/-- Characterization of the anonymous finite-set witnesses: a number is a
-uniform lower bound witnessed on some permitted finite subset if and only if
-it is no larger than the named positive optimum. -/
+/-- Characterization of the margins on finite sets of words: a number is a uniform lower bound for
+the error on some finite set of permitted words if and only if it is no larger than
+`uniformSevenMargin p`. -/
 theorem exists_finiteWitnessGap_iff_le_uniformSevenMargin (p : Fin 4 → Albert)
     (hp : ∀ i, IsAtom (p i)) (δ : ℝ) :
     (∃ F : Finset (Word (Fin 4)), (∀ w ∈ F, w ∈ wordsE3Seven) ∧
@@ -288,8 +288,9 @@ theorem exists_finiteWitnessGap_iff_le_uniformSevenMargin (p : Fin 4 → Albert)
     obtain ⟨w,hw,he⟩ := uniformSevenMargin_witness p M.toAlgebraic
     exact ⟨w,hw,hδ.trans (by simpa only [hg w] using he)⟩
 
-/-- The existing finite six-step model makes every nonempty finite horizon-six
-maximum error attain zero, in each physical field and carrier universe. -/
+/-- By the finite six-step model, the maximum error on any nonempty finite set of words of length
+at most six attains zero, for real, complex and quaternionic Hilbert-space models in every
+universe. -/
 theorem uniformSixError_physical_minima (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) (F : Finset (Word (Fin 4))) (hF : F.Nonempty)
     (hs : ∀ w ∈ F, w.length ≤ 6) :
@@ -315,8 +316,8 @@ theorem uniformSixError_physical_minima (p : Fin 4 → Albert) (hp : ∀ i, IsAt
 
 open AlbertChallenge (ProjectiveRepresentation QuaternionicRepresentation RightQuaternionicStructure) in
 open AlbertChallenge.Bridge in
-/-- The named gap gives the paper's reduced A-yes witness in the actual physical
-representation interfaces, independently of field and carrier universe. -/
+/-- The margin is positive, and every real, complex or quaternionic representation, in every
+universe, is wrong by at least the margin on some reduced word beginning with "yes" on `A`. -/
 theorem uniformSevenMargin_physical_witness (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     0 < uniformSevenMargin p ∧

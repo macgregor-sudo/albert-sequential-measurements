@@ -4,8 +4,8 @@ module
 public import CornerAlgebra
 public import Interfaces.AlgebraicReconstruction
 
-/-! The exact fixed-base tetrahedron identity of core appendix `sec:tet`.
-Only the R1--R3 subset stated there is consumed; no ambient unit, positivity,
+/-! The exact fixed-base tetrahedron identity of the appendix `sec:tet` of version 2.
+Only the corner relations (R1) to (R3) stated there are used; no ambient unit, positivity,
 nonzero overlap or nonzero corner is assumed. -/
 
 @[expose] public section

@@ -3,7 +3,7 @@ module
 
 public import WindowProbabilityQuaternionicAtoms
 
-/-! Compact quaternionic unitary comparison on the actual native atom carrier. -/
+/-! Compact quaternionic unitary comparison on the native atoms. -/
 
 @[expose] public section
 noncomputable section
@@ -58,7 +58,8 @@ instance : quaternionicUnitaryHaarProbability.IsMulRightInvariant := by
   unfold quaternionicUnitaryHaarProbability
   infer_instance
 
-/-- The exact native carrier automorphism induced by quaternionic unitary conjugation. -/
+/-- The automorphism of the standard quaternionic subalgebra induced by
+quaternionic unitary conjugation. -/
 def quaternionicUnitaryIso (U : unitary QuatMatrix3) :
     JordanSubalgebraIso (H3Subalgebra .H) (H3Subalgebra .H) :=
   assocCD_unitaryIso assocCD_H (star U.val)
@@ -221,7 +222,7 @@ private theorem ae_quaternionicMatrixDyadSampleLaw_mem :
     exact Eventually.of_forall fun _ => normalizedQuaternionicMatrixDyad_hermitian _
   exact hH.and hA
 
-/-- Every invariant atom probability on the standard quaternionic carrier
+/-- Every invariant atom probability on the standard quaternionic subalgebra
 pushes forward to the exact native normalized two-column sample. -/
 theorem standardQuaternionicAmbient_eq_nativeSampleLaw (μ : Measure (H3Subalgebra .H).carrier)
     [IsProbabilityMeasure μ] (ha : ∀ᵐ p ∂μ, IsAtom p.val)
@@ -268,8 +269,8 @@ theorem standardQuaternionicAmbient_eq_nativeSampleLaw (μ : Measure (H3Subalgeb
   rw [hc, ← Measure.map_map measurable_quatMatrixToAlbert hf, hMap,
     map_quatMatrixToAlbert_quaternionicMatrixDyadSampleLaw]
 
-/-- The invariant native probability in the standard quaternionic ambient
-projects to the exact two-column law on the standard complex window. -/
+/-- The invariant native probability in the standard quaternionic subalgebra
+projects to the exact two-column law on the standard complex subalgebra. -/
 theorem standardQuaternionicAmbient_probability_law (μ : Measure (H3Subalgebra .H).carrier)
     [IsProbabilityMeasure μ] (ha : ∀ᵐ p ∂μ, IsAtom p.val)
     (hi : ∀ g : JordanSubalgebraIso (H3Subalgebra .H) (H3Subalgebra .H), μ.map g.toLinearEquiv = μ) :

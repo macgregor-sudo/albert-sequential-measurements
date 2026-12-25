@@ -12,10 +12,10 @@ public import Mathlib.Topology.Instances.Matrix
 
 /-!
 Definitions and statement types; no theorem is proved in this file.
-Source: core `sec:ins` and appendix `app:mem`. Complex finite-dimensional
-CP instruments below are NOT the arbitrary R/C/H positive trace-class maps
-in thm:ideal or prop:cer:nearideal.
-The fields of an `...Obligations` structure are statements, proved in other modules.
+Source: version 2 of the paper, `sec:ins`, thm:cp69, cor:ins:nohalf and appendix `app:mem`. Complex
+finite-dimensional completely positive (CP) instruments below are NOT the arbitrary positive
+trace-class maps over R, C or H in thm:ideal or prop:cer:nearideal (the latter a label of version
+2). The fields of an `...Obligations` structure are statements, proved in other modules.
 -/
 @[expose] public section
 noncomputable section
@@ -45,7 +45,8 @@ def HasRealEntries {d : ℕ} (X : ComplexMatrix d) : Prop :=
   ∀ i j, (X i j).im = 0
 
 /-- General finite nonempty outcomes may depend on the test label.
-Binary `Word` is imported; this distinct type has an explicit adapter below. -/
+Binary `Word` is imported; `generalizeBinaryWord` below converts it to this
+distinct type. -/
 abbrev InstrumentWord {X : Type*} (A : X → Type*) := List (Sigma A)
 
 def generalizeBinaryWord {X : Type*} (w : Word X) : InstrumentWord (fun _ : X => Bool) :=
@@ -70,7 +71,7 @@ def finiteCPWordProbability {d : ℕ} {P X : Type*} {A : X → Type*}
     (r : RawFiniteCPModel d P X A) (p : P) (w : InstrumentWord A) : ℝ :=
   (Matrix.trace (finiteCPWordState r p w)).re
 
-/-- This explicitly proves equivalence to finite Kraus data, not an assumption
+/-- This states equivalence to finite Kraus data, not an assumption
 that positivity of an arbitrary linear map means complete positivity. -/
 structure ChoiKrausObligations (d : ℕ) : Prop where
   choi_iff_kraus : ∀ C : ChoiMatrix d, C.PosSemidef ↔
@@ -84,7 +85,7 @@ def MatchesAllWords {d : ℕ} {P X : Type*} {A : X → Type*}
     (r : RawFiniteCPModel d P X A) (t : P → InstrumentWord A → ℝ) : Prop :=
   ∀ p w, finiteCPWordProbability r p w = t p w
 
-/-- Only a finite set of labels is constrained, but ALL words on that menu
+/-- Only a finite set of labels is constrained, but ALL words on that finite set
 are matched. Unused coordinates of r are arbitrary normalized instruments. -/
 def MatchesFiniteMenu {d : ℕ} {P X : Type*} {A : X → Type*}
     (r : RawFiniteCPModel d P X A) (t : P → InstrumentWord A → ℝ)
@@ -113,7 +114,8 @@ structure FixedDimensionCompactnessObligations (d : ℕ) (P X : Type*)
         ∃ q ∈ F, δ ≤ |finiteCPWordProbability r q.1 q.2 - t q.1 q.2|
 
 /-- A supplied finite Kraus realization. The normalization equation concerns
-the SUM over outcomes. Individual branches are generally not TP. -/
+the SUM over outcomes. Individual branches are generally not trace
+preserving. -/
 structure BinaryKrausRealization (d : ℕ) (X : Type*) where
   initial : ComplexMatrix d
   density : IsMatrixDensity initial
@@ -128,9 +130,9 @@ def IsRealKrausRealization {d : ℕ} {X : Type*}
     (r : BinaryKrausRealization d X) : Prop :=
   HasRealEntries r.initial ∧ ∀ x a K, K ∈ r.kraus x a → HasRealEntries K
 
-/-- Exact native binding for thm:cp69 and cor:ins:nohalf. It includes every
-initial state and all words; real matrix data is not dropped. Construction,
-spinor orientation and trace preservation are its fields (`nativeFiniteSimulationObligations`). -/
+/-- The native statement of thm:cp69 and cor:ins:nohalf, for all words and with real matrices. Its
+two fields give a realization of dimension 17n+1 from every initial state, and one of dimension 17n
+under the stated condition on the initial state (proved as `nativeFiniteSimulationObligations`). -/
 structure NativeFiniteSimulationObligations : Prop where
   general : ∀ (n : ℕ) (p : Fin n → Albert), (∀ i, IsAtom (p i)) →
     ∀ ρ, IsDensity ρ → ∃ r : BinaryKrausRealization (17 * n + 1) (Fin n),
@@ -147,7 +149,8 @@ full sharp dilation (embedding C^d→C^(d+d), channels, projection effects,
 ALL-INPUT intertwining, range support, conditional repeatability and real data),
 the Hankel d≥6 bound and reachable-state ideality with all affine effects,
 and the supported-output native simulation statement needed for
-the sharp 138/136 corollaries. A same-table 2d proxy would not establish the
-dilation theorem. Core bounds are 2d, NOT the companion's d+max rank(A−A²). -/
+the corollaries with dimensions 138 and 136 (n = 4). A 2d-dimensional model of the same table would
+not establish the dilation theorem. The bounds of version 2 of the paper are 2d, NOT the
+d+max rank(A−A²) of its companion paper. -/
 
 end AlbertSequential

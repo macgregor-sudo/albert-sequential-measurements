@@ -218,12 +218,13 @@ theorem hasWalkPolynomial_of_length_le_eight (w : List Letter) (hw : w.length �
           simp [WalkPolynomial.eval, WalkPolynomial.overlap, walkTraceCoordinates_overlap τ i j hij]
   exact general w.length w rfl hw
 
-/-- The integer polynomial for the given walk, independent of the real form
-and the values of the thirteen parameters. -/
+/-- The integer polynomial for the given walk (0 if the walk is longer than eight),
+independent of the real form and the values of the thirteen parameters. -/
 noncomputable def walkUpsilon (w : List Letter) : MvPolynomial (Fin 13) ℤ :=
   if hw : w.length ≤ 8 then (hasWalkPolynomial_of_length_le_eight w hw).choose.toMvPolynomial else 0
 
-/-- Core Lemma 6.6 on an arbitrary symmetric bilinear walk space. -/
+/-- Lemma 6.6 of version 2, on an arbitrary symmetric bilinear walk space. Lemma 5.5 of
+version 4 is the same statement without hypothesis (a) of version 2. -/
 theorem algebraicWalk_L_eq_upsilon {V : Type*} [AddCommGroup V] [Module ℝ V]
     (W : AlgebraicWalkSpace V) (τ : TraceData) (h : AlgebraicWalkHypotheses W τ)
     (w : List Letter) (hw : w.length ≤ 8) :
@@ -231,7 +232,7 @@ theorem algebraicWalk_L_eq_upsilon {V : Type*} [AddCommGroup V] [Module ℝ V]
   rw [walkUpsilon, dite_eq_left hw, WalkPolynomial.eval_toMvPolynomial]
   exact (hasWalkPolynomial_of_length_le_eight w hw).choose_spec τ W.L h.scalarRules
 
-/-- The paper's Gram conclusion for every pair of paths of length at most four. -/
+/-- The paper's Gram conclusion for every pair of histories of length at most four. -/
 theorem algebraicWalk_gram_eq_upsilon {V : Type*} [AddCommGroup V] [Module ℝ V]
     (W : AlgebraicWalkSpace V) (τ : TraceData) (h : AlgebraicWalkHypotheses W τ)
     (u v : List Letter) (hu : u.length ≤ 4) (hv : v.length ≤ 4) :

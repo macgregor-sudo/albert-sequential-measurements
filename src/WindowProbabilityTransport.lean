@@ -6,8 +6,9 @@ public import Interfaces.MeasuresAndRobustness
 public import NativeDensityCompactness
 public import NativeWordDuality
 
-/-! Measurable projection and trace normalization for the exact native complex window.
-These are the deterministic and measure-transport steps of companion Proposition 5.1. -/
+/-! Measurable projection and trace normalization for a native complex subalgebra.
+These are the deterministic and measure-transport steps of Proposition 5.1 of the companion
+paper. A complex window (`ComplexWindow`) is a complex subalgebra in the sense of the paper. -/
 
 @[expose] public section
 noncomputable section
@@ -41,7 +42,7 @@ theorem isCompact_atomSet : IsCompact {x : Albert | IsAtom x} :=
 theorem measurableSet_atomSet : MeasurableSet {x : Albert | IsAtom x} :=
   isClosed_atomSet.measurableSet
 
-/-- Matrix coordinates of `ψ ∘ P_W`, for an arbitrary native complex window. -/
+/-- Matrix coordinates of `ψ ∘ P_W`, for an arbitrary native complex subalgebra. -/
 def projectedMatrix (W : ComplexWindow) (x : Albert) : ComplexMatrix3 := windowProj W x
 
 theorem continuous_projectedMatrix (W : ComplexWindow) : Continuous (projectedMatrix W) := by

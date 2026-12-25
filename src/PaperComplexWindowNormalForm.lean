@@ -12,7 +12,8 @@ namespace AlbertSequential
 
 open NativeAnalysis
 
-/-- The native orthogonal projection onto the carrier of a complex window. -/
+/-- The native orthogonal projection onto a complex window, that is, onto a complex subalgebra in
+the sense of the paper. -/
 def nativeWindowOrthogonalProjection (W : ComplexWindow) : Albert →ₗ[ℝ] Albert :=
   W.embedding.comp (windowProj W)
 
@@ -91,7 +92,7 @@ private theorem generated_three_membership {p : Fin 4 → Albert}
     · change p 2 ∈ B.carrier
       simpa only [q, Function.comp_apply, Equiv.apply_symm_apply] using hq 2 (by decide)
 
-/-- The full sparse normal form for a window triangle, with the fourth atom fixed. -/
+/-- The full sparse normal form with the fourth atom fixed and the first three possibly permuted. -/
 structure WindowTriangleNormalForm (p : Fin 4 → Albert) where
   permutation : Equiv.Perm (Fin 4)
   fixesFourth : permutation 3 = 3
@@ -205,7 +206,7 @@ private theorem exists_triangle_normal_form {p : Fin 4 → Albert} (hp : ∀ i, 
   rw [← tripleDelta_automorphism g (q 0) (q 1) (q 2), hg0, hg1, hg2]
   exact tripleDelta_normal_form B₀ B₁ C₀ C₁ C₂ C₃
 
-/-- Lemma A.9(a) with the actual relabelling and normal-form data. -/
+/-- Lemma A.10(a) with the actual relabelling and normal-form data. -/
 theorem paperWindowTriangle_a {p : Fin 4 → Albert} (hp : ∀ i, IsAtom (p i))
     (hpair : IsWindowTrianglePairwise p)
     (hfourth : jordanMul (p 0) (p 3) ≠ 0 ∨ jordanMul (p 1) (p 3) ≠ 0 ∨
@@ -273,7 +274,8 @@ theorem WindowTriangleNormalForm.generated {p : Fin 4 → Albert} (N : WindowTri
   rw [← hproj]
   exact nativeWindowOrthogonalProjection_transport W g
 
-/-- Lemma A.9(b): nonzero determinant supplies the native generated window in the same normal form. -/
+/-- Lemma A.10(b): nonzero determinant supplies the native generated complex subalgebra in the same
+normal form. -/
 theorem paperWindowTriangle_b {p : Fin 4 → Albert} (hp : ∀ i, IsAtom (p i))
     (hδ : tripleDelta (p 0) (p 1) (p 2) ≠ 0) :
     IsWindowTrianglePairwise p ∧
@@ -310,7 +312,7 @@ theorem paperWindowTriangle_b {p : Fin 4 → Albert} (hp : ∀ i, IsAtom (p i))
   obtain ⟨W, hW, hgW, hP⟩ := N.generated hp hδ
   exact ⟨hpair, hover, N, W, hW, hgW, hP⟩
 
-/-- Lemma A.9(c), including coincident and orthogonal atoms. -/
+/-- Lemma A.10(c), including coincident and orthogonal atoms. -/
 theorem paperWindowTriangle_c (W : ComplexWindow) {p : Fin 4 → Albert} (hp : ∀ i, IsAtom (p i))
     (hδ : windowDelta W (p 0) (p 1) (p 2) = 0) :
     fourPointInvariant p = 0 := by

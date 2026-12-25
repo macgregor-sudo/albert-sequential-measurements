@@ -87,7 +87,7 @@ theorem quaternionic_positiveSquareRoot_positive_and_square
   exact ⟨(S.positive_iff_real_operator _).mpr hroot.1, hroot.2⟩
 
 /-- Ordinary quaternionic source hypotheses, with explicit all-quaternion
-right-linearity of the rounded projection on the original real carrier. -/
+right-linearity of the rounded projection on the original real space. -/
 theorem exists_quaternionic_rounded_projection
     (S : RightQuaternionicHilbertStructure H)
     (E sYes sNo : S.toOperatorStructure.operatorAlgebra)

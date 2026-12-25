@@ -4,9 +4,10 @@ module
 public import SupportedPurityLeaves
 public import Mathlib.Tactic.NoncommRing
 
-/-! Actual signed skip/yes/no words for the primitive R1--R3 expansions.
-Scalar access identities are visible hypotheses. No native purity, relation
-ledger, measured-word count or universal telescope is inferred here. -/
+/-! Actual signed words, with each test skipped, yes or no, for the expansions of
+(R1) to (R3) on primitives. The scalar relations used are visible hypotheses. No native
+purity relation, count of measured words or telescope (a multiple of a squared norm written as
+a sum of terms, each with one residual) is proved here. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

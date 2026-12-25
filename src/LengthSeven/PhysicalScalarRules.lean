@@ -71,8 +71,8 @@ private theorem L_r3_short (h : ShortRules W τ) (u : List Letter) (i j k : Lett
   rw [hm, hm, W.L_reverse, ← W.L_append_A u] at hr
   simpa only [add_comm] using hr
 
-/-- The physical walk-form hypotheses supply the scalar interface of the
-algebraic walk reducer. The rule caps also hold under reversal. -/
+/-- The rules `ShortRules` and `Gram28Rules` on a walk form give the scalar rules
+`AlgebraicWalkRules`. The length bounds of the rules also hold under reversal. -/
 theorem scalarRules_of_short_and_gram28 (h : ShortRules W τ) (hG : Gram28Rules W τ) :
     AlgebraicWalkRules τ W.L where
   empty := W.L_nil
@@ -104,7 +104,7 @@ theorem scalarRules_of_short_and_gram28 (h : ShortRules W τ) (hG : Gram28Rules 
     exact hr
   r3AfterA := L_r3_short h
 
-/-- A complete six-step table at the anchor yields the scalar walk rules. -/
+/-- A complete six-step table from `p_A` yields the scalar walk rules. -/
 theorem scalarRules_of_lengthSix_table {f : Word Letter → ℝ}
     (hrep : W.Reproduces {w | w.length ≤ 6} f) (hT : TableValues τ f) :
     AlgebraicWalkRules τ W.L := by

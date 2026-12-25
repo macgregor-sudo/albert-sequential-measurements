@@ -60,7 +60,8 @@ theorem CliffordScalarParameters.discriminant_eq_det (s : CliffordScalarParamete
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   ring
 
-/-- Appendix A.4's residual telescope for actual vectors, with the same
+/-- The residual telescope of Appendix A.4 of the companion paper of version 2 for actual vectors (a
+multiple of a squared norm written as a sum of terms, each with one residual), with the same
 three-by-three determinant as the finite-vector theorem. -/
 theorem cornerResidualTelescope_vectorIdentity (d : CornerNumericalData)
     (C : Fin 4 → Word (Fin 4) → ℝ) (hc : CornerScalarConditions d C)
@@ -159,7 +160,8 @@ theorem atomCornerData_scalarParameters_eq_finiteTetrahedron
   rw [hcos,hk12,hk13,hk23,hc4]
 
 /-- For the native data the Hilbert telescope uses the literal determinant
-of Lemma 2.1, with the actual Appendix A.4 residual occurrences. -/
+of Lemma 2.1 of the companion paper of version 2, with the actual residual occurrences of its
+Appendix A.4. -/
 theorem atomCornerResidualTelescope_vectorIdentity
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (P : Fin 4 → H →L[ℝ] H) (hP : ∀ i, IsStarProjection (P i)) (Ω : H) :

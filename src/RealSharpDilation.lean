@@ -3,7 +3,7 @@ module
 public import RealKrausBridge
 public import SupportedSharpDilation
 
-/-! Realness of the SAME literal doubled-space construction and degenerate
+/-! Realness of the same literal doubled-space construction and degenerate
 retraction channels. No new dilation algorithm or alternate matrix model. -/
 @[expose] public section
 noncomputable section

@@ -8,7 +8,9 @@ public import NativeWordDuality
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
-/-! # Reflection transfer with cost (companion lem:five:reflect (b)–(d))
+/-! # Reflection transfer with cost (lem:five:reflect (b)–(d) of the companion paper)
+
+Lemma A below is `lem:cer:gram28` of the paper; prop:five:short is in the companion paper.
 
 **General part** (`liftSpace`): the span of the paired evaluations
 `(wordOperator P w, θ w)` over the words with `|w| ≤ L`, a length-bounded refinement of

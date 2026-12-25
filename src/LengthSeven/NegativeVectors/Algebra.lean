@@ -13,9 +13,11 @@ public import Mathlib.Tactic.LinearCombination
 /-!
 # Lemma B (lem:cer:negative), part 1: the eight-dimensional algebra `𝒞` by structure constants
 
-Paper: core `sec:cer`, paragraph "The comparison form" (eq:cer:Cbasis, eq:cer:epschi,
-eq:cer:ghost). The paper builds `𝒞` as the Clifford algebra `Cl_{0,3}` with `ε_a = Σ Λ_{ak} γ_k`,
-`M̂ = Λ Λᵀ`, which presupposes `M̂` positive definite. Here `𝒞` is presented by **structure constants** in the basis of eq:cer:Cbasis
+Paper: version 2, `sec:cer`, paragraph "The comparison form" (the labels eq:cer:Cbasis,
+eq:cer:epschi and eq:cer:ghost, here and below, are labels of version 2). Version 2 of the paper
+builds `𝒞` as the Clifford algebra `Cl_{0,3}` with `ε_a = Σ Λ_{ak} γ_k`, `M̂ = Λ Λᵀ`, which
+presupposes `M̂` positive definite; version 4 uses the octonions instead. Here `𝒞` is presented by
+**structure constants** in the basis of eq:cer:Cbasis
 
   index 0: `1`,  1–3: `ε_1, ε_2, ε_3`,  4–6: `χ_1, χ_2, χ_3`,  7: `g`,
 
@@ -25,7 +27,7 @@ multiplication by the generators `ε_a` is needed (the model uses only left mult
 operators `epsMul a` (the matrices `N_a`), and the form `ϑ(ū v)` through its Gram matrix `W` in
 this basis. The paper's facts are proved below as lemmas: the Clifford relations
 `ε_a ε_b + ε_b ε_a = -2 M̂_ab`, skewness of `ε_a` (conjugation), `[ε_a β]_g = [β]_{χ_a}`
-(eq:cer:epschi), the ghost formulas (eq:cer:ghost), centrality of `Γ̂`, `Γ̂² = det M̂`, and the
+(eq:cer:epschi), the pairings with `g` (eq:cer:ghost), centrality of `Γ̂`, `Γ̂² = det M̂`, and the
 uniqueness of a symmetric form with skew generators and `⟨1, β⟩ = [β]_1` (so this form is the
 paper's `ϑ(ū v)`).
 

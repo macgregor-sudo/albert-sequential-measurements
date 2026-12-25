@@ -3,24 +3,26 @@ module
 
 public import LengthSeven.GramTable.Main
 
-/-! # Exact certificates at `M` and `S` (thm:cer:seven(a), abstract `WalkForm` level)
+/-! # Exact certificates at `M` and `S` (thm:cer:seven(a) of version 2, abstract `WalkForm` level)
 
-The certificate vectors of thm:cer:seven(a) are written in the basis of the 28 path vectors
-`[word28 i]` of lem:cer:gram28.  The paper's vectors `Φ = Σ_s sgn(s)(c_C η^C_s + c_R η^R_s + c_H η^H_s)`
-use all six `η^C_s` and `η^R_s`, of which `W_28` contains three each; the other three are
-eliminated by lem:cer:gram7(a) (`η^C_{xyz} + η^C_{zyx} = 2ω_y ξ`, `η^R_{xyz} + η^R_{xzy} = 2R_{xyz} a_x`),
-with the trace values of the configuration substituted.  The coefficient lists below are those
-vectors (Lean checks the norms):
+The certificate vectors of thm:cer:seven(a) are written in the basis of the 28 history vectors
+`[word28 i]` of lem:cer:gram28 (Lemma 5.7 of the paper, called Lemma A in this file).  The vectors
+of version 2, `Φ = Σ_s sgn(s)(c_C η^C_s + c_R η^R_s + c_H η^H_s)`, use all six `η^C_s` and `η^R_s`,
+of which `W_28` contains three each; the other three are eliminated by lem:cer:gram7(a)
+(`η^C_{xyz} + η^C_{zyx} = 2ω_y ξ`, `η^R_{xyz} + η^R_{xzy} = 2R_{xyz} a_x`), with the trace values of
+the configuration substituted.  The coefficient lists below are those vectors (Lean checks the
+norms), with `κ_C = Σ_s sgn(s) η^C_s` and `κ_R`, `κ_H` likewise:
 
-* `certM`  = `4κ_C + 10κ_R − 9κ_H` at `M` (the paper's vector), `‖·‖² = −4/27`;
+* `certM`  = `4κ_C + 10κ_R − 9κ_H` at `M` (the vector of version 2), `‖·‖² = −4/27`;
 * `certM1` = `2κ_C + 6κ_R − 5κ_H` at `M` (a second certificate vector), `‖·‖² = −4/243`;
 * `certS`  = `Φ_S` at `S`, `‖·‖² = −2/729`.
 
 Index map (`word28`): `0 = ξ`; `7, 14, 21 = a_B, a_C, a_D`; `η^H`: `26 = BCD, 18 = BDC, 25 = CBD,
 12 = CDB, 19 = DBC, 11 = DCB`; `η^C`: `4 = DCB, 5 = CDB, 6 = DBC`; `η^R`: `13 = BDC, 20 = CBD, 27 = DCB`.
 
-The squared norm is evaluated from Lemma A (`lemmaA`) by exact rational evaluation of the table
-polynomials (`polyEvalQ`, cast lemma `polyEval_cast`) and a kernel `decide` on the rational value.
+The squared norm is evaluated from Lemma A (`lemmaA`) by exact rational evaluation of the
+polynomials for the Gram entries (`polyEvalQ`, cast lemma `polyEval_cast`) and a kernel `decide` on
+the rational value.
 -/
 
 set_option autoImplicit false
@@ -64,7 +66,7 @@ theorem polyEval_cast (τ : TraceData) (v : List ℚ)
   | nil => simp [TracePoly.eval, polyEvalQ]
   | cons m p ih => simp [TracePoly.eval, polyEvalQ, ih, hv, monoEval_cast]
 
-/-! ## Combinations of the 28 path vectors -/
+/-! ## Combinations of the 28 history vectors -/
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
@@ -205,7 +207,7 @@ theorem not_gramIs_S {W : WalkForm V} {τ : TraceData} (hτ : IsTracesS τ) : ¬
   rw [normSq_certS hG hτ] at h
   norm_num at h
 
-/-- thm:cer:seven(a) for `M`, rule form: no `WalkForm` satisfies the rule package of
+/-- thm:cer:seven(a) for `M`, rule form: no `WalkForm` satisfies the hypotheses `Gram28Rules` of
 lem:cer:gram28 with the traces of `M`. -/
 theorem seven_M_rules {W : WalkForm V} {τ : TraceData} (hτ : IsTracesM τ) :
     ¬ Gram28Rules W τ := fun h => not_gramIs_M hτ (lemmaA_of_gram28Rules h)
@@ -214,8 +216,8 @@ theorem seven_S_rules {W : WalkForm V} {τ : TraceData} (hτ : IsTracesS τ) :
     ¬ Gram28Rules W τ := fun h => not_gramIs_S hτ (lemmaA_of_gram28Rules h)
 
 /-- thm:cer:seven(a) for `M`, table form: no `WalkForm` reproduces, from `p_A`, a table with the
-traces of `M` on all words of length at most six (= A-initial words of length at most seven from
-`e/3`). -/
+traces of `M` on all words of length at most six (= words of length at most seven from `e/3`
+beginning with yes on `A`). -/
 theorem seven_M {W : WalkForm V} {τ : TraceData} {f : Word Letter → ℝ} (hτ : IsTracesM τ)
     (hT : TableValues τ f) : ¬ W.Reproduces wordsE3 f :=
   fun hrep => not_gramIs_M hτ (lemmaA_e3 hrep hT)

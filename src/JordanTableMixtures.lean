@@ -71,7 +71,7 @@ end UnitalJordanProduct
 
 open UnitalJordanProduct in
 /-- Closure under every genuine finite convex combination, realized in the
-pointwise Jordan product of the actual carriers. -/
+pointwise Jordan product of the actual algebras. -/
 theorem finiteJordanTables_sum_mem {K : Type u} [Fintype K] {n : ℕ}
     (f : K → Word (Fin n) → ℝ) (a : K → ℝ)
     (hf : ∀ k, f k ∈ finiteJordanTables.{u} n) (ha : ∀ k, 0 ≤ a k) (hs : ∑ k, a k = 1) :

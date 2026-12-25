@@ -6,7 +6,7 @@ public import Mathlib.Algebra.QuaternionBasis
 public import Mathlib.Algebra.Module.Equiv.Opposite
 
 /-! Two actual skew anticommuting complex structures and ordinary right
-quaternionic Hilbert source data are equivalent presentations on the SAME
+quaternionic Hilbert source data are equivalent presentations on the same
 arbitrary complete real Hilbert space. No state or model is chosen here. -/
 
 set_option autoImplicit false

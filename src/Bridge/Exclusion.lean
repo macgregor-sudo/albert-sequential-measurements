@@ -8,12 +8,13 @@ public import Bridge.Models
 /-!
 # No representation for generating atoms; the finite separating inequality
 
-Theorem 1 rests on `AlbertSequential.algebraicProjective_not_matches_generating_atoms`
-(`AlgebraicProjectiveNoGo`); theorem 2 on `uniformMomentSeparator_generating_atoms`
+`no_representation_bridge` rests on
+`AlbertSequential.algebraicProjective_not_matches_generating_atoms`
+(`AlgebraicProjectiveNoGo`); `linear_separator_bridge` on `uniformMomentSeparator_generating_atoms`
 (`AlbertUniformSeparation`) and `wordFunctional_nonnegative_on_algebraic_models`
 (`AlgebraicSeparationAssembly`), the same two results from which the development derives
 `HilbertModelSeparation.uniformHilbertSeparator_generating_atoms`. Each Challenge model is first
-turned into the development's algebraic comparator by `Bridge.Models`.
+turned into the development's algebraic model by `Bridge.Models`.
 -/
 
 @[expose] public section
@@ -25,7 +26,7 @@ open AlbertChallenge
 
 universe v
 
-/-- An algebraic comparator whose word probabilities are `g` cannot reproduce generating atoms. -/
+/-- An algebraic model whose word probabilities are `g` cannot reproduce generating atoms. -/
 theorem not_matches_of_algebraic {A : Type*} [Ring A] [StarRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A] {n : ℕ}
     (M : AlbertSequential.AlgebraicProjectiveData (Fin n) A) (g : Word n → ℝ)
@@ -74,7 +75,7 @@ theorem evaluate_eq_sum {n : ℕ} (c : AlbertSequential.FiniteRealWordFunctional
   rw [sum_coefficient f c.terms _ (fun t ht => List.mem_toFinset.2 (List.mem_map_of_mem ht))]
   rfl
 
-/-- A development separator functional is nonnegative on every algebraic comparator, written as
+/-- A separating functional of the development is nonnegative on every algebraic model, written as
 a finite sum with merged coefficients. Instance arguments are implicit (read off `M`'s type). -/
 theorem nonneg_of_algebraic {n : ℕ} (c : AlbertSequential.FiniteRealWordFunctional n)
     (hc : ∀ m, AlbertSequential.AdmissibleProjectionMoments n m →

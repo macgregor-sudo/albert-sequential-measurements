@@ -3,7 +3,7 @@ module
 public import ClassifiedJordanFoil
 public import GeneralEJAClassifiedTables
 
-/-! The finite family summed over in core 4.16 exists intrinsically. -/
+/-! The finite family summed over in Corollary 4.16 of version 2 exists intrinsically. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.UnitalJordanProduct

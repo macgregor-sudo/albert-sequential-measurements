@@ -10,20 +10,24 @@ public import RobustMargin.DataM4
 -- build order only: keeps large modules from compiling concurrently (memory)
 import RobustMargin.DataS1
 
-/-! # thm:cer:seven(b) for `M`
+/-! # thm:cer:seven(b) of version 2 for `M`
 
-Certificate vector: Φ = 4κ_C + 10κ_R − 9κ_H, as 18 path vectors `[w]` (`η^H_s = [xyz]`, `η^C_s = [xyzA]`,
-`η^R_s = [xyzx]`).  `pairsM` holds a kernel-checked defect decomposition for each of the 324 ordered
-pairs, along the printed derivation of lem:cer:gram7 (computing row: the `η^R` vector for RC/RH pairs,
-the `η^C` vector for CH pairs, the first vector otherwise).  `θ = 3 / 2 ^ 19`.
+Certificate vector: Φ = 4κ_C + 10κ_R − 9κ_H, as 18 history vectors `[w]` (`η^H_s = [xyz]`,
+`η^C_s = [xyzA]`, `η^R_s = [xyzx]`).  `pairsM` holds a kernel-checked defect decomposition for each
+of the 324 ordered pairs, along the derivation of lem:cer:gram7 of version 2 (the row computed is
+that of the `η^R` vector for a pair of `η^R` with `η^C` or `η^H`, of the `η^C` vector for a pair of
+`η^C` with `η^H`, and of the first vector otherwise). `θ = 3 / 2 ^ 19`.
 
 Results (all computed by the kernel from the decomposition data, nothing copied):
 * `lam2_nonneg_M`: `Λ''(g) ≥ 0` for the word values `g` of every `WalkForm`;
-* `octVal_M`: on any table with `TableValues` at the traces of `M`, `Λ'' = −3 γ` with the paper's
-  `γ = 4588961 / 169869312` (`γ` is the constant from `e/3`; words here are read from `p_A`, which multiplies by 3);
-* `counterT_M`, `counterW_M_*`: the counters `T` and `W_π` equal the printed totals;
-* `l1_M`: the unmerged `ℓ¹` norm of `Λ''` is at most `4470 * 10 ^ 6` (the paper's bound
-  `5268 * 10 ^ 6` uses `(1 + c_max)²` for every defect; the exact norm is smaller);
+* `octVal_M`: on any table with `TableValues` at the traces of `M`, `Λ'' = −3 γ` with
+  `γ = 4588961 / 169869312` (`γ` is the constant from `e/3`; words here are read from `p_A`, which
+  multiplies by 3);
+* `counterT_M`, `counterW_M_*`: the counters `T` and `W_π` equal the totals of the companion paper
+  of version 2;
+* `l1_M`: the unmerged `ℓ¹` norm of `Λ''` is at most `4470 * 10 ^ 6` (the bound
+  `5268 * 10 ^ 6` of version 2 uses `(1 + c_max)²` for every purity residual; the exact norm is
+  smaller);
 * `robust_M`: prop:robust(a): `3γ ≤ ‖λ''‖₁ δ` for every `WalkForm` within `δ` of the table on the
   support of `Λ''`. -/
 

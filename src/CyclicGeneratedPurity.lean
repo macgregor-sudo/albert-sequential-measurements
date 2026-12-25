@@ -44,7 +44,7 @@ theorem cyclicPurityElement_representation (M : AlgebraicProjectiveData ι A) (q
   simp only [cyclicPurityElement,map_sub,map_mul,map_star,map_smul,wordAmplitude_singleton,
     cyclicHilbertRepresentation_word,wordOperator,outcomePurityElement]
 
-/-- The squared norm on the literal history equals the square mass in the original state. -/
+/-- The squared norm on the literal history is the original state evaluated at the square. -/
 theorem cyclic_history_norm_sq (M : AlgebraicProjectiveData ι A) (Z : CyclicWordAlgebra M)
     (t : Word ι) :
     ‖cyclicHilbertRepresentation M Z
@@ -81,7 +81,7 @@ local notation "B" => P.generatedMenuProduct p
 local notation "hfr" => P.formallyReal_of_associative_inner hinner
 local notation "τ" => P.canonicalTraceOfFormallyReal hfr
 
-/-- Exactly the three words of Lemma 4.5 suffice on this history. -/
+/-- Exactly the three words of Lemma 3.4 suffice on this history. -/
 theorem cyclic_generatedPurity_null_history (hp : ∀ i, P.product (p i) (p i) = p i)
     (q : Outcome ι) (hq : (B).IsPrimitive (P.generatedMenuOutcome p q))
     (v t : Word ι) (ρ : E) (M : AlgebraicProjectiveData ι A)

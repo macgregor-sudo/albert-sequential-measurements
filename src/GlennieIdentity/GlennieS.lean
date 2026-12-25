@@ -6,7 +6,7 @@ public import ThirteenTracesAndAform
 -- build order only: keeps large modules from compiling concurrently (memory)
 import PentadArityAndHelly
 
-/-! # `thm:glennie` at the configuration `S` (exact instance)
+/-! # `thm:glennie` of version 2 at the configuration `S` (exact instance)
 
 `fixedS = (p_A, p_B, p_C, p_D)`.  With `r_x = 2p_x − e`:
 `‖F(r_A,r_B,r_C,r_D)‖² = 2¹⁷/3⁵ = 9·2²¹·N(p_A+p_B+p_C)·𝒜(S)`, where `‖x‖² = ⟨x,x⟩ = tr(x∘x)`
@@ -109,8 +109,8 @@ theorem castA_SD : castA SD = fixedS 3 := by
 
 end
 
-/-! Exact polarised Glennie value at `S` (window `A, B, C`, fourth atom `D`), computed term by
-term (nine placements) by kernel evaluation. -/
+/-! Exact polarized Glennie value at `S` (first three atoms `A, B, C`, fourth atom `D`), computed
+term by term (nine placements) by kernel evaluation. -/
 
 set_option maxHeartbeats 400000000 in
 theorem glS_ABC_D_term0 : glennieTerm (eaOps ℚ) (symQ SD) (symQ SA) (symQ SB) (symQ SB) (symQ SA) (symQ SC) (symQ SC) =
@@ -181,7 +181,7 @@ theorem albertCubicNorm_fixedS_ABC : albertCubicNorm (fixedS 0 + fixedS 1 + fixe
     cubicNorm_S_ABC, toR_rat]
   norm_num
 
-/-- `thm:glennie` holds at `S` in the printed form
+/-- `thm:glennie` holds at `S` in the form of version 2
 `‖F(r_A,r_B,r_C,r_D)‖² = 9·2²¹·N(p_A+p_B+p_C)·𝒜(p_A,p_B,p_C,p_D)`. -/
 theorem glennie_fixedS :
     tracePairing

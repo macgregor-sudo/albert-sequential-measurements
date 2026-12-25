@@ -68,7 +68,7 @@ theorem nativeAtomNormalizer (p : Albert) (hp : IsAtom p) :
   rw [recoveredCoordinateEquiv_diagAtom]
   exact hi
 
-/-- Core setting eq:set:pure, specialized to the exact compact Albert model. -/
+/-- Equation `eq:set:pure` of the paper, specialized to the exact compact Albert model. -/
 theorem quadraticMap_atom (p x : Albert) (hp : IsAtom p) :
     quadraticMap p x = tracePairing p x • p := by
   obtain ⟨g, i, hgp⟩ := nativeAtomNormalizer p hp

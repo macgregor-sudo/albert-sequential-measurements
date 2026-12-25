@@ -6,8 +6,10 @@ public import RealGramTopology
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Topology.Order.Compact
 
-/-! Compactness and convexity of complete finite-horizon projective tables.
-The matrix feasible set retains all M1--M3 constraints and singular matrices.
+/-! Compactness and convexity of complete projective tables of words up to a fixed length.
+The feasible set of Gram matrices retains all constraints M1--M3 (positive semidefinite with unit
+entry 1; the entries for yes and no add up to that of the shorter word; entries for opposite
+answers of one test vanish) and singular matrices.
 Restriction to selected words is an image theorem, not sparse reconstruction. -/
 
 @[expose] public section

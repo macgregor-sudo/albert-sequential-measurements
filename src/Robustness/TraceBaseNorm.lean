@@ -5,7 +5,7 @@ public import Robustness.WordContractions
 
 /-! Explicit trace-base norm data and positive-map contraction. This models
 the precise structural facts needed from self-adjoint trace-class operators;
-constructing the actual arbitrary-dimensional R/C/H instances is separate.
+the real, complex and quaternionic operators themselves are not treated here.
 -/
 @[expose] public section
 noncomputable section

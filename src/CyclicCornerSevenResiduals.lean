@@ -119,8 +119,8 @@ private theorem cyclic_anchoredExpression_zero (M : AlgebraicProjectiveData (Fin
 
 attribute [local irreducible] fourPointInvariant
 
-/-- All the printed holonomy defects annihilate the actual affirmative-A vector
-already from matching the measured words of length at most seven beginning at A. -/
+/-- All the holonomy defects annihilate the actual vector after yes on test A, already from
+matching the measured words of length at most seven that begin with yes on A. -/
 theorem cyclic_seven_corner_defects (M : AlgebraicProjectiveData (Fin 4) A)
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (ρ : Albert) (hm : CyclicAnchoredSevenMatch M p ρ) :

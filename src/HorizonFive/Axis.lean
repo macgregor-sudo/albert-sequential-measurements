@@ -6,7 +6,8 @@ public import HorizonFive.Contraction
 /-! # The axis of a cyclically reduced element of `G = ℤ₂^{*4}`, by reduced words
 
 Group-theoretic core of lem:cer:h5:refl(a), proved by a direct combinatorial argument on reduced
-words (no trees, no imported axis theorem).
+words (no trees, no imported axis theorem).  The labels beginning lem:cer:h5 are
+those of the companion paper of version 2.
 
 * A bi-infinite sequence `a : ℤ → Test` with `a (n+1) ≠ a n` gives the group elements
   `P_a(n) = a_0 a_1 ⋯ a_{n-1}` (`n ≥ 0`) and `P_a(-n) = a_{-1} ⋯ a_{-n}` (`seqP a n`), all

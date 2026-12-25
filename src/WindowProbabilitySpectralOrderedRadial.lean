@@ -4,7 +4,8 @@ module
 public import WindowProbabilitySpectralRadial
 public import WindowProbabilitySpectralFlagSectors
 
-/-! The trace-simplex Jacobian on the ordered positive eigenvalue chamber. -/
+/-! The trace-simplex Jacobian on the descending positive chamber
+`x₀ > x₁ > x₂ > 0` of eigenvalue triples. -/
 
 @[expose] public section
 noncomputable section
@@ -18,7 +19,7 @@ open scoped ENNReal
 def spectrumSimplexProjection (x : Fin 3 → ℝ) : ℝ × ℝ :=
   (x 0 / (∑ i, x i), x 1 / (∑ i, x i))
 
-/-- The positive simplex in the descending eigenvalue chamber. -/
+/-- The ordered simplex: normalized eigenvalue pairs whose triple is positive and descending. -/
 def orderedEigenvalueSimplex : Set (ℝ × ℝ) :=
   positiveEigenvalueSimplex ∩ {p | p.2 < p.1 ∧ 1 - p.1 - p.2 < p.2}
 
@@ -37,7 +38,8 @@ private theorem simplexProjection_order_iff {x : Fin 3 → ℝ} (hx : x ∈ posi
   change x 1 / r < x 0 / r ∧ 1 - x 0 / r - x 1 / r < x 1 / r ↔ _
   rw [hlast, div_lt_div_iff_of_pos_right hr, div_lt_div_iff_of_pos_right hr, strictAnti_fin3_iff]
 
-/-- A trace-simplex integration formula over the full positive orthant restricts to the descending chamber. -/
+/-- A trace-simplex integration formula over the full positive orthant restricts to the
+descending positive chamber. -/
 theorem restrict_traceSimplex_integral_to_order
     (W : (Fin 3 → ℝ) → ℝ≥0∞) (V : ℝ × ℝ → ℝ≥0∞) (C : ℝ≥0∞)
     (H : ∀ φ : ℝ × ℝ → ℝ≥0∞, Measurable φ →
@@ -75,7 +77,7 @@ theorem restrict_traceSimplex_integral_to_order
     · rw [indicator_of_notMem hp, indicator_of_notMem hp, mul_zero]
   exact hL.symm.trans (h.trans (congrArg (fun a => C * a) hR))
 
-/-- The exact real radial substitution restricted to the ordered chamber. -/
+/-- The exact real radial substitution restricted to the descending positive chamber. -/
 theorem fourColumnEigenvalueWeight_orderedSimplex_integral (φ : ℝ × ℝ → ℝ≥0∞) (hφ : Measurable φ) :
     (∫⁻ x in spectralPositiveChamber,
       ENNReal.ofReal (Real.exp (-(∑ i, x i)) * fourColumnEigenvalueWeight x) * φ (spectrumSimplexProjection x)) =

@@ -5,7 +5,7 @@ public import FiniteTableCompactness
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Algebra.BigOperators.Pi
 
-/-! Generic finite-coordinate separation. Native no-match, an appropriate common
+/-! Generic finite-coordinate separation. That no Albert table matches, a common
 finite list, and compact/convex native table sets are inputs to later assembly.
 A homogeneous inequality is obtained only under explicit normalization. -/
 

@@ -6,7 +6,8 @@ public import SuppliedEmbeddingStateTransport
 import Bridge.Atoms
 public import NativeCornerSpectralCoordinates
 
-/-! Literal scalar and primitive-idempotent consequences of the Appendix E line calculations. -/
+/-! Literal scalar and primitive-idempotent consequences of the line calculations in Appendix E of
+version 2 of the paper. -/
 
 @[expose] public section
 noncomputable section
@@ -257,7 +258,8 @@ theorem lineOffAtom_compression_trace (q p : Albert) (hq : IsAtom q) (hp : IsAto
   rw [← tracePairing_unit_right, quadraticMap_self_adjoint, quadraticMap_unit_argument,
     complementary_idempotent q hq.1, tracePairing_sub_right, tracePairing_unit_right, hp.2]
 
-/-- The normalized compression and the two literal complements give the ordered frame in Appendix E. -/
+/-- The normalized compression and the two literal complements give the ordered frame in Appendix E
+of version 2. -/
 theorem lineOffAtom_normalized_frame (q p : Albert) (hq : IsAtom q) (hp : IsAtom p)
     (hp_off : p ∉ (lineSubalgebra q hq).carrier) :
     let f := albertUnit - q

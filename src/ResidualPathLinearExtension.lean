@@ -4,7 +4,7 @@ module
 public import HolonomyPrimitiveVectors
 
 /-! Extend a literal path builder linearly to actual finite path combinations.
-No state-dependent coefficients or supplied telescope field occur. -/
+No state-dependent coefficients occur, and no telescope is assumed. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

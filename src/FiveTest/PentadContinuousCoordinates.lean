@@ -14,7 +14,8 @@ namespace AlbertSequential.FiveTest
 
 open NativeAnalysis WindowProbability
 
-/-- The actual family in companion Appendix A.7. Only the fifth atom varies. -/
+/-- The actual family of five atoms in Appendix A.7 of the companion paper of version 2. Only the
+fifth atom varies. -/
 def continuousPentad (u : Octonion) (i : Fin 5) : Albert :=
   if i = 4 then (1/2 : ℝ) • chartDyad u 0 else pentadF i
 
@@ -156,7 +157,7 @@ private theorem chartDyad_line (u : Octonion) (hre : octonionReal u = 0)
   · change octonionMul u (octonionConj 0) = 0
     rw [octonionConj_zero, octonionMul_zero_right]
 
-/-- The literal printed five-letter probability 35/648 + ⟨u,ij⟩/36 for every allowed axis. -/
+/-- The literal five-letter probability 35/648 + ⟨u,ij⟩/36 for every allowed axis. -/
 theorem continuousPentad_shortWord_probability (u : Octonion) (hu : octNormSq u = 1)
     (hre : octonionReal u = 0) (hI : octDot u octI = 0) (hJ : octDot u octJ = 0) :
     nativeWordProbability (continuousPentad u) (pentadF 0)
@@ -183,7 +184,7 @@ theorem continuousPentad_shortWord_probability (u : Octonion) (hu : octNormSq u 
     octK, h0, h1, h2]
   ring
 
-/-- The full ten-letter return word is the square of the printed affine probability. -/
+/-- The full ten-letter return word is the square of that affine probability. -/
 theorem continuousPentad_returnWord_probability (u : Octonion) (hu : octNormSq u = 1)
     (hre : octonionReal u = 0) (hI : octDot u octI = 0) (hJ : octDot u octJ = 0) :
     nativeWordProbability (continuousPentad u) (pentadF 0) MatchingModels.pentadSepWord10 =

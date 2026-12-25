@@ -4,8 +4,8 @@ module
 public import NativeTaggedAllWords
 public import TaggedCertaintySupport
 
-/-! The actual simulator has certainty-supported yes and no outputs. The
-effect acts as identity on its reset ray and as zero on its own corner block. -/
+/-! The actual completely positive realization has certainty-supported yes and no
+outputs. The effect acts as identity on its reset ray and as zero on its own corner block. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

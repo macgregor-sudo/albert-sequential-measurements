@@ -34,7 +34,7 @@ theorem gramResidualOccurrences_mem {pairs : List (ℚ × Entry)} {o : ℚ × De
   obtain ⟨d,hd,he⟩ := List.mem_map.mp hm
   exact ⟨p,hp,d,hd,he.symm⟩
 
-/-- The checked decomposition before the Young penalties, keeping the actual
+/-- The checked decomposition before the AM–GM step, keeping the actual
 signed scalar of each residual pairing. -/
 theorem gram_norm_eq_table_add_residuals {V : Type*} [AddCommGroup V] [Module ℝ V]
     (W : WalkForm V) (vecs : List (ℚ × List Letter)) (pairs : List (ℚ × Entry))
@@ -75,7 +75,7 @@ theorem counterT_eq_tableOccurrences (pairs : List (ℚ × Entry)) :
     (p.2.tabs.map fun m => |p.1 * m.1|).sum
   simp only [abs_mul, List.sum_map_mul_left]
 
-/-- The sum in a bucket over the actual flattened residual occurrences. -/
+/-- The sum, over the actual flattened residual occurrences, of those with one given probability. -/
 theorem counterW_eq_residualOccurrences (T : TraceTable) (pairs : List (ℚ × Entry)) (π : ℚ) :
     counterW T pairs π = ((gramResidualOccurrences pairs).map fun o =>
       if piQ T o.2.α = π then |o.1| else 0).sum := by
@@ -84,8 +84,8 @@ theorem counterW_eq_residualOccurrences (T : TraceTable) (pairs : List (ℚ × E
   simp only [List.map_map]
   rfl
 
-/-- The reported pure-state bucket is the same weight as three times the
-unconditioned e/3 probability of the actual left word. -/
+/-- The probability by which a residual is grouped, read from the pure state `p_A`, is three times
+the unconditioned e/3 probability of the actual left word. -/
 def nativeResidualBucket (p : Fin 4 → Albert) (d : Defect) : ℝ :=
   3 * nativeWordProbability p ((1/3 : ℝ) • albertUnit) ((0,true)::yesWord d.α)
 
@@ -214,8 +214,9 @@ theorem fixedS_gramTableValue_e3 :
     BlockB.tableS_holds_fixedS pairsS octOk_S, h]
   norm_num
 
-/-- A table word contributes an all-yes path or one of the polarizations in
-clauses (i) and (ii), before the first yes on A is prepended. -/
+/-- A table word contributes a yes history or one of the polarizations in
+clauses (i) and (ii) of the list of words in Appendix A.2 of the companion paper of version 2,
+before the first yes on A is prepended. -/
 def paperTableWordShape : TabWord → Bool
   | .yes [x,y,z,x',a] => decide (IsOrderingBCD x y z ∧ x' = x ∧ a = 0)
   | .yes w => decide (w.length ≤ 4)
@@ -223,9 +224,9 @@ def paperTableWordShape : TabWord → Bool
   | .one [x,y,z] x' a [] => decide (a = 0 ∧ x' = x ∧ IsOrderingBCD x y z)
   | .one _ _ _ _ => false
 
-/-- The printed chronological residual shapes in (iii) and left-length
-bound (iv). Relating each occurrence to its original derivation step is
-separate from this shape check. -/
+/-- The chronological residual shapes of clause (iii) and the bound on the length of left words of
+clause (iv) of the same list. Relating each occurrence to its original derivation step is separate
+from this shape check. -/
 def paperDefectShape (d : Defect) : Bool :=
   decide (d.α.length ≤ 4) && d.t.all (·.2) &&
   match d.v with
@@ -262,7 +263,8 @@ inductive GramCounterRow where
   | HH | CC | RR | RH | RC
   deriving DecidableEq
 
-/-- A CH entry uses its quoted CC row counter, as in Appendix A.2. -/
+/-- A CH entry is counted in the CC row, as in Appendix A.2 of the companion paper of version 2. The
+letters say which vectors are paired: H for `[xyz]`, C for `[xyzA]`, R for `[xyzx]`. -/
 def gramCounterRow (e : Entry) : GramCounterRow :=
   match gramVectorKind e.u1, gramVectorKind e.u2 with
   | .H, .H => .HH
@@ -276,7 +278,7 @@ def counterW_byRow (T : TraceTable) (pairs : List (ℚ × Entry))
   counterW T (pairs.filter fun p => decide (gramCounterRow p.2 = row)) π
 
 set_option maxRecDepth 100000 in
-/-- The five row contributions in the printed M bucket at π = 1/27. -/
+/-- The five row contributions to the total for `M` at `π = 1/27`. -/
 theorem maximizerConfig_gramRows_bucket_example :
     let bucket := counterW_byRow tableM pairsM (1/27)
     bucket .HH = 0 ∧ bucket .CC = 528*(8/3) ∧ bucket .RR = 600*4 ∧

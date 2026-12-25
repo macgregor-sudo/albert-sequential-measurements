@@ -4,8 +4,9 @@ module
 public import NativeTestReduction
 public import NativeSupportedInstrumentSimulation
 
-/-! Every finite native idempotent menu admits one real supported stationary
-finite CP model. Trivial settings and duplicates keep the original n indices. -/
+/-! Every finite family of tests given by native idempotents admits one real
+supported stationary finite completely positive (CP) model. Trivial settings and duplicates keep the
+original n indices. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

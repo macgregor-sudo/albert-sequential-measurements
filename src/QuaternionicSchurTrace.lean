@@ -13,8 +13,9 @@ open scoped Matrix BigOperators
 
 abbrev Q := Quaternion ℝ
 
-/-- The anchored four-vector quaternionic Gram chart of Appendix C.
-`z`, `u`, `v` are its BC, BD, CD entries. -/
+/-- The Gram matrix of four unit quaternionic vectors whose products with the first are
+the real numbers `a`, `b`, `c` (Appendix C.6 of version 2 of the paper). `z`, `u`, `v` are its
+BC, BD, CD entries. -/
 def quatSchurGram (a b c : ℝ) (z u v : Q) : Matrix (Fin 4) (Fin 4) Q :=
   !![1,(a : Q),(b : Q),(c : Q);a,1,z,u;b,star z,1,v;c,star u,star v,1]
 
@@ -86,7 +87,7 @@ def quatSchurScalar (a b c : ℝ) (z u v : Q) : ℝ :=
   let g := quatSchurTail c u v
   1 - ((star g) ⬝ᵥ (quatSchurLeadingInverse a b z).mulVec g).re
 
-/-- The polynomial identity holds throughout the printed affine Gram chart,
+/-- The polynomial identity holds for all values of the parameters,
 including singular leading blocks when written without an inverse. -/
 theorem quatSchurTrace_polynomial (a b c : ℝ) (z u v : Q) :
     let Θ := quatSchurGram a b c z u v
@@ -101,7 +102,7 @@ theorem quatSchurTrace_polynomial (a b c : ℝ) (z u v : Q) :
     dotProduct, Matrix.mulVec, Fin.sum_univ_three, Quaternion.normSq_def', -Quaternion.coe_pow]
   ring
 
-/-- Equation (cer:schur) with the actual quaternionic inverse on the leading
+/-- Equation (cer:schur) of version 2 with the actual quaternionic inverse on the leading
 block. Invertibility of that block is sufficient for this form. -/
 theorem quatSchurTrace (a b c : ℝ) (z u v : Q) (h : quatSchurLeadingDet a b z ≠ 0) :
     let Θ := quatSchurGram a b c z u v

@@ -3,7 +3,8 @@ module
 
 public import HilbertTracePairingExpansion
 
-/-! The signed carrier and weighted diagonal pairing do not depend on the Hilbert basis. -/
+/-! The space of differences of positive finite-trace operators and the weighted diagonal
+pairing do not depend on the Hilbert basis. -/
 
 @[expose] public section
 

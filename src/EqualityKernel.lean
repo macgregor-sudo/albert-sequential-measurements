@@ -46,8 +46,9 @@ theorem idempotentJordanGroupValue_wordCombination {n : ℕ} (c : Word (Fin n) �
     idempotentJordanGroupValue (wordCombinationJTerm c) = freeProductImage c :=
   evalS_wordCombinationJTerm c (groupProj n)
 
-/-- For a represented element of the word span, the two independent tests in 6.17(c)
-are exactly the projective-equality and native-violation predicates. -/
+/-- For a represented element of the word span, the two independent tests in
+Proposition 6.17(c) of version 2 are exactly the projective-equality and
+native-violation predicates. -/
 theorem wordCombination_projectiveViolation_iff {n : ℕ}
     (p : Fin n → Albert) (c : Word (Fin n) →₀ ℝ) :
     (IsProjectiveEquality c ∧ ∃ ρ : Albert, IsDensity ρ ∧
@@ -115,8 +116,8 @@ private theorem fixedSGlennie_ne :
   rw [hη, fourPointInvariant_fixedS] at hI
   norm_num at hI
 
-/-- The Albert–Paige obstruction used in 6.17(c): a special Jordan subalgebra
-of an associative real algebra cannot map onto the native Albert algebra. -/
+/-- The Albert–Paige obstruction used in Proposition 6.17(c) of version 2: a special Jordan
+subalgebra of an associative real algebra cannot map onto the native Albert algebra. -/
 theorem specialJordanSubmodule_no_surjective_to_Albert
     {A : Type*} [NonUnitalRing A] [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A]
     (C : Submodule ℝ A) (hC : ∀ x ∈ C, ∀ y ∈ C, (specialOps A).mul x y ∈ C)
@@ -139,8 +140,8 @@ theorem specialJordanSubmodule_no_surjective_to_Albert
   rw [hz, map_zero, ha, hb, hc, hd] at hmap
   exact fixedSGlennie_ne hmap.symm
 
-/-- The second assertion of 6.17(c) for arbitrary idempotent generators, in
-term representatives. A Glennie term gives the kernel witness directly. -/
+/-- The second assertion of Proposition 6.17(c) of version 2 for arbitrary idempotent
+generators, in term representatives. A Glennie term gives the kernel element directly. -/
 theorem exists_idempotentJordanKernel_of_generates {n : ℕ}
     (p : Fin n → Albert) (hp : GeneratesAlbert p) :
     ∃ T : JTerm n, idempotentJordanGroupValue T = 0 ∧ T.evalAlbert p ≠ 0 := by

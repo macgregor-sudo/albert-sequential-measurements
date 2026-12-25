@@ -4,9 +4,9 @@ module
 public import WordAmplitudeAlgebra
 public import CliffordDefectData
 
-/-! Finite residual-vector syntax for the actual telescope constructor.
-The multiplier acts as L*r; pairing conversion uses star(L)*U as its left
-vector. No record field assumes a telescope identity or vanishing residual. -/
+/-! Finite residual-vector syntax for writing an actual telescope, a vector expressed as a sum
+of multiples of residual vectors. The multiplier acts as L*r; pairing conversion uses star(L)*U as
+its left vector. No record field assumes a telescope identity or vanishing residual. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

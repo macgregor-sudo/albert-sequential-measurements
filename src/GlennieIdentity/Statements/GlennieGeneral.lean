@@ -4,13 +4,14 @@ module
 public import GlennieIdentity.Shestakov
 public import ThirteenTracesAndAform
 
-/-! # `thm:glennie` in general: the statements
+/-! # `thm:glennie` of version 2 in general: the statements
 
 Typed statements; the only proof in this file is the reduction of the "any three atoms in
 any order" form to the displayed form (`anyOrder_of_statement`, via the symmetry of `𝒜`).
 Both statements are proved in `BlockA.GlennieGeneral` (`glennieViolationStatement_holds`,
-`glennieViolationAnyOrder_holds`). Instances: `AppF.glennie_fixedS` (and the other window choices at `S`,
-`AppF.GlennieSOrders`), `AppF.glennie_maximizer`.  Proved ingredients: `AppF.GlennieIngredients`. -/
+`glennieViolationAnyOrder_holds`). Instances: `AppF.glennie_fixedS` (and the other choices of the
+fourth atom at `S`, `AppF.GlennieSOrders`), `AppF.glennie_maximizer`.
+Proved ingredients: `AppF.GlennieIngredients`. -/
 
 @[expose] public section
 

@@ -4,7 +4,7 @@ module
 public import WindowProbabilitySpectralRawMarginal
 public import WindowProbabilitySpectralOrderedRadial
 
-/-! The exact trace-normalized joint eigenvalue density in the ordered chamber. -/
+/-! The exact trace-normalized joint eigenvalue density on the ordered simplex. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ namespace AlbertSequential.WindowProbability
 open MeasureTheory Set
 open scoped ENNReal
 
-/-- The printed fixed-trace weight in the two free ordered simplex coordinates. -/
+/-- The fixed-trace weight of the companion paper in the two free ordered simplex coordinates. -/
 def fourColumnOrderedSimplexWeight (p : ℝ × ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (fourColumnEigenvalueWeight ![p.1, p.2, 1 - p.1 - p.2])
 

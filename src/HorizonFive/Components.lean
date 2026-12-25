@@ -5,14 +5,15 @@ public import HorizonFive.ThreeLetters
 
 /-! # Multidegree components of Jordan expressions
 
-The paper grades `𝒫` by multidegree.  On the syntax `JPoly Test` this file defines the component
-`compAll F μ` of multidegree `μ` (a Jordan expression, homogeneous of multidegree `μ` in the sense
-of `IsHomog`), and proves, in every target:
+In this file "the paper", and the labels beginning eq:cer:h5, refer to the companion paper of
+version 2.  The paper grades `𝒫` by multidegree.  On the syntax `JPoly Test` this file defines the
+component `compAll F μ` of multidegree `μ` (a Jordan expression, homogeneous of multidegree `μ` in
+the sense of `IsHomog`), and proves, in every target:
 
 * `eval_compAll_homog`: components of a homogeneous expression are itself or zero;
 * `eval_compAll_big`: components of multidegree larger than the degree vanish;
 * `eval_decomp`: an expression is the sum of its components over the box `boxMD n`, `n ≥ deg`;
-* `homog_freeOf`, `homog_linearIn`, `homog_deg`: a homogeneous expression with `μ_j = 0` is free
+* `homog_letters`, `homog_deg`: a homogeneous expression with `μ_j = 0` is free
   of `x_j`, with `μ_j = 1` has degree one in `x_j`, and has degree `|μ|`;
 * (eq:cer:h5:filter) with parity: `specialEval_mem_mdSpan`, `coef_mdSpan`. -/
 
@@ -29,7 +30,7 @@ abbrev MD := Test → ℕ
 /-- Total degree `|μ|`. -/
 def mdSize (μ : MD) : ℕ := ∑ i, μ i
 
-/-- Homogeneity for letter weights `x_i ↦ e_i`. -/
+/-- Homogeneity for the weights `x_i ↦ e_i` of the variables. -/
 abbrev HomogP (μ : MD) (F : JPoly Test) : Prop := IsHomog (fun i => Pi.single i 1) μ F
 
 theorem homog_cast {μ ν : MD} {F : JPoly Test} (h : HomogP μ F) (e : μ = ν) : HomogP ν F :=
@@ -325,7 +326,7 @@ theorem eval_decomp (F : JPoly Test) (n : ℕ) (hn : F.deg ≤ n) :
 
 end Eval
 
-/-! ## Homogeneity and letters -/
+/-! ## Homogeneity and variables -/
 
 theorem homog_letters (j : Test) {μ : MD} {F : JPoly Test} (h : HomogP μ F) :
     (μ j = 0 → F.FreeOf j) ∧ (μ j = 1 → F.LinearIn j) := by

@@ -6,13 +6,13 @@ public import Mathlib.Algebra.Star.Module
 
 /-! A state need only be defined on self-adjoint elements.
 The real-linear self-adjoint-part extension gives the existing algebraic
-comparator and finite Gram data without a completed GNS construction.
+model and finite Gram data without a completed GNS construction.
 
 Readable proof: extend by φ(x)=ψ((x+star x)/2). This is real-linear,
 star-invariant, fixes self-adjoint inputs, and preserves ψ on star(x)*x.
 Normalization and positivity on those squares therefore give the exact fields
-of AlgebraicProjectiveData. Concrete bounded R/C/H operator instances remain
-separate bindings; none is postulated by this generic star-algebra theorem. -/
+of AlgebraicProjectiveData. Concrete bounded R/C/H operator instances are
+given separately; none is assumed by this generic star-algebra theorem. -/
 
 set_option autoImplicit false
 

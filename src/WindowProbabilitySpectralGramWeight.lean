@@ -14,7 +14,7 @@ open Set
 open scoped Matrix ComplexOrder
 
 /-- The exact Hermitian Gram weight at a genuinely unitarily diagonalized
-matrix has the trace-exponential and the eigenvalue product in the claim. -/
+matrix has value exp(-trace) times the product of the eigenvalues. -/
 theorem complexFourColumnGramWeight_of_unitaryDiagonal (U : Matrix.unitaryGroup (Fin 3) ℂ)
     (x : Fin 3 → ℝ) (hx : ∀ i, 0 < x i) (M : Hermitian3)
     (hM : M.val = Unitary.conjStarAlgAut ℂ ComplexMatrix3 U (Matrix.diagonal fun i => (x i : ℂ))) :

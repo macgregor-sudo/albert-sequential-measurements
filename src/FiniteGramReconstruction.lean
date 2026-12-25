@@ -5,7 +5,7 @@ public import GramModelConstruction
 public import GramRealization
 public import ReducedWords
 
-/-! Every supplied full finite Gram witness has a real vector-state
+/-! Every supplied full finite Gram matrix (`FiniteGramWitness`) has a real vector-state
 projective realization in exactly its Gram rank dimensions. -/
 
 @[expose] public section

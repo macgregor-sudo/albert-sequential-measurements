@@ -8,6 +8,7 @@ public import HorizonFive.RecogData3
 
 /-! # lem:cer:h5:lift, per-class lifts (assembly)
 
+The label is that of the companion paper of version 2.
 The good words of length at most five, in the order of `(allWords 5).filter goodB`,
 and the assembly `recognitionThroughFivePos`.  (Data modules:) each theorem `lw_<word>` gives an explicit Jordan expression `K` with `deg K ≤ |w|`, of degree one
 in every letter occurring once in `w`, and `σ̂(K) = [w] - ℓ(w) [r_0r_1r_2r_3]`; the special value

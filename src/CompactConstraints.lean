@@ -33,7 +33,7 @@ theorem exists_mem_of_finite_constraints
   exact Set.disjoint_left.mp hF hz (by simpa using he)
 
 /-- If continuous coordinates cannot all match, a finite collection has a
-strictly positive error gap on the compact parameter set. This is a maximum
+strictly positive margin on the compact parameter set. This is a maximum
 absolute-error conclusion, with no linear-separation or quantitative claim. -/
 theorem exists_finite_positive_error_gap
     {Z I : Type*} [TopologicalSpace Z] {K : Set Z} (hK : IsCompact K)

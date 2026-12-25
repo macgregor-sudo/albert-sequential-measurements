@@ -3,7 +3,8 @@ module
 public import GeneratedOrbitUpdates
 public import CyclicOrbitReconstruction
 
-/-! The algebraic cyclic reconstruction for a full menu of primitive tests in its own EJA. -/
+/-! The algebraic cyclic reconstruction for a family of primitive tests in the Euclidean
+Jordan algebra it generates. -/
 @[expose] public section
 noncomputable section
 open scoped InnerProductSpace

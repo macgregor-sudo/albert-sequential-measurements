@@ -9,7 +9,9 @@ noncomputable section
 namespace AlbertSequential.LengthSeven
 
 /-- Columns in the order xyz, xzy, yxz, yzx, zxy, zyx. Rows are HH, CC,
-RR, RH, RC, JJ, JH, JC, JR. Inputs use the thirteen native trace coordinates. -/
+RR, RH, RC, JJ, JH, JC, JR, where for an ordering x, y, z the letters stand for the histories
+H = [x,y,z], C = [x,y,z,A], R = [x,y,z,x] and J = [x,y]. Inputs use the thirteen native trace
+coordinates. -/
 def printedGramTable (v : Fin 13 → ℝ) : Fin 9 → Fin 6 → ℝ :=
   let ax := v 0; let ay := v 1; let az := v 2
   let xy := v 3; let xz := v 4; let yz := v 5

@@ -21,7 +21,7 @@ theorem diagonal_jordan_identity (d : Fin 3 → ℝ) (y : Albert) :
     (diagonalElement (fun i => d i ^ 2)),
     jordanMul_comm y (diagonalElement (fun i => d i ^ 2))]
   simp only [jordanMul_diagonal]
-  -- Transparent rewriting is needed only for projections of the sealed carrier.
+  -- Transparent rewriting is needed only for projections of the sealed type `Albert`.
   erw [jordanMul_diagonal, jordanMul_diagonal]
   apply Prod.ext
   · funext i

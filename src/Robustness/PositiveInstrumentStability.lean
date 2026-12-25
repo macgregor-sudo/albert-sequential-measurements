@@ -5,7 +5,7 @@ public import Robustness.FaceCalibration
 
 /-! Both positive outcome branches and unconditional word stability under
 uniform all-density face calibration. These are exact abstract trace-base
-theorems; actual R/C/H trace-class and spectral bindings are not part of them.
+theorems; real, complex and quaternionic trace-class operators are not treated here.
 -/
 @[expose] public section
 noncomputable section

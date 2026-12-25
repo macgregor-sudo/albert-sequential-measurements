@@ -3,7 +3,8 @@ module
 
 public import HilbertTraceQuaternionicAverage
 
-/-! Measured effect recovery on the actual right-quaternionic trace-class carrier. -/
+/-! Measured effect recovery on the actual space of right-quaternionic trace-class
+operators. -/
 
 @[expose] public section
 
@@ -47,8 +48,9 @@ private theorem commutes_of_phase_invariant_quadratic_form {A R : H →L[ℝ] H}
     _ = (R * star R) * A * R := by simp only [C, mul_assoc]
     _ = A * R := by rw [hR, one_mul]
 
-/-- The trace-dominated positive branch functional on the actual quaternionic carrier has a
-genuinely right-linear measured effect for the normalized quaternionic trace pairing. -/
+/-- The trace-dominated positive branch functional on the actual space of quaternionic
+trace-class operators has a genuinely right-linear measured effect for the normalized
+quaternionic trace pairing. -/
 theorem exists_quaternionic_effect_of_trace_dominated
     (f : quaternionicSignedFiniteTrace b S →ₗ[ℝ] ℝ)
     (hf : ∀ T : quaternionicSignedFiniteTrace b S, T.val.IsPositive →

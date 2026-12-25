@@ -3,17 +3,18 @@ module
 
 public import LengthSeven.TableRules
 
-/-! # Paper-shaped rule packages
+/-! # The lists of rules, in the form of the paper
 
 * `Gram28Hyp W τ S` is the hypothesis list (i)–(iii) of lem:cer:gram28 for a word
-  set `S` read from `p_A`, with WEAKER hypotheses than printed (Lean scope broader):
+  set `S` read from `p_A`, with WEAKER hypotheses than in the paper (Lean scope broader):
   (ii) omits histories `c = q`, and (iii) holds up to null vectors.
-* `Gram28Rules W τ` is the rule list that the Lemma A walk lemmas consume: pure
+* `Gram28Rules W τ` is the rule list that the walk lemmas of Lemma A use: pure
   vector/scalar identities on the walk form, with no table and no word set.
   `Gram28Hyp.rules` derives it from (i)–(iii), the table on `S` and `TableValues`.
 * `ShortRules W τ` is STRONGER than lem:cer:short (arbitrary outcome histories,
-  unrestricted letters, (W1) and Lemma D up to length six), with Lemma 2 obtained by a
-  different route (the pair identity (P3)),
+  unrestricted letters, yes histories and the deletion rule up to length six), with (R3_0) obtained
+  by a different route ((P3), the relation for the orderings `(x,y,z)` and `(x,z,y)`).
+  The deletion rule pairs a yes history with the same history less one letter. `ShortRules` is
   derived from the table on all words of length at most six
   (`shortRules_of_table`), and it implies (i)–(iii) (`gram28Hyp_of_lengthSix`). -/
 
@@ -54,7 +55,7 @@ theorem lemmaDWords_length (u : List Letter) (a n : Letter) (r : List Letter) :
 theorem p3Words_length (x y z : Letter) : ∀ u ∈ p3Words x y z, (dropYesA u).length ≤ 6 := by
   simp [p3Words, p3PurityWords, r1Words, r2Words, purityWords, purityMirror, dropYesA]
 
-/-- The rules consumed by the Lemma A walk lemmas (no table, no word set). -/
+/-- The rules used by the walk lemmas of Lemma A (no table, no word set). -/
 structure Gram28Rules {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm V)
     (τ : TraceData) : Prop where
   chain : ∀ u : List Letter, u.length ≤ 5 → W.normSq (W.pathVec u) = τ.chainProd (0 :: u)
@@ -67,7 +68,7 @@ structure Gram28Rules {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm 
       τ.R (u.getLastD 0) a n * τ.chainProd (0 :: u) * τ.chainProd (n :: r)
 
 /-- Hypotheses (i)–(iii) of lem:cer:gram28 for the word set `S` (words from `p_A`), weaker
-than printed: in (ii) the histories `c = q` are omitted, since that instance is (R2_0)
+than in the paper: in (ii) the histories `c = q` are omitted, since that instance is (R2_0)
 (`P_q² = P_q`); (iii) is the paper's vector equation paired with every vector (`Eqv`). -/
 structure Gram28Hyp {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm V)
     (τ : TraceData) (S : Set (Word Letter)) : Prop where
@@ -77,7 +78,8 @@ structure Gram28Hyp {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm V)
   r3 : ∀ x y z : Letter, IsOrderingBCD x y z → W.R3Holds τ x y z
 
 /-- Stronger than lem:cer:short (arbitrary outcome histories, no distinctness conditions,
-(W1) and Lemma D up to length six); (R3_0) as a vector identity, reached by (P3). -/
+yes histories and the deletion rule up to length six); (R3_0) as a vector identity,
+reached by (P3). -/
 structure ShortRules {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm V)
     (τ : TraceData) : Prop where
   chain : ∀ u : List Letter, u.length ≤ 6 → W.normSq (W.pathVec u) = τ.chainProd (0 :: u)
@@ -93,7 +95,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] {W : WalkForm V} {τ : Trac
   {S : Set (Word Letter)} {f : Word Letter → ℝ}
 
 /-- (i)–(iii) of lem:cer:gram28, the table on `S` and the Albert table values give
-the rule package of Lemma A. -/
+the rules `Gram28Rules` of Lemma A. -/
 theorem Gram28Hyp.rules (h : Gram28Hyp W τ S) (hrep : W.Reproduces S f)
     (hT : TableValues τ f) : Gram28Rules W τ where
   chain u hu := chain_of_table hrep hT u (h.short _ (dropYesA_le (by simpa [yesWord] using hu)))

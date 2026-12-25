@@ -29,7 +29,7 @@ private theorem exists_nativeSharp_of_defect_bound {n d m : ℕ}
     (realEntries_conjTranspose _ hJn)
 
 /-- Real sharp projections and channels with certainty-supported outputs in the
-dimension of companion Corollary 6.5. -/
+dimension of Corollary 6.5 of the companion paper of version 2. -/
 theorem exists_nativeSharp_instrument_26n_sub_seven {n : ℕ} (hn : 0 < n)
     (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i)) (ρ : Albert) (hρ : IsDensity ρ) :
     ∃ r : BinaryKrausRealization (17*n+1) (Fin n),
@@ -42,7 +42,8 @@ theorem exists_nativeSharp_instrument_26n_sub_seven {n : ℕ} (hn : 0 < n)
   rw [← hd]
   exact ⟨r, exists_nativeSharp_of_defect_bound p ρ r hreal hsupport hrank hwords⟩
 
-/-- Companion Corollary 6.6 with the actual no-Peirce-half condition. -/
+/-- Corollary 6.6 of the companion paper of version 2, for an initial state `ρ = t p_i + y`
+with `t ≥ 0`, `y` positive and `p_i ∘ y = 0` for some test `p_i`. -/
 theorem exists_nativeNoHalf_sharp_instrument_26n_sub_nine {n : ℕ} (hn : 0 < n)
     (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i)) (ρ : Albert) (hρ : IsDensity ρ)
     (hno : ∃ (i : Fin n) (t : ℝ) (y : Albert), 0 ≤ t ∧ IsPositive y ∧

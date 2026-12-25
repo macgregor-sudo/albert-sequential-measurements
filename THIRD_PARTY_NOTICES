@@ -38,7 +38,7 @@ counterparts at the registered commit.
 Composition algebras, https://github.com/ehrlich-b/composition-algebras, commit
 98d4437ce1bfd8d042b8383e0cfe28ec3e595eee (Palomar entry PALOMAR-2026-08-29-000018), Apache-2.0. Copyright holder as
 stated in the retained upstream headers: Bryan Ehrlich ("Copyright (c) 2026 Bryan Ehrlich. All rights
-reserved.", "Authors: Bryan Ehrlich"). The ten files in upstream CompositionAlgebras/ are adapted to src/CompositionAlgebras/ here
+reserved.", "Authors: Bryan Ehrlich"). The ten files in upstream CompositionAlgebras/ that correspond to src/CompositionAlgebras/ here
 (Composition/Defs, Composition/Doubling,
 Composition/CayleyDickson, Composition/Instances, Composition/Isomorphisms, Composition/Hurwitz,
 Composition/Classification, Octonions, OctonionTrace, OctonionModule) are adapted whole. The upstream archive SHA-256 is

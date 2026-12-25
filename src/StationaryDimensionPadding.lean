@@ -114,7 +114,8 @@ theorem HasStationaryKrausRealization.of_le_dim {d D : ℕ} {P X : Type*} {A : X
     fun x => paddedInstrumentKraus_normalized V hV (fallback x) (K x) (hK x), fun p w => ?_⟩
   exact (paddedStationaryWordProbability V hV fallback rho K p w).trans (ht p w)
 
-/-- The printed upper-bound form of the finite-menu compactness theorem. -/
+/-- The compactness theorem for finite sets of preparations and tests, with dimension at most `D`
+instead of equal to `D`. -/
 theorem stationaryKraus_global_iff_local_finite_menus_dim_le (D : ℕ) (hD : 0 < D)
     {P X : Type*} {A : X → Type*} [∀ x, Fintype (A x)] [∀ x, Nonempty (A x)]
     (t : P → InstrumentWord A → ℝ) :

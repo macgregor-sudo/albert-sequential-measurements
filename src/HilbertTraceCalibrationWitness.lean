@@ -73,7 +73,8 @@ end Complex
 
 universe u v
 
-/-- The same seven-step margin serves arbitrary real, complex and right-quaternionic carriers. -/
+/-- The same seven-step margin serves arbitrary real, complex and right quaternionic Hilbert
+spaces. -/
 theorem exists_hilbertTrace_calibration_sevenStep_margin
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p) :
     ∃ margin > (0 : ℝ),

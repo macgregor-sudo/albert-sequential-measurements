@@ -3,7 +3,7 @@ module
 
 public import LengthSeven.Basic
 
-/-! The walk-space carrier for core Lemma 6.6. Only symmetry and bilinearity
+/-! The walk space of Lemma 5.5 (lem:cer:reduce). Only symmetry and bilinearity
 are assumed of the form. The short vector relations are inputs. -/
 
 set_option autoImplicit false
@@ -75,8 +75,10 @@ theorem L_merge (u : List Letter) (i : Letter) (v : List Letter) :
 
 end AlgebraicWalkSpace
 
-/-- Only the singleton and six-letter values and the three short vector rules
-printed in the reduction lemma. Each history is a word of yes labels. -/
+/-- The three short vector rules of the reduction lemma, with two scalar values: one for a
+one-letter walk, one for a six-letter walk. The two values are extra hypotheses here; the paper
+does not assume them, and `ShortHistoryReduction` derives them from the vector rules.
+Each history is a word of yes labels. -/
 structure AlgebraicWalkHypotheses {V : Type*} [AddCommGroup V] [Module ℝ V]
     (W : AlgebraicWalkSpace V) (τ : TraceData) : Prop where
   singleton : ∀ x : Letter, x ≠ 0 → W.L [x] = τ.o 0 x

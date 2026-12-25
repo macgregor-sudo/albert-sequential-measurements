@@ -5,8 +5,8 @@ public import RealJordanFundamental
 public import Mathlib.LinearAlgebra.Span.Basic
 
 /-! Algebraic Peirce-one projection and primitive-corner mechanism.
-The EJA spectral input is an explicit idempotent-span hypothesis, not a field
-of a purported Jordan algebra and not silently supplied by finite dimension. -/
+The spectral input for a Euclidean Jordan algebra (EJA) is an explicit idempotent-span hypothesis,
+not a field of a purported Jordan algebra and not silently supplied by finite dimension. -/
 
 @[expose] public section
 noncomputable section
@@ -98,7 +98,7 @@ theorem primitive_corner_idempotent_eq_zero_or (q r : E)
   · exact Or.inr (sub_eq_zero.mp hzero).symm
 
 /-- Primitive gives a one-dimensional corner only with the separately exposed
-idempotent-span input. This is the general-EJA dependency boundary. -/
+idempotent-span input. -/
 theorem primitive_peirceOne_eq_span (q : E) (hq : IsPrimitiveIdempotent q)
     (hspan : CornerIdempotentsSpan q) :
     peirceOneSubmodule q = Submodule.span ℝ {q} := by
@@ -165,7 +165,7 @@ theorem primitive_iff_peirceOne_eq_span (q : E) (hq : q*q=q) (hne : q≠0)
   exact ⟨fun hp => primitive_peirceOne_eq_span q hp hspan,
     isPrimitiveIdempotent_of_peirceOne_eq_span q hq hne⟩
 
-/-- Exact bundled U_q E = ℝq, retaining the EJA spectral boundary. -/
+/-- Exact bundled U_q E = ℝq, under the same idempotent-span hypothesis. -/
 theorem primitive_quadraticRepresentation_range (q : E)
     (hq : IsPrimitiveIdempotent q) (hspan : CornerIdempotentsSpan q) :
     LinearMap.range (quadraticRepresentation q)=Submodule.span ℝ {q} := by

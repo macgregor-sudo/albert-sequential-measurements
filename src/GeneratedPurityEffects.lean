@@ -110,7 +110,7 @@ omit [FiniteDimensional ℝ E] in
   cases s <;> rfl
 
 /-- The denominator is the ambient trace square. The primitive hypothesis is
-on the generated carrier. -/
+on the generated algebra. -/
 theorem generated_primitive_quadratic_coefficient (q x : P.generatedMenuCarrier p)
     (hq : (B).IsPrimitive q) :
     P.quadraticRepresentation q.val x.val = (pairing q.val x.val / pairing q.val q.val) • q.val := by
@@ -174,7 +174,7 @@ theorem generatedPurity_three_effects (hp : ∀ i, P.product (p i) (p i) = p i)
   rw [← P.quadraticRepresentation_fundamental,hcomp,P.quadratic_scale_left,
     P.quadraticRepresentation_unit,hid]
 
-/-- The three actual words give zero effect in the ambient EJA. -/
+/-- The three actual words give zero effect in the ambient Euclidean Jordan algebra. -/
 theorem generatedPurity_effect_residual (hp : ∀ i, P.product (p i) (p i) = p i)
     (q : Outcome ι) (hq : (B).IsPrimitive (P.generatedMenuOutcome p q)) (v : Word ι) :
     let c := P.generatedPurityCoefficient p hinner q v
@@ -186,7 +186,7 @@ theorem generatedPurity_effect_residual (hp : ∀ i, P.product (p i) (p i) = p i
   rw [h₁,h₂,h₃]
   module
 
-/-- Probability-side residual for every raw initial state and prefix. -/
+/-- Probability-side residual for every element ρ and every prefix. -/
 theorem generatedPurity_probability_residual (hp : ∀ i, P.product (p i) (p i) = p i)
     (q : Outcome ι) (hq : (B).IsPrimitive (P.generatedMenuOutcome p q)) (v t : Word ι) (ρ : E) :
     let c := P.generatedPurityCoefficient p hinner q v

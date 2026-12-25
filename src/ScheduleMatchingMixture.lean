@@ -21,7 +21,7 @@ namespace AlbertSequential.MatchingModels
 open NativeAnalysis
 open scoped BigOperators
 
-/-- The round trip through a final affirmative outcome retraces the preceding signed word. -/
+/-- The round trip through a final yes retraces the preceding signed word. -/
 def scheduleRoundTrip {ι : Type*} (front : Word ι) (j : ι) : Word ι :=
   front ++ [(j, true)] ++ front.reverse
 
@@ -144,11 +144,11 @@ theorem schedule_signed_four_probability (p : Fin 4 → Albert) (hp : ∀ i, IsA
   rw [jordanMul_comm (p j) (p i)]
   ring
 
-/-- The first seven-letter word of Proposition 6.13(b). -/
+/-- The first seven-letter word of Proposition 6.13(b) of version 2. -/
 def scheduleFirstRoundTrip : Word (Fin 4) :=
   scheduleRoundTrip [(0, true), (2, false), (1, false)] 3
 
-/-- The second seven-letter word of Proposition 6.13(b). -/
+/-- The second seven-letter word of Proposition 6.13(b) of version 2. -/
 def scheduleSecondRoundTrip : Word (Fin 4) :=
   scheduleRoundTrip [(0, true), (1, false), (2, false)] 3
 
@@ -227,7 +227,7 @@ theorem prop_cer_schedule_b_native {m : ℕ} (p : Fin 4 → Albert)
   have hzero := (fourPointInvariant_eq_zero_iff (q k) (hq k)).2 ⟨Q k, hmem k⟩
   linarith
 
-/-- Proposition 6.13(b) for the standard C6 representations with state Tr/6. -/
+/-- Proposition 6.13(b) of version 2 for the standard representations on `ℂ⁶` with state Tr/6. -/
 theorem prop_cer_schedule_b {m : ℕ} (p : Fin 4 → Albert)
     (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (q : Fin m → Fin 4 → Albert) (Q : Fin m → QuaternionicWindow) (weights : Fin m → ℝ)

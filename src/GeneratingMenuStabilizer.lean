@@ -2,7 +2,7 @@
 module
 public import Interfaces.Geometry
 
-/-! Pointwise stabilizer of a generating menu, core §5. -/
+/-! Pointwise stabilizer of a generating family of tests, Section 4.2. -/
 @[expose] public section
 namespace AlbertSequential
 

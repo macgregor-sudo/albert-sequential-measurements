@@ -12,7 +12,7 @@ public import Mathlib.Tactic.LinearCombination
 
 `EQ K`, `EO K`, `EA K` are quaternions, octonions and Albert elements over an exact scalar type
 `K` (here `ℚ` and `ℚ(√2)`), with the SAME formulas as `Defs` (`octonionMul` is the compact
-Cayley–Dickson product `(a,b)(c,d) = (ac − d̄b, da + bc̄)`, `jordanMul` is half the symmetrised
+Cayley–Dickson product `(a,b)(c,d) = (ac − d̄b, da + bc̄)`, `jordanMul` is half the symmetrized
 `octonionMatrixMul` of `albertMatrix`, slots `(0,1), (0,2), (1,2)`).  The casts into the native
 real objects are homomorphisms for every operation used (`castA_add`, `castA_sub`,
 `castA_jmul`, `castA_tp`, `castA_cubicNorm`), so identities checked by kernel evaluation
@@ -335,7 +335,7 @@ theorem castA_cubicNorm (x : EA K) : toR x.cubicNorm = albertCubicNorm (castA x)
     castA_d0, castA_d1, castA_d2, castA_o0, castA_o1, castA_o2, octNormSq]
   ring
 
-/-- Transport of the polarised Glennie value from the exact mirror. -/
+/-- Transport of the polarized Glennie value from the exact mirror. -/
 theorem castA_glennieF (a b c d : EA K) :
     castA (glennieF (eaOps K) a b c d) =
       nativeGlennieF (castA a) (castA b) (castA c) (castA d) :=

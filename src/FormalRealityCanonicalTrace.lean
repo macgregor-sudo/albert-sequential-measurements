@@ -4,8 +4,8 @@ public import JordanNormalizedTrace
 public import JordanPrimitiveTransport
 public import FormalRealityPositiveForm
 
-/-! Canonical primitive-normalized trace under exactly the original algebraic
-finite-sum formal-reality assumptions. The positive-form carrier is isolated;
+/-! The canonical trace, with value one on primitive idempotents, under exactly the original
+algebraic finite-sum formal-reality assumptions. The space with the positive form is separate;
 all products, primitivity and quadratic maps are transported. -/
 @[expose] public section
 noncomputable section

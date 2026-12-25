@@ -7,7 +7,7 @@ public import NativeSquareCone
 public import NativeJordanIdentity
 public import ChronologicalWords
 
-/-! Exact state transport for the existing supplied native-subalgebra interface.
+/-! Exact state transport for a native subalgebra with a given embedding.
 The ordinary matrix trace determines a density inside the supplied image.
 No embedding existence, subalgebra classification or trace preservation is used. -/
 @[expose] public section
@@ -124,7 +124,7 @@ theorem map_quadratic (a x : B.carrier) :
   cases b <;> simp [NativeJordanSubalgebra.restrictedOutcome, algebraicOutcome,
     NativeJordanSubalgebra.restrictedProduct, ι.unit]
 
-/-- The product/effect identity holds even without idempotence of the menu. -/
+/-- The product/effect identity holds even without idempotence of the tests. -/
 theorem map_wordEffect {X : Type*} (p : X → B.carrier) (w : Word X) :
     ι.map (B.restrictedWordEffect p w) = wordOperator (fun i => ι.map (p i)) w := by
   induction w with

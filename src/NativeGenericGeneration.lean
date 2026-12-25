@@ -193,7 +193,7 @@ private theorem atomInvariant_pos_iff (p : Fin 4 → AlbertAtomSpace) :
     0 < atomInvariant p ↔ GeneratesAlbert (fun i => (p i).val) :=
   fourPointInvariant_pos_iff _ (fun i => (p i).property)
 
-/-- The full native Albert-generating ordered four-atom locus is open and dense. -/
+/-- The set of generating ordered quadruples of native atoms is open and dense. -/
 theorem generating_fourAtoms_open_dense :
     IsOpen {p : Fin 4 → AlbertAtomSpace | GeneratesAlbert (fun i => (p i).val)} ∧
       Dense {p : Fin 4 → AlbertAtomSpace | GeneratesAlbert (fun i => (p i).val)} := by

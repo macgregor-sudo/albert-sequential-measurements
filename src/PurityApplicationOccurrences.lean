@@ -4,7 +4,8 @@ module
 public import ElevenWords.ElevenSupport
 public import Mathlib.Data.List.Nodup
 
-/-! Occurrences in the purity application ledger of companion Appendix A.4. -/
+/-! Occurrences in the list of purity applications of Appendix A.4 of the companion paper of
+version 2. -/
 
 @[expose] public section
 namespace AlbertSequential.BlockB

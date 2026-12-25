@@ -8,16 +8,18 @@ public import Uniform.Main
 # Exact Minimum Separating Word Length `L_min = 7` (`thm:cer:uniform`)
 
 Combines:
-- the length-`≤ 6` universal Class-(I) matching models (`MatchingModels.UniversalSix`,
+- the length-`≤ 6` universal class (I) matching models (`MatchingModels.UniversalSix`,
   `prop:cer:universalsix`), which rule out separation for every `L ≤ 6`; and
 - the uniform length-seven non-reproducibility theorems (`Uniform.Main`,
   `uniform_lengthSeven_e3_hilbert`, `uniform_lengthSeven_e3_quaternionic`,
   `uniform_lengthSeven_e3_algebraic`), which establish separation for every `L ≥ 7`.
 
 Concludes that for every atom quadruple `p : Fin 4 → Albert` with `0 < fourPointInvariant p`,
-the minimum separating word length from `e / 3` across Class (I) (real Hilbert, complex Hilbert,
-and quaternionic projective models), as well as across `AlgebraicProjectiveData`, is exact:
+the minimum separating word length from `e / 3` across class (I) (real Hilbert, complex Hilbert,
+and quaternionic sequential projective representations), as well as across algebraic models
+(`AlgebraicProjectiveData`), is exact:
 `L_min(p) = 7` (`IsLeast`, `sInf`, and `Nat.find`).
+The Hilbert spaces and algebras of the models range over `Type`.
 -/
 
 @[expose] public section
@@ -30,40 +32,40 @@ open AlbertSequential
 open AlbertSequential.LengthSeven
 open AlbertSequential.LengthSeven.Uniform
 
-/- Lean 4.36 / Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in this non-module file
+/- Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in a non-module file (not this one)
 defeq checks of `0 < fourPointInvariant p` would evaluate the invariant. No proof here needs its body. -/
 attribute [local irreducible] fourPointInvariant
 
-/-- Real-Hilbert Class-(I) separation from `e / 3` at word length `L`. -/
+/-- Real-Hilbert class (I) separation from `e / 3` at word length `L`. -/
 def SeparatesRealHilbertFromE3 (p : Fin 4 → Albert) (L : ℕ) : Prop :=
   ∀ {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (M : HilbertProjectiveData (Fin 4) ℝ H),
     ¬ (∀ w : Word (Fin 4), w.length ≤ L →
       M.probability w = nativeWordProbability p ((1 / 3 : ℝ) • albertUnit) w)
 
-/-- Complex-Hilbert Class-(I) separation from `e / 3` at word length `L`. -/
+/-- Complex-Hilbert class (I) separation from `e / 3` at word length `L`. -/
 def SeparatesComplexHilbertFromE3 (p : Fin 4 → Albert) (L : ℕ) : Prop :=
   ∀ {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (M : HilbertProjectiveData (Fin 4) ℂ H),
     ¬ (∀ w : Word (Fin 4), w.length ≤ L →
       M.probability w = nativeWordProbability p ((1 / 3 : ℝ) • albertUnit) w)
 
-/-- Quaternionic Class-(I) separation from `e / 3` at word length `L`. -/
+/-- Quaternionic class (I) separation from `e / 3` at word length `L`. -/
 def SeparatesQuaternionicFromE3 (p : Fin 4 → Albert) (L : ℕ) : Prop :=
   ∀ {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     {Q : QuaternionicOperatorStructure H} (M : QuaternionicProjectiveData (Fin 4) Q),
     ¬ (∀ w : Word (Fin 4), w.length ≤ L →
       M.state (M.wordEffect w) = nativeWordProbability p ((1 / 3 : ℝ) • albertUnit) w)
 
-/-- Class-(I) separation from `e / 3` at word length `L`: no ideal projective model over `ℝ`,
-`ℂ`, or `ℍ` reproduces `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)` on all words of
-length `≤ L`. -/
+/-- Separation in class (I) from `e / 3` at word length `L`: no sequential projective
+representation over `ℝ`, `ℂ`, or `ℍ` reproduces `nativeWordProbability p ((1 / 3 : ℝ) • albertUnit)`
+on all words of length `≤ L`. -/
 def SeparatesFromE3AtLength (p : Fin 4 → Albert) (L : ℕ) : Prop :=
   SeparatesRealHilbertFromE3 p L ∧
   SeparatesComplexHilbertFromE3 p L ∧
   SeparatesQuaternionicFromE3 p L
 
-/-- Comparator-class (`AlgebraicProjectiveData`) separation from `e / 3` at word length `L`. -/
+/-- Separation of algebraic models (`AlgebraicProjectiveData`) from `e / 3` at word length `L`. -/
 def SeparatesAlgebraicFromE3AtLength (p : Fin 4 → Albert) (L : ℕ) : Prop :=
   ∀ {A : Type} [Ring A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
     [SMulCommClass ℝ A A] [StarModule ℝ A] (M : AlgebraicProjectiveData (Fin 4) A),
@@ -71,7 +73,7 @@ def SeparatesAlgebraicFromE3AtLength (p : Fin 4 → Albert) (L : ℕ) : Prop :=
       M.probability w = nativeWordProbability p ((1 / 3 : ℝ) • albertUnit) w)
 
 /-- Minimum separating word length `L_min` (`thm:cer:uniform`) from `e / 3` in
-Class (I). -/
+class (I). -/
 noncomputable def lMin (p : Fin 4 → Albert) : ℕ :=
   sInf {L : ℕ | 1 ≤ L ∧ SeparatesFromE3AtLength p L}
 
@@ -174,7 +176,7 @@ theorem separatesFromE3AtLength_iff_algebraic (p : Fin 4 → Albert) (hp : ∀ i
   (separatesFromE3AtLength_iff_seven_le p hp hA L).trans
     (separatesAlgebraicFromE3AtLength_iff_seven_le p hp hA L).symm
 
-/-- `L_min = 7` (`IsLeast` over `ℕ`) for Class-(I) separation from `e / 3`. -/
+/-- `L_min = 7` (`IsLeast` over `ℕ`) for class (I) separation from `e / 3`. -/
 theorem lMin_e3_eq_seven (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     IsLeast {L : ℕ | SeparatesFromE3AtLength p L} 7 := by
@@ -200,7 +202,7 @@ theorem lMin_eq_seven (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     lMin p = 7 :=
   nat_sInf_eq_of_isLeast (lMin_e3_ge_one_isLeast p hp hA)
 
-/-- `Nat.find` form of `L_min = 7` for Class-(I) separation from `e / 3`. -/
+/-- `Nat.find` form of `L_min = 7` for class (I) separation from `e / 3`. -/
 theorem lMin_e3_natFind_eq_seven (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     @Nat.find (fun L => SeparatesFromE3AtLength p L) (Classical.decPred _)

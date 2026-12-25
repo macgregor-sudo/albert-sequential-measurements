@@ -4,7 +4,7 @@ public import UnitalJordanProduct
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-/-! Literal linear-equivalence transport and an isolated carrier for a supplied
+/-! Literal linear-equivalence transport and an isolated copy of the space for a supplied
 positive bilinear form. No global multiplication/norm is installed on E. -/
 @[expose] public section
 noncomputable section

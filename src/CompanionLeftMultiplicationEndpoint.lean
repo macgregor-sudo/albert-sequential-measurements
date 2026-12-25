@@ -5,7 +5,8 @@ public import CompanionLeftMultiplicationNormalForm
 public import MatchingModels.DfailsModel
 import Mathlib.Tactic.LinearCombination
 
-/-! Literal short-word agreement and first purity deviation of companion Proposition 2.7. -/
+/-! Literal short-word agreement and first purity deviation of Proposition 2.7 of the
+companion paper of version 2. -/
 @[expose] public section
 noncomputable section
 open scoped Matrix

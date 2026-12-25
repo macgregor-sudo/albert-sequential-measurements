@@ -4,7 +4,7 @@ public import CanonicalIdealInstruments
 public import GeneralEJAWordTransport
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 
-/-! Normalized-state classical register for core §3, model class (III). -/
+/-! Normalized-state classical register for Section 2.4 of the paper, model class (III). -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential
@@ -48,7 +48,7 @@ local notation "τ" => P.canonicalTraceOfFormallyReal hfr
 local notation "States" => {x : E // P.IsCanonicalDensity hfr x}
 
 /-- Arbitrary positive binary state updates act on a classical register. The previous state
-is a permissible next state on an impossible outcome, where the branch carries zero mass. -/
+is a permissible next state on an impossible outcome, where the branch has probability zero. -/
 theorem exists_classical_density_register (T : Outcome ι → E →ₗ[ℝ] E)
     (hpos : ∀ a x, x ∈ P.squareCone → T a x ∈ P.squareCone)
     (hn : ∀ i x, τ (T (i,true) x + T (i,false) x) = τ x) :

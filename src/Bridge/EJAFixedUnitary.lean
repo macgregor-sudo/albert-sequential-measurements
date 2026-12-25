@@ -33,7 +33,7 @@ theorem sequentialBranchState_opposite (p : ι → E) (hp : ∀ i, P.product (p 
     simpa only [sub_sub_cancel,sequentialBranchState] using P.opposite_quadratic (P.complement_square (hp i)) (P.sequentialBranchState p s w)
   · exact P.opposite_quadratic (hp i) _
 
-/-- The native chronological table of any real Jordan system has no opposite
+/-- The chronological table of any real Jordan system has no opposite
 repeats. A finite-dimensional complex matrix model with a pre-test unitary
 therefore has a projective representation in the same dimension. -/
 theorem exists_projective_of_interleaved {n d : ℕ} (p : Fin n → E)

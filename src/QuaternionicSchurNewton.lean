@@ -5,7 +5,8 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 
-/-! The scalar degree-four Newton step in the printed quaternionic Schur proof. -/
+/-! The scalar degree-four Newton step in the quaternionic Schur-complement proof of version 2 of
+the paper. -/
 @[expose] public section
 
 open scoped BigOperators
@@ -16,7 +17,7 @@ namespace AlbertSequential.MatchingModels
 noncomputable def schurNewtonFourth (p₁ p₂ p₃ p₄ : ℝ) : ℝ :=
   (p₁ ^ 4 - 6 * p₁ ^ 2 * p₂ + 3 * p₂ ^ 2 + 8 * p₁ * p₃ - 6 * p₄) / 24
 
-/-- The fourth Newton power-sum recurrence in the convention of Appendix C.
+/-- The fourth Newton power-sum recurrence in the convention of Appendix C.6 of version 2.
 The extra term compared with the cubic trace identity is `-4 e₄`. -/
 theorem schurNewtonFourth_powerSum (u : Fin 4 → ℝ) :
     let p₁ := ∑ i, u i

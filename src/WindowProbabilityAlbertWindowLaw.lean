@@ -5,8 +5,9 @@ public import WindowProbabilityAlbertInvariance
 public import WindowProbabilityGaussianUnitary
 public import WindowProbabilityGaussianRank
 
-/-! The probability comparison for an arbitrary native complex window in
-the full octonionic Albert algebra. -/
+/-! The probability comparison for an arbitrary native complex subalgebra of
+the full octonionic Albert algebra. A complex window (`ComplexWindow`) is a complex
+subalgebra in the sense of the paper. -/
 
 @[expose] public section
 noncomputable section
@@ -155,7 +156,7 @@ private theorem projectedAlbertChartRayMeasure_eq_complexGram (W : ComplexWindow
       _ = _ := integral_congr_ae (hν.mono fun _ h => by rw [h])
 
 /-- In the full Albert algebra, projecting its unique invariant atom
-probability into any complex window gives the exact induced complex
+probability into any complex subalgebra gives the exact induced complex
 state law with four Gaussian columns. -/
 theorem albert_complexWindow_probability_law (W : ComplexWindow) :
     albertChartAtomMeasure.map (projectedMatrix W) = inducedComplexStateLaw 4 := by
@@ -203,7 +204,7 @@ theorem ae_inducedComplexStateLaw_four_rank :
   simpa using ae_rank_normalizedComplexGram 4
 
 /-- The projected native Albert atom has rank three almost surely for
-every native complex window. -/
+every native complex subalgebra. -/
 theorem ae_albert_complexWindow_probability_rank (W : ComplexWindow) :
     ∀ᵐ M ∂(albertChartAtomMeasure.map (projectedMatrix W)), M.rank = 3 := by
   rw [albert_complexWindow_probability_law W]
@@ -227,7 +228,7 @@ theorem exists_gaussian_test_radius_with_pos_det (H : Hermitian3) :
       (Ioo_subset_Ioo (neg_le_neg (min_le_right δ r)) (min_le_right δ r) h)
 
 /-- The exact unnormalized complex Gram law is independent of the
-parametrization of a fixed native complex window carrier. -/
+parametrization of a fixed native complex subalgebra. -/
 theorem map_projectedMatrix_eq_gram_of_same_carrier (k : ℕ) (μ : Measure Albert) [IsProbabilityMeasure μ]
     (W₀ W : ComplexWindow) (hW : W.toSubalgebra.carrier = W₀.toSubalgebra.carrier)
     (hμ : μ.map (projectedMatrix W₀) = (standardComplexGaussianMatrix k).map

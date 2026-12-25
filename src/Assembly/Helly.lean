@@ -8,12 +8,12 @@ public import Bridge.Criterion
 /-!
 # cor:helly without hypotheses
 
-Core `cor:helly`, operational sentence: "a finite family of tests of atoms of `J` has a
+`cor:helly` of version 2, operational sentence: "a finite family of tests of atoms of `J` has a
 sequential projective representation (from some, equivalently every, state of `J`) if and only if
 each subfamily of at most five of its tests does."
 
 * `cor_helly_operational_iff_unconditional`: the development's algebraic-model form
-  `cor_helly_operational_iff`, with its separation hypothesis discharged by
+  `cor_helly_operational_iff`, with its separation hypothesis proved by
   `albertUniformSeparation 5`.
 * `cor_helly_classI`: the model-class (I) form in the vocabulary of `Challenge`: "has a sequential
   projective representation from some state" is `∃ ρ, IsDensity ρ ∧ ¬ NoRepresentationOn p ρ univ`
@@ -63,7 +63,7 @@ theorem not_generates_comp {n k : ℕ} (p : Fin n → Albert) (f : Fin k → Fin
   exact hgf B fun i => hB (f i)
 
 /-- Non-generation, by Helly number five: atoms fail to generate `J` as soon as every subfamily
-of at most five of them does. -/
+of at most five of them fails to generate `J`. -/
 theorem not_generates_of_small {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i))
     (h : ∀ k ≤ 5, ∀ f : Fin k → Fin n, Function.Injective f → ¬ Generates (p ∘ f)) :
     ¬ Generates p := by

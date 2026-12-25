@@ -26,7 +26,7 @@ def realTraceNorm (X : signedFiniteTrace b) : ℝ :=
 def realBranch {I : Type*} (M : I → RealInstrument b) (q : Outcome I) :
     signedFiniteTrace b →ₗ[ℝ] signedFiniteTrace b := if q.2 then (M q.1).branchOne else (M q.1).branchZero
 
-/-- Core Proposition 6.21 on an arbitrary real Hilbert space. -/
+/-- Proposition 6.21 of version 2 of the paper on an arbitrary real Hilbert space. -/
 theorem real_sharp_effects_disturb (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (M : Fin 4 → RealInstrument b) (P : Fin 4 → H →L[ℝ] H) (hP : ∀ i, IsStarProjection (P i))
     (hE : ∀ i X, (M i).massOne b X = signedTracePairing b (P i) X)
@@ -108,7 +108,7 @@ theorem real_sharp_effects_disturb (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p
     linarith
 
 /-- The separation assumption for the disturbance bound follows uniformly from
-the native positive invariant and the published length-seven separation. -/
+the native positive invariant and the length-seven separation. -/
 theorem exists_real_disturbance_margin (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) : ∃ δ : ℝ, 0 < δ ∧
     ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]

@@ -3,7 +3,8 @@ module
 
 public import WindowProbabilitySpectralPowerRadial
 
-/-! The exact trace-normalized joint eigenvalue density in the generic ordered chamber. -/
+/-! The exact trace-normalized joint eigenvalue density on the ordered simplex, for a
+general number of columns. -/
 
 @[expose] public section
 noncomputable section

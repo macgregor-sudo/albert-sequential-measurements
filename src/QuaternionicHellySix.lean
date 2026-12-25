@@ -19,7 +19,8 @@ local instance : Module.Finite ℝ Octonion :=
 local instance : Module.Finite ℝ Albert :=
   inferInstanceAs (Module.Finite ℝ ((Fin 3 → ℝ) × (Fin 3 → Octonion)))
 
-/-- The quaternionic containment condition for a finite subfamily of a set of atoms. -/
+/-- The quaternionic containment condition for a finite subfamily of a set of atoms. A quaternionic
+window is a quaternionic subalgebra in the sense of the paper. -/
 def QuaternionicLocalContainment (n : ℕ) (S : Set Albert) : Prop :=
   ∀ T : Finset Albert, (T : Set Albert) ⊆ S → T.card ≤ n →
     ∃ Q : QuaternionicWindow, (T : Set Albert) ⊆ Q.subalgebra.carrier
@@ -229,7 +230,7 @@ theorem quaternionicHelly_six : QuaternionicHellyProperty 6 := by
   · exact line_has_quaternionic_window S hS hlocal hq (hSB.trans hline)
   · exact ⟨Q, hSB.trans hQ⟩
 
-/-- The lower endpoint follows from the six-atom counterexample in the native corner. -/
+/-- The number six is attained, by the six-atom counterexample in the native corner. -/
 theorem quaternionicHelly_iff (n : ℕ) : QuaternionicHellyProperty n ↔ 6 ≤ n := by
   constructor
   · intro h
@@ -259,7 +260,7 @@ theorem dyadOnLine_matrix (u : Octonion) (hu : octNormSq u = 1) (a b : Fin 3) :
       octMul_self_conj, hu, ← octOne_eq_scalar]
   all_goals exact octonionScalar_eq_smul _
 
-/-- The normalized dyads of the six displayed columns in the published corner. -/
+/-- The normalized dyads of the six columns of the example in the companion paper of version 2. -/
 def paperLineHellySix : Fin 6 → Albert
   | 0 => diagAtom 0
   | 1 => dyadOnLine octOne
@@ -352,8 +353,8 @@ private theorem diagThree_orthogonal_of_coordinates {x : Albert}
   rw [jordanMul_diagAtom2, h, h1, h2, smul_zero]
   apply Prod.ext <;> funext i <;> fin_cases i <;> rfl
 
-/-- The literal six dyads lie on the line opposite `E₃₃`. Every five share a
-quaternionic window, while the six have no common window. -/
+/-- The literal six dyads lie on the line opposite `E₃₃`. Every five lie in a common quaternionic
+subalgebra, while the six do not. -/
 theorem paperLineHellySix_controls :
     (∀ i, IsAtom (paperLineHellySix i)) ∧
     (∀ i, jordanMul (diagAtom 2) (paperLineHellySix i) = 0) ∧
@@ -571,8 +572,8 @@ private theorem line_generated_structure {ι : Type*} [Fintype ι] (p : ι → A
   · change Module.finrank ℝ B.carrier = _
     rw [hB, finrank_span_eq_card hv, Fintype.card_option, Fintype.card_option]
 
-/-- Any five of the displayed dyads generate the direct sum of the reference
-atom and their line spin factor. The displayed table also covers all six. -/
+/-- Any five of the six dyads generate the direct sum of the reference
+atom and their line spin factor. The statement also covers all six. -/
 theorem paperLineHelly_generated_structure (I : Finset (Fin 6)) (hI : 2 ≤ I.card) :
     let p : I → Albert := fun i => paperLineHellySix i
     let q := diagAtom 2
@@ -728,7 +729,7 @@ private theorem quaternionicIsoWindow (B : NativeJordanSubalgebra)
     change (∑ i : Fin 3, (M.1 i i).re) = _
     rw [Fin.sum_univ_three]
 
-/-- A window is exactly a unital Jordan subalgebra isomorphic to `H₃(ℍ)`. -/
+/-- A quaternionic window is exactly a unital Jordan subalgebra isomorphic to `H₃(ℍ)`. -/
 theorem quaternionicContainment_iff_iso (S : Set Albert) :
     (∃ Q : QuaternionicWindow, S ⊆ Q.subalgebra.carrier) ↔
       (∃ B : NativeJordanSubalgebra, Nonempty (JordanSubalgebraIso (H3Subalgebra .H) B) ∧
@@ -760,7 +761,7 @@ theorem quaternionicHelly_six_iso (S : Set Albert) (hS : ∀ x ∈ S, IsAtom x)
     (quaternionicHelly_six S hS fun T hTS hTc =>
       (quaternionicContainment_iff_iso T).mpr (hlocal T hTS hTc))
 
-/-- Six-wise containment gives a dimension-six model from every Albert density. -/
+/-- Six-wise containment gives a model on `ℂ⁶` from every Albert density. -/
 theorem quaternionicHelly_projective {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i))
     (hlocal : ∀ I : Finset (Fin n), I.card ≤ 6 →
       ∃ Q : QuaternionicWindow, ∀ i ∈ I, p i ∈ Q.subalgebra.carrier)
@@ -820,7 +821,7 @@ theorem orthogonalAtom_branchState {ι : Type*} (p : ι → Albert) (q : Albert)
     · cases hw : w.any Prod.snd <;> simpa [nativeOutcome, hno, hw] using ih
     · simp [nativeOutcome, hyes, nativeBranchState_zero]
 
-/-- The displayed six tests have a model on `ℂ⁶` from `E₃₃`,
+/-- The six tests have a model on `ℂ⁶` from `E₃₃`,
 although they have no common quaternionic subalgebra. -/
 theorem paperLineHellySix_projective_nonconverse :
     (¬ (∃ Q : QuaternionicWindow, Set.range paperLineHellySix ⊆ Q.subalgebra.carrier)) ∧

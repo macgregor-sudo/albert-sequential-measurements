@@ -4,9 +4,9 @@ module
 public import CornerContractionDefects
 public import PrimitiveResidualOccurrences
 
-/-! Exact connector from the retained contraction defects to primitive leaves.
+/-! Writes the retained contraction defects exactly as primitive leaves.
 Native scalar-access equalities remain explicit; base insertion costs a letter.
-Chronological right-history identities do not assume positive preparation mass. -/
+Chronological right-history identities do not assume that the first yes has positive probability. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

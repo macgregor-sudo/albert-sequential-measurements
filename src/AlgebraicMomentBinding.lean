@@ -5,8 +5,8 @@ public import ProjectionPolynomialEvaluation
 public import ProjectiveWordProbabilities
 public import Mathlib.Tactic.Linarith
 
-/-! Every actual algebraic projective model yields admissible projection
-moments and exactly the same all-word probabilities. This is one-way soundness,
+/-! Every actual algebraic model yields admissible projection moments (the values of its state on
+products of the projections) and exactly the same all-word probabilities. This is one-way soundness,
 not a quotient/Hilbert realization of an arbitrary admissible moment family. -/
 @[expose] public section
 noncomputable section

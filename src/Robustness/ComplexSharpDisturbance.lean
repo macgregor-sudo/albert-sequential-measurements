@@ -32,7 +32,7 @@ theorem complex_signedTrace_jordan_decomposition (X : signedFiniteTrace b) :
 def complexBranch {I : Type*} (M : I → ComplexInstrument b) (q : Outcome I) :
     signedFiniteTrace b →ₗ[ℝ] signedFiniteTrace b := if q.2 then (M q.1).branchOne else (M q.1).branchZero
 
-/-- Core Proposition 6.21 on an arbitrary complex Hilbert space. -/
+/-- Proposition 6.21 of version 2 of the paper on an arbitrary complex Hilbert space. -/
 theorem complex_sharp_effects_disturb (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (M : Fin 4 → ComplexInstrument b) (P : Fin 4 → H →L[ℂ] H) (hP : ∀ i, IsStarProjection (P i))
     (hE : ∀ i X, (M i).massOne b X = signedTracePairing b (P i) X)
@@ -112,7 +112,7 @@ theorem complex_sharp_effects_disturb (p : Fin 4 → Albert) (hp : ∀ i, IsAtom
     linarith
 
 /-- The separation assumption for the disturbance bound follows uniformly from
-the native positive invariant and the published length-seven separation. -/
+the native positive invariant and the length-seven separation. -/
 theorem exists_complex_disturbance_margin (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) : ∃ δ : ℝ, 0 < δ ∧
     ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

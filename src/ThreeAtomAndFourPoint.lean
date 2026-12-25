@@ -33,7 +33,7 @@ import Mathlib.Tactic.FieldSimp
 
 Formalizes:
 - Overlap/orthogonality trichotomy, dyad extraction, strong `lemma_A_three`,
-  orthogonal complex-window projection `windowProj`, `complexRestrictionContract_holds`
+  orthogonal projection to a complex subalgebra `windowProj`, `complexRestrictionContract_holds`
   (`lem:A:restrict`), and `complexTripleContract_holds` (`prop:three`, unconditional for all
   triples including coincident and orthogonal atoms, single `σ` chosen before test families).
 - `lemma_A_normal` (`lem:A:normal`), `lemma_A_degenerate` (`lem:A:degenerate`),
@@ -41,6 +41,9 @@ Formalizes:
   `lemma_A_generate_three` & `lemma_A_generate_four` (`lem:A:generate`),
   full `thm_fourpoint` (i)–(iv), conditional `cor:fp:noideal`, and the explicit `ℂ^6`
   symplectic rank-2 model `fourPoint_zero_c6_representation` for `fourPointInvariant p = 0`.
+
+A complex window (`ComplexWindow`) is a complex subalgebra in the sense of the paper, and a
+quaternionic window (`QuaternionicWindow`) a quaternionic subalgebra.
 
 No `Mul`, `One`, `Star`, or `Norm` instance is installed on `Octonion` or `Albert`.
 -/
@@ -617,7 +620,8 @@ theorem lemma_A_three (p : Fin 3 → Albert) (hp : ∀ i, IsAtom (p i)) :
   refine ⟨g, hg_p0, ⟨ξ₀, ξ₁, c, hξ₀_nn, hξ₁_nn, hc_nn, hξ_sum, hξ_prod, hg_p1⟩,
     hw2_in, ⟨s, hs_nn, hw2_02⟩, hw2_01_imI, hw2_d0_zero⟩
 
-/-! ## Section 3: Complex-Window Orthogonal Projection (`windowProj`) & Restriction (`lem:A:restrict`, `prop:three`) -/
+/-! ## Section 3: Orthogonal Projection to a Complex Subalgebra (`windowProj`) & Restriction
+(`lem:A:restrict`, `prop:three`) -/
 
 def hermE (k : Fin 3) : Hermitian3 :=
   hermitian3Equiv.symm (fun i => if i = k then 1 else 0, 0)
@@ -2327,8 +2331,8 @@ private theorem octAuto_quat_preserves_snd_zero (e1 e2 : Octonion)
   rw [hsymm]
   rfl
 
-/-- The four-column normal form in the standard quaternionic window, with its
-nonnegative real entries and an ambient automorphism preserving the whole window. -/
+/-- The four-column normal form in the standard quaternionic subalgebra, with its
+nonnegative real entries and an automorphism of `Albert` preserving the whole subalgebra. -/
 theorem exists_quatAuto_to_sparseFourConfigOct (p : Fin 4 → Albert)
     (hp : ∀ i, IsAtom (p i))
     (hmem : ∀ i, p i ∈ standardQuaternionicWindow.subalgebra.carrier) :

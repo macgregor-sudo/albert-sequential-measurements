@@ -9,7 +9,7 @@ public import FixedSBinding
 public import Mathlib.Tactic.NormNum
 
 /-!
-# Unconditional Native Albert Zero-Homomorphism Endpoint
+# Every Jordan homomorphism from the Albert algebra to an associative algebra is zero
 
 Proves `AlbertSequential.albertJordanHom_eq_zero`: every real-linear Jordan
 homomorphism from `AlbertSequential.Albert` into an arbitrary possibly nonunital,

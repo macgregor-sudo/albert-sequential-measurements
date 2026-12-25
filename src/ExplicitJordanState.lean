@@ -2,7 +2,7 @@
 module
 public import GeneralEJAWordTransport
 
-/-! The literal (complex) trace and the same representing density through all words of core 4.9. -/
+/-! The literal (complex) trace and the same representing density through all words of Lemma 3.8. -/
 @[expose] public section
 noncomputable section
 open scoped ComplexOrder

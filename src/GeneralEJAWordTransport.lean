@@ -59,7 +59,7 @@ theorem canonicalTrace_quadraticRepresentation_pairing (a x y : E) :
   rw [hself, hself, hself]
 
 /-- The effect-side expectation equals the trace of the chronological state
-updates with the canonical primitive-normalized trace. -/
+updates with the trace that has value one on primitive idempotents. -/
 theorem canonicalTrace_sequentialBranchState (p : ι → E) (ρ : E) (w : Word ι) :
     P.canonicalTraceOfFormallyReal hfr (P.sequentialBranchState p ρ w) =
       P.canonicalPairingFunctional hfr ρ (P.sequentialWordEffect p w) := by
@@ -98,7 +98,7 @@ theorem map_sequentialWordEffect {ι : Type*} (p : ι → E) (w : Word ι) :
 
 include embedding in
 /-- An actual finite Hermitian embedding yields a projective representation
-of every idempotent menu for each positive normalized initial functional. -/
+of every finite family of idempotents for each positive normalized initial functional. -/
 theorem exists_projectiveRepresentation_of_embedding {n : ℕ}
     (p : Fin n → E) (hp : ∀ i, P.product (p i) (p i) = p i)
     (f : E →ₗ[ℝ] ℝ) (hf : ∀ x, 0 ≤ f (P.product x x)) (hunit : f P.unit = 1) :

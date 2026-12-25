@@ -5,7 +5,7 @@ public import FixedSCornerConditions
 
 /-! Normalized Clifford discriminants for the two actual fixed-S shapes.
 The normalized value 1/12 is explicitly distinct from the denominator-free
-base-A value 1/104976 (`fixedS_discriminant`). No state mass enters these normalizers. -/
+base-A value 1/104976 (`fixedS_discriminant`). No state enters these normalizers. -/
 @[expose] public section
 set_option autoImplicit false
 noncomputable section

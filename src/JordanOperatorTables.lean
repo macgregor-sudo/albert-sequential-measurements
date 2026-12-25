@@ -109,7 +109,7 @@ private theorem hilbert_effect_value {n : ℕ} (M : HilbertProjectiveData (Fin n
       cases b <;> simp [UnitalJordanProduct.sequentialOutcome, algebraicOutcome, hp, selfAdjointOperatorJordanProduct]
     rw [hout]
 
-/-- A complex finite-dimensional class-(I) table is a Jordan table through
+/-- The table of a finite-dimensional complex representation (class (I)) is a Jordan table through
 the actual self-adjoint operator Jordan algebra and the given state. -/
 theorem finiteComplexTables_subset_finiteJordan (n : ℕ) :
     finiteHilbertProjectiveTables.{u} ℂ n ⊆ finiteJordanTables.{u} n := by

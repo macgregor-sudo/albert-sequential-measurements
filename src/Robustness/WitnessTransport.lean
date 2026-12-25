@@ -5,8 +5,8 @@ public import RealWordFunctionals
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Tactic.Linarith
 
-/-! Uses the merged-word coefficient norm. The model
-and target witness signs are explicit assumptions; this is not a new no-go.
+/-! Uses the merged-word coefficient norm. The signs of the functional on the model and on the
+target are explicit assumptions.
 -/
 @[expose] public section
 noncomputable section

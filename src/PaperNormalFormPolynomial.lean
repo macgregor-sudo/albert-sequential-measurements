@@ -11,7 +11,7 @@ namespace AlbertSequential
 
 namespace NormalFormPolynomial
 
-/-- The Cayley–Dickson coordinates used in A.5, over a polynomial coefficient ring. -/
+/-- The Cayley–Dickson coordinates used in Lemma A.6, over a polynomial coefficient ring. -/
 abbrev Oct (R : Type*) [CommRing R] := Quaternion R × Quaternion R
 
 section Ring
@@ -169,7 +169,7 @@ def tracePolynomial : Coeffs :=
     (MvPolynomial.X 4) (MvPolynomial.X 5) (MvPolynomial.X 6)
     (coordX MvPolynomial.X) (coordY MvPolynomial.X)
 
-/-- The associator-norm polynomial with the printed rational prefactor. -/
+/-- The associator-norm polynomial with the rational prefactor `1/4`. -/
 def associatorPolynomial : Coeffs :=
   associatorSide (MvPolynomial.C (1 / 4 : ℚ)) (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2)
     (MvPolynomial.X 4) (MvPolynomial.X 5) (MvPolynomial.X 6)
@@ -212,7 +212,8 @@ theorem eval_associatorPolynomial (v : Fin 23 → ℝ) :
   rw [hquarter]
   exact associatorSide_real _ _ _ _ _ _ _ _
 
-/-- Lemma A.5 as an identity in the rational polynomial ring, without hypotheses on the variables. -/
+/-- Lemma A.6(c) as an identity in the rational polynomial ring, without hypotheses on the
+variables. -/
 theorem normalFormPolynomial_eq : tracePolynomial = associatorPolynomial := by
   apply MvPolynomial.map_injective (algebraMap ℚ ℝ) (FaithfulSMul.algebraMap_injective ℚ ℝ)
   apply MvPolynomial.funext

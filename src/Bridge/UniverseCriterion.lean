@@ -34,7 +34,7 @@ theorem exists_liftFiniteProjectiveRepresentation {n d : ℕ}
   rw [← wordOperator_map g,g.symm_apply_apply]
   rfl
 
-/-- Reindex the finite density witness into the universe of any proposed model. -/
+/-- Reindex a finite-dimensional complex model into the universe of any proposed model. -/
 theorem hasClassIModel_of_finite {n d : ℕ} (p : Fin n → Albert) (ρ : Albert)
     (M : ProjectiveRepresentation n ℂ (EuclideanSpace ℂ (Fin d)))
     (hm : ∀ w, M.probability w = wordProbability p ρ w) : HasClassIModel.{v} p ρ := by

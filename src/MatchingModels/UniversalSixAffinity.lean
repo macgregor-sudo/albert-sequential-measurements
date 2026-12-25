@@ -24,10 +24,10 @@ import Mathlib.Tactic.Ring
 # Universal Six-Step Affinity in Double-Pair Traces (`app:cert:universalsix`)
 
 Formalizes the algebraic core of `prop:cer:universalsix` (`app:cert:universalsix`,
-paragraphs "Traces with one occurrence of an atom" and "Expansion and counting"):
+paragraphs "Traces of Jordan monomials" and "Expansion and counting"):
 for any four Albert atoms `p` with `0 < fourPointInvariant p` and any two atom
 quadruples `pPlus, pMinus : Fin 4 → Albert` sharing all pairwise overlaps and
-triple triangles with `p` and satisfying the `lam`-affine double-pair relation
+shape invariants with `p` and satisfying the `lam`-affine double-pair relation
 `t_r(p) = lam * t_r(pPlus) + (1 - lam) * t_r(pMinus)` (`r = 1, 2, 3`),
 every sequential word probability from `(1 / 3 : ℝ) • albertUnit` of length at
 most six satisfies the same `lam`-affine relation.
@@ -1975,7 +1975,7 @@ private theorem prod_affine_of_weight_le_five
 /--
 `app:cert:universalsix`: for any four atoms `p : Fin 4 → Albert` with `0 < fourPointInvariant p`
 and any two atom quadruples `pPlus, pMinus : Fin 4 → Albert` sharing all pairwise overlaps and
-triple triangles with `p` and satisfying `t_r(p) = lam * t_r(pPlus) + (1 - lam) * t_r(pMinus)`
+shape invariants with `p` and satisfying `t_r(p) = lam * t_r(pPlus) + (1 - lam) * t_r(pMinus)`
 (`r = 1, 2, 3`), every sequential word probability from `(1 / 3 : ℝ) • albertUnit` of length
 at most `6` is given by the exact same `lam`-affine combination.
 -/

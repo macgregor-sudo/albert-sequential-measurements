@@ -2,7 +2,7 @@
 module
 public import ThirteenTracesAndAform
 
-/-! Coefficient support of the expanded thirteen-trace invariant, core Appendix A. -/
+/-! Coefficient support of the expanded four-point invariant (version 2, Appendix A.9). -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

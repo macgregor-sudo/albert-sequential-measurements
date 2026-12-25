@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 
 /-! The positive-map cross-term estimate in an arbitrary real normed trace
 space. Hahn–Banach replaces spectral support projections of the cross term.
-Actual R/C/H self-adjoint trace-class bindings remain separate obligations.
+Real, complex and quaternionic trace-class operators are not treated here.
 -/
 @[expose] public section
 noncomputable section

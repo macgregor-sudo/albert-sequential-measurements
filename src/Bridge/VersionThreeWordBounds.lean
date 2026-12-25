@@ -12,7 +12,8 @@ namespace AlbertChallenge.Bridge
 
 universe v
 
-/-- A uniform positive probability gap on a word through seven presses beginning with A-yes. -/
+/-- A positive margin, the same for every representation, on some word of length at most seven that
+begins with "yes" on test `0`. -/
 theorem positive_seven_step_margin_bridge (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     ∃ δ : ℝ, 0 < δ ∧
@@ -44,7 +45,8 @@ theorem positive_seven_step_margin_bridge (p : Fin 4 → Albert) (hp : ∀ i, Is
     obtain ⟨w, hw, hgap⟩ := hQuaternionic H S M
     exact ⟨w, word_mem w hw, by rwa [maximallyMixed_toT, wordProbability_toT] at hgap⟩
 
-/-- Seven presses separate from every Albert state, while six can match the maximally mixed state. -/
+/-- Seven presses separate from every Albert state, for four atoms with positive invariant, on words
+whose first outcome is "yes", while six can match the maximally mixed state. -/
 theorem seven_steps_every_state_bridge (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     (∀ ρ, IsDensity ρ →

@@ -4,7 +4,8 @@ module
 public import PartnerVarianceTraceBinding
 public import ScheduleMatchingSectorMatrices
 
-/-! The variance on the two literal six-dimensional complex sector realizations. -/
+/-! The variance on the two literal six-dimensional complex realizations of the two quaternionic
+partners. -/
 @[expose] public section
 noncomputable section
 
@@ -49,8 +50,8 @@ theorem horizonMVarianceModel_matches (s : Bool) :
     (wordOperator (horizonSectorMatrix (Real.sqrt 2) (horizonMSectorParameter s)) w)).re = _
   exact horizonSectorMatrix_probability (Real.sqrt 2) (horizonMSectorParameter s) w
 
-/-- The norm square of the printed alternating vector on each actual sector's
-conditioned walk space. -/
+/-- The norm square of the alternating vector of version 2 of the paper in the conditioned walk
+space of each of the two. -/
 theorem horizonMVarianceModel_printedPhi (s : Bool) :
     ∃ h : 0 < (horizonMVarianceModel s).probability [(0, true)],
       let W := WalkForm.ofAlgebraic (horizonMVarianceModel s) h

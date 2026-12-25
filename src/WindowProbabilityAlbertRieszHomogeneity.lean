@@ -175,7 +175,7 @@ theorem eq_albertRankOneRiesz_of_laplace (μ : Measure Albert)
     change (∫ X, exp (t * L X) ∂traceTilt μ) = ∫ X, exp (t * L X) ∂traceTilt albertRankOneRiesz
     rw [h₁ t ht, h₂ t ht]
 
-/-- Positive scalar dilation has the exact homogeneous mass exponent twelve. -/
+/-- Positive scalar dilation has the exact homogeneity exponent twelve. -/
 theorem albertRankOneRiesz_smul_map {r : ℝ} (hr : 0 < r) :
     ENNReal.ofReal (r ^ 12) • (albertRankOneRiesz.map (fun X => r • X)) = albertRankOneRiesz := by
   apply eq_albertRankOneRiesz_of_laplace

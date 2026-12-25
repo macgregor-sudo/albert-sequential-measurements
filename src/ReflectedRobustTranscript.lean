@@ -13,17 +13,17 @@ namespace AlbertSequential.FiveTest
 
 open LengthSeven LengthSeven.LemmaA LengthSeven.Robust
 
-/-- The six overlaps, four triangles and three middle-letter traces in the
-companion paper's reflected quadruple. -/
+/-- The six overlaps, four shape invariants and three middle-letter traces in the
+reflected quadruple of the companion paper of version 2. -/
 def reflectedTraceTable : TraceTable :=
   ⟨1/2, 5/18, 5/18, 5/18, 5/18, 1/2, 5/36, 5/36, 5/36, 5/36, 41/648, 5/72, 5/72⟩
 
-/-- Budget after absorbing a leading yes on (A) into the anchor. -/
+/-- Check that the cost is at most ten after a leading yes on `A` is dropped. -/
 def reflectedSupportCheck (w : Word Letter) : Bool :=
   decide (budgetCost (dropYesA w) ≤ 10)
 
-/-- Check every table term, each residual's exact native constant, and all its
-penalty words before merging occurrences. -/
+/-- Check every table term, each residual's exact native constant, and all its AM–GM words before
+merging occurrences. -/
 def reflectedEntryCheck (e : Entry) : Bool :=
   e.ok &&
   e.tabs.all (fun m => (fvalQ reflectedTraceTable m.2).isSome && reflectedSupportCheck m.2.toWord) &&
@@ -35,7 +35,8 @@ def reflectedEntryCheck (e : Entry) : Bool :=
   decide (l1 (e.tabs.map fun m => (m.1,m.2.toWord)) ≤ (17/2 : ℚ)) &&
   decide ((e.defs.map fun d => |d.y|).sum ≤ (97/2 : ℚ))
 
-/-- Unmerged absolute defect weight of the assembled Gram expression. -/
+/-- Sum of the absolute coefficients of the residuals, before merging, in the assembled Gram
+expression. -/
 def reflectedDefectWeight (pairs : List (ℚ × Entry)) : ℚ :=
   (pairs.map fun p => (p.2.defs.map fun d => |p.1 * d.y|).sum).sum
 

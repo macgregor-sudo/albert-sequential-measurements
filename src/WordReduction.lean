@@ -3,8 +3,9 @@ module
 
 public import Mathlib.Data.List.GetD
 
-/-! Chronological word reduction by old letters, identity and impossible
-outcomes. Zero states are retained without conditioning or cancellation. -/
+/-! Chronological word reduction. Each letter of a word is translated to a letter of another
+alphabet, skipped, or marked impossible, in which case the result is zero. Zero
+states are retained without conditioning or cancellation. -/
 @[expose] public section
 namespace AlbertSequential.WordReduction
 

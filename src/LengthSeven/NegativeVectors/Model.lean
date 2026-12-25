@@ -5,17 +5,17 @@ public import LengthSeven.NegativeVectors.Algebra
 public import Mathlib.Tactic.Abel
 
 /-!
-# Lemma B, part 2: the form `𝒬` on four frames, the operators `P_x`, path vectors
+# Lemma B (lem:cer:negative), part 2: the form `𝒬` on `𝒞⁴`, the operators `P_x`, history vectors
 
-Paper: core `sec:cer`, "The form on four frames". `𝒱 = 𝒞⁴` with letters
+Paper: version 2, `sec:cer`, "The form on four frames". `𝒱 = 𝒞⁴` with letters
 `A = 0, B = 1, C = 2, D = 3`;
 `𝒬(F, F') = Σ_{x,y} ⟨F_x, T_xy F'_y⟩_𝒞` with `T_AA = T_Ax = T_xA = 1`, `T_xx = m_x`,
 `T_BC = ĥ_1ς, T_CB = ςĥ_1^*, T_CD = ĥ_2ς, T_DC = ςĥ_2^*, T_DB = ĥ_3ς, T_BD = ςĥ_3^*`;
 `(P_x F)_x = m_x⁻¹ Σ_y T_xy F_y`, other components zero; `ξ = (1;0;0;0)`;
 `û(w) = P_{w_k} ⋯ P_{w_1} ξ` for a word `w = (w_1, …, w_k)` in chronological order.
 Proved here: `T_yx = T_xy^*`, symmetry of `𝒬`, `P_x² = P_x`, `𝒬`-self-adjointness of `P_x`,
-`P_A ξ = ξ`, and `û(w) = (∏ m_{w_i})⁻¹ • ũ(w)` where the unnormalised `ũ(w)` has the single
-frame component `T_{w_k w_{k-1}} ⋯ T_{w_1 A} 1` at the last letter.
+`P_A ξ = ξ`, and `û(w) = (∏ m_{w_i})⁻¹ • ũ(w)` where the unnormalized `ũ(w)` has the single
+component `T_{w_k w_{k-1}} ⋯ T_{w_1 A} 1` at the last letter.
 -/
 
 @[expose] public section
@@ -117,7 +117,7 @@ def Ql : V K →ₗ[K] V K →ₗ[K] K :=
 /-- The operators `P_x`. -/
 def P (x : Fin 4) (F : V K) : V K := Pi.single x ((mOf p x)⁻¹ • src p F x)
 
-/-- Unnormalised `P̃_x F = m_x P_x F`. -/
+/-- Unnormalized `P̃_x F = m_x P_x F`. -/
 def Pt (x : Fin 4) (F : V K) : V K := Pi.single x (src p F x)
 
 /-- `ξ = (1; 0; 0; 0)`. -/
@@ -160,10 +160,10 @@ theorem P_selfadj (x : Fin 4) (F F' : V K) : Q p (P p x F) F' = Q p F (P p x F')
   refine Finset.sum_congr rfl fun z _ => ?_
   rw [T_adj]
 
-/-- Path vectors `û(w) = P_{w_k} ⋯ P_{w_1} ξ`, the word `w` in chronological order. -/
+/-- History vectors `û(w) = P_{w_k} ⋯ P_{w_1} ξ`, the word `w` in chronological order. -/
 def uhat (w : List (Fin 4)) : V K := w.foldl (fun F x => P p x F) xi
 
-/-- Unnormalised path vectors `ũ(w) = P̃_{w_k} ⋯ P̃_{w_1} ξ`. -/
+/-- Unnormalized history vectors `ũ(w) = P̃_{w_k} ⋯ P̃_{w_1} ξ`. -/
 def utilde (w : List (Fin 4)) : V K := w.foldl (fun F x => Pt p x F) xi
 
 /-- Last letter and amplitude `T_{w_k w_{k-1}} ⋯ T_{w_1 A} 1` of a word. -/
@@ -183,7 +183,7 @@ theorem foldl_Pt_single (w : List (Fin 4)) (y : Fin 4) (v : C8 K) :
   | nil => rfl
   | cons x w ih => simp only [List.foldl, Pt_single, ampAux] at ih ⊢; exact ih x _
 
-/-- `ũ(w)` has the single component `amp w` at the frame `frameOf w` (its last letter). -/
+/-- `ũ(w)` has the single component `amp w`, at the letter `frameOf w` (its last letter). -/
 theorem utilde_eq (w : List (Fin 4)) : utilde p w = Pi.single (frameOf p w) (amp p w) :=
   foldl_Pt_single p w 0 one8
 

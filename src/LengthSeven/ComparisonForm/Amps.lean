@@ -4,12 +4,13 @@ module
 
 public import LengthSeven.NegativeVectors.Conclusion
 
-/-! # Table-model identity, part 1: the 28 amplitudes as explicit coordinate vectors
+/-! # Comparison-form identity (lem:cer:tablemodel), part 1: the 28 amplitudes in coordinates
 
-For each of the 28 words `w` of eq:cer:W28 (time order), `amp p w` (Lemma B's
-`T_{w_k w_{k-1}} ⋯ T_{w_1 A} 1`) is an explicit vector of polynomials in the 13 gauge
-parameters, over any field.  Also: the model value of two path vectors in terms of their
-amplitudes (`Q_uhat`), and `paramsN`, Lemma B's `Traces.toParams` with `m_x` a free variable. -/
+For each of the 28 words `w` of eq:cer:W28 (time order), `amp p w` (in Lemma B, lem:cer:negative,
+the vector `T_{w_k w_{k-1}} ⋯ T_{w_1 A} 1`) is an explicit vector of polynomials in the 13
+parameters of the comparison form, over any field.  Also: the value of the form on two history
+vectors in terms of their amplitudes (`Q_uhat`), and `paramsN`, which is `Traces.toParams` with
+`m_x` a free variable. -/
 
 @[expose] public section
 
@@ -42,7 +43,7 @@ theorem toParams_eq (τd : Traces) :
     τd.toParams = paramsN τd.oAB⁻¹ τd.oAC⁻¹ τd.oAD⁻¹ τd.oBC τd.oBD τd.oCD τd.RABC τd.RABD
       τd.RACD τd.RBCD τd.ω1 τd.ω2 τd.ω3 := rfl
 
-/-- The form on two single-frame vectors. -/
+/-- The form on two vectors with one component each. -/
 theorem Q_single (p : Params K) (f f' : Fin 4) (a b : C8 K) :
     Q p (Pi.single f a) (Pi.single f' b) = W p a (T p f f' b) := by
   have hW0 : ∀ v : C8 K, W p 0 v = 0 := fun v => by simp [W]
@@ -58,14 +59,14 @@ theorem Q_single (p : Params K) (f f' : Fin 4) (a b : C8 K) :
     exact Finset.sum_eq_zero fun y _ => hW0 _
   · simp
 
-/-- The model value of two path vectors `û(w), û(w')` through their amplitudes. -/
+/-- The value of the form on two history vectors `û(w), û(w')` through their amplitudes. -/
 theorem Q_uhat (p : Params K) (w w' : List (Fin 4)) :
     Q p (uhat p w) (uhat p w') = ((w.map (mOf p)).prod)⁻¹ * ((w'.map (mOf p)).prod)⁻¹ *
       W p (amp p w) (T p (frameOf p w) (frameOf p w') (amp p w')) := by
   rw [uhat_eq, uhat_eq, Q_smul_left, Q_smul_right, utilde_eq, utilde_eq, Q_single]
   ring
 
-/-- Amplitude of `word28 0 = []` (frame A). -/
+/-- Amplitude of `word28 0 = []` (component A). -/
 def ampV0 (p : Params K) : C8 K :=
   ![1,
     0,
@@ -81,7 +82,7 @@ theorem amp0 (p : Params K) : amp p [] = ampV0 p := by
 
 theorem frame0 (p : Params K) : frameOf p [] = 0 := rfl
 
-/-- Amplitude of `word28 1 = [2, 1, 0]` (frame A). -/
+/-- Amplitude of `word28 1 = [2, 1, 0]` (component A). -/
 def ampV1 (p : Params K) : C8 K :=
   ![p.c1,
     1,
@@ -97,7 +98,7 @@ theorem amp1 (p : Params K) : amp p [2, 1, 0] = ampV1 p := by
 
 theorem frame1 (p : Params K) : frameOf p [2, 1, 0] = 0 := rfl
 
-/-- Amplitude of `word28 2 = [3, 2, 0]` (frame A). -/
+/-- Amplitude of `word28 2 = [3, 2, 0]` (component A). -/
 def ampV2 (p : Params K) : C8 K :=
   ![p.c2,
     0,
@@ -113,7 +114,7 @@ theorem amp2 (p : Params K) : amp p [3, 2, 0] = ampV2 p := by
 
 theorem frame2 (p : Params K) : frameOf p [3, 2, 0] = 0 := rfl
 
-/-- Amplitude of `word28 3 = [1, 3, 0]` (frame A). -/
+/-- Amplitude of `word28 3 = [1, 3, 0]` (component A). -/
 def ampV3 (p : Params K) : C8 K :=
   ![p.c3,
     0,
@@ -129,7 +130,7 @@ theorem amp3 (p : Params K) : amp p [1, 3, 0] = ampV3 p := by
 
 theorem frame3 (p : Params K) : frameOf p [1, 3, 0] = 0 := rfl
 
-/-- Amplitude of `word28 4 = [3, 2, 1, 0]` (frame A). -/
+/-- Amplitude of `word28 4 = [3, 2, 1, 0]` (component A). -/
 def ampV4 (p : Params K) : C8 K :=
   ![p.c1 * p.c2 - p.M12,
     p.c2,
@@ -145,7 +146,7 @@ theorem amp4 (p : Params K) : amp p [3, 2, 1, 0] = ampV4 p := by
 
 theorem frame4 (p : Params K) : frameOf p [3, 2, 1, 0] = 0 := rfl
 
-/-- Amplitude of `word28 5 = [2, 3, 1, 0]` (frame A). -/
+/-- Amplitude of `word28 5 = [2, 3, 1, 0]` (component A). -/
 def ampV5 (p : Params K) : C8 K :=
   ![p.c2 * p.c3 - p.M23,
     0,
@@ -161,7 +162,7 @@ theorem amp5 (p : Params K) : amp p [2, 3, 1, 0] = ampV5 p := by
 
 theorem frame5 (p : Params K) : frameOf p [2, 3, 1, 0] = 0 := rfl
 
-/-- Amplitude of `word28 6 = [3, 1, 2, 0]` (frame A). -/
+/-- Amplitude of `word28 6 = [3, 1, 2, 0]` (component A). -/
 def ampV6 (p : Params K) : C8 K :=
   ![p.c1 * p.c3 - p.M13,
     -p.c3,
@@ -177,7 +178,7 @@ theorem amp6 (p : Params K) : amp p [3, 1, 2, 0] = ampV6 p := by
 
 theorem frame6 (p : Params K) : frameOf p [3, 1, 2, 0] = 0 := rfl
 
-/-- Amplitude of `word28 7 = [1]` (frame B). -/
+/-- Amplitude of `word28 7 = [1]` (component B). -/
 def ampV7 (p : Params K) : C8 K :=
   ![1,
     0,
@@ -193,7 +194,7 @@ theorem amp7 (p : Params K) : amp p [1] = ampV7 p := by
 
 theorem frame7 (p : Params K) : frameOf p [1] = 1 := rfl
 
-/-- Amplitude of `word28 8 = [2, 1]` (frame B). -/
+/-- Amplitude of `word28 8 = [2, 1]` (component B). -/
 def ampV8 (p : Params K) : C8 K :=
   ![p.c1,
     1,
@@ -209,7 +210,7 @@ theorem amp8 (p : Params K) : amp p [2, 1] = ampV8 p := by
 
 theorem frame8 (p : Params K) : frameOf p [2, 1] = 1 := rfl
 
-/-- Amplitude of `word28 9 = [3, 1]` (frame B). -/
+/-- Amplitude of `word28 9 = [3, 1]` (component B). -/
 def ampV9 (p : Params K) : C8 K :=
   ![p.c3,
     0,
@@ -225,7 +226,7 @@ theorem amp9 (p : Params K) : amp p [3, 1] = ampV9 p := by
 
 theorem frame9 (p : Params K) : frameOf p [3, 1] = 1 := rfl
 
-/-- Amplitude of `word28 10 = [2, 3, 0, 1]` (frame B). -/
+/-- Amplitude of `word28 10 = [2, 3, 0, 1]` (component B). -/
 def ampV10 (p : Params K) : C8 K :=
   ![p.c2,
     0,
@@ -241,7 +242,7 @@ theorem amp10 (p : Params K) : amp p [2, 3, 0, 1] = ampV10 p := by
 
 theorem frame10 (p : Params K) : frameOf p [2, 3, 0, 1] = 1 := rfl
 
-/-- Amplitude of `word28 11 = [3, 2, 1]` (frame B). -/
+/-- Amplitude of `word28 11 = [3, 2, 1]` (component B). -/
 def ampV11 (p : Params K) : C8 K :=
   ![p.c1 * p.c2 - p.M12,
     p.c2,
@@ -257,7 +258,7 @@ theorem amp11 (p : Params K) : amp p [3, 2, 1] = ampV11 p := by
 
 theorem frame11 (p : Params K) : frameOf p [3, 2, 1] = 1 := rfl
 
-/-- Amplitude of `word28 12 = [2, 3, 1]` (frame B). -/
+/-- Amplitude of `word28 12 = [2, 3, 1]` (component B). -/
 def ampV12 (p : Params K) : C8 K :=
   ![p.c2 * p.c3 - p.M23,
     0,
@@ -273,7 +274,7 @@ theorem amp12 (p : Params K) : amp p [2, 3, 1] = ampV12 p := by
 
 theorem frame12 (p : Params K) : frameOf p [2, 3, 1] = 1 := rfl
 
-/-- Amplitude of `word28 13 = [1, 3, 2, 1]` (frame B). -/
+/-- Amplitude of `word28 13 = [1, 3, 2, 1]` (component B). -/
 def ampV13 (p : Params K) : C8 K :=
   ![p.c1 * p.c2 * p.c3 - p.c1 * p.M23 - p.c2 * p.M13 - p.c3 * p.M12 + p.b,
     p.c2 * p.c3 - p.M23,
@@ -289,7 +290,7 @@ theorem amp13 (p : Params K) : amp p [1, 3, 2, 1] = ampV13 p := by
 
 theorem frame13 (p : Params K) : frameOf p [1, 3, 2, 1] = 1 := rfl
 
-/-- Amplitude of `word28 14 = [2]` (frame C). -/
+/-- Amplitude of `word28 14 = [2]` (component C). -/
 def ampV14 (p : Params K) : C8 K :=
   ![1,
     0,
@@ -305,7 +306,7 @@ theorem amp14 (p : Params K) : amp p [2] = ampV14 p := by
 
 theorem frame14 (p : Params K) : frameOf p [2] = 2 := rfl
 
-/-- Amplitude of `word28 15 = [3, 2]` (frame C). -/
+/-- Amplitude of `word28 15 = [3, 2]` (component C). -/
 def ampV15 (p : Params K) : C8 K :=
   ![p.c2,
     0,
@@ -321,7 +322,7 @@ theorem amp15 (p : Params K) : amp p [3, 2] = ampV15 p := by
 
 theorem frame15 (p : Params K) : frameOf p [3, 2] = 2 := rfl
 
-/-- Amplitude of `word28 16 = [1, 2]` (frame C). -/
+/-- Amplitude of `word28 16 = [1, 2]` (component C). -/
 def ampV16 (p : Params K) : C8 K :=
   ![p.c1,
     -1,
@@ -337,7 +338,7 @@ theorem amp16 (p : Params K) : amp p [1, 2] = ampV16 p := by
 
 theorem frame16 (p : Params K) : frameOf p [1, 2] = 2 := rfl
 
-/-- Amplitude of `word28 17 = [3, 1, 0, 2]` (frame C). -/
+/-- Amplitude of `word28 17 = [3, 1, 0, 2]` (component C). -/
 def ampV17 (p : Params K) : C8 K :=
   ![p.c3,
     0,
@@ -353,7 +354,7 @@ theorem amp17 (p : Params K) : amp p [3, 1, 0, 2] = ampV17 p := by
 
 theorem frame17 (p : Params K) : frameOf p [3, 1, 0, 2] = 2 := rfl
 
-/-- Amplitude of `word28 18 = [1, 3, 2]` (frame C). -/
+/-- Amplitude of `word28 18 = [1, 3, 2]` (component C). -/
 def ampV18 (p : Params K) : C8 K :=
   ![p.c2 * p.c3 - p.M23,
     0,
@@ -369,7 +370,7 @@ theorem amp18 (p : Params K) : amp p [1, 3, 2] = ampV18 p := by
 
 theorem frame18 (p : Params K) : frameOf p [1, 3, 2] = 2 := rfl
 
-/-- Amplitude of `word28 19 = [3, 1, 2]` (frame C). -/
+/-- Amplitude of `word28 19 = [3, 1, 2]` (component C). -/
 def ampV19 (p : Params K) : C8 K :=
   ![p.c1 * p.c3 - p.M13,
     -p.c3,
@@ -385,7 +386,7 @@ theorem amp19 (p : Params K) : amp p [3, 1, 2] = ampV19 p := by
 
 theorem frame19 (p : Params K) : frameOf p [3, 1, 2] = 2 := rfl
 
-/-- Amplitude of `word28 20 = [2, 1, 3, 2]` (frame C). -/
+/-- Amplitude of `word28 20 = [2, 1, 3, 2]` (component C). -/
 def ampV20 (p : Params K) : C8 K :=
   ![p.c1 * p.c2 * p.c3 - p.c1 * p.M23 - p.c2 * p.M13 - p.c3 * p.M12 + p.b,
     p.c2 * p.c3 - p.M23,
@@ -401,7 +402,7 @@ theorem amp20 (p : Params K) : amp p [2, 1, 3, 2] = ampV20 p := by
 
 theorem frame20 (p : Params K) : frameOf p [2, 1, 3, 2] = 2 := rfl
 
-/-- Amplitude of `word28 21 = [3]` (frame D). -/
+/-- Amplitude of `word28 21 = [3]` (component D). -/
 def ampV21 (p : Params K) : C8 K :=
   ![1,
     0,
@@ -417,7 +418,7 @@ theorem amp21 (p : Params K) : amp p [3] = ampV21 p := by
 
 theorem frame21 (p : Params K) : frameOf p [3] = 3 := rfl
 
-/-- Amplitude of `word28 22 = [1, 3]` (frame D). -/
+/-- Amplitude of `word28 22 = [1, 3]` (component D). -/
 def ampV22 (p : Params K) : C8 K :=
   ![p.c3,
     0,
@@ -433,7 +434,7 @@ theorem amp22 (p : Params K) : amp p [1, 3] = ampV22 p := by
 
 theorem frame22 (p : Params K) : frameOf p [1, 3] = 3 := rfl
 
-/-- Amplitude of `word28 23 = [2, 3]` (frame D). -/
+/-- Amplitude of `word28 23 = [2, 3]` (component D). -/
 def ampV23 (p : Params K) : C8 K :=
   ![p.c2,
     0,
@@ -449,7 +450,7 @@ theorem amp23 (p : Params K) : amp p [2, 3] = ampV23 p := by
 
 theorem frame23 (p : Params K) : frameOf p [2, 3] = 3 := rfl
 
-/-- Amplitude of `word28 24 = [1, 2, 0, 3]` (frame D). -/
+/-- Amplitude of `word28 24 = [1, 2, 0, 3]` (component D). -/
 def ampV24 (p : Params K) : C8 K :=
   ![p.c1,
     -1,
@@ -465,7 +466,7 @@ theorem amp24 (p : Params K) : amp p [1, 2, 0, 3] = ampV24 p := by
 
 theorem frame24 (p : Params K) : frameOf p [1, 2, 0, 3] = 3 := rfl
 
-/-- Amplitude of `word28 25 = [2, 1, 3]` (frame D). -/
+/-- Amplitude of `word28 25 = [2, 1, 3]` (component D). -/
 def ampV25 (p : Params K) : C8 K :=
   ![p.c1 * p.c3 - p.M13,
     p.c3,
@@ -481,7 +482,7 @@ theorem amp25 (p : Params K) : amp p [2, 1, 3] = ampV25 p := by
 
 theorem frame25 (p : Params K) : frameOf p [2, 1, 3] = 3 := rfl
 
-/-- Amplitude of `word28 26 = [1, 2, 3]` (frame D). -/
+/-- Amplitude of `word28 26 = [1, 2, 3]` (component D). -/
 def ampV26 (p : Params K) : C8 K :=
   ![p.c1 * p.c2 - p.M12,
     -p.c2,
@@ -497,7 +498,7 @@ theorem amp26 (p : Params K) : amp p [1, 2, 3] = ampV26 p := by
 
 theorem frame26 (p : Params K) : frameOf p [1, 2, 3] = 3 := rfl
 
-/-- Amplitude of `word28 27 = [3, 2, 1, 3]` (frame D). -/
+/-- Amplitude of `word28 27 = [3, 2, 1, 3]` (component D). -/
 def ampV27 (p : Params K) : C8 K :=
   ![p.c1 * p.c2 * p.c3 - p.c1 * p.M23 - p.c2 * p.M13 - p.c3 * p.M12 + p.b,
     p.c2 * p.c3 + p.M23,

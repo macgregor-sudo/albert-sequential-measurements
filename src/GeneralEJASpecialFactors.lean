@@ -27,7 +27,7 @@ def SimpleFactorsAlbertOrHermitian
     ∃ d, Nonempty (FaithfulHermitianJordanEmbedding (P.orthogonalIdealProduct hinner I hI.1) d)
 
 /-- Given the simple-factor classification, zero Albert weights imply that
-every idempotent menu is represented by one finite complex projective model. -/
+every finite family of idempotents is represented by one finite complex projective model. -/
 theorem exists_projectiveRepresentation_of_zeroAlbertWeights_of_classifiedFactors {n : ℕ}
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z))
     (hclass : P.SimpleFactorsAlbertOrHermitian hinner)
@@ -96,7 +96,7 @@ theorem exists_projectiveRepresentation_of_zeroAlbertWeights_of_classifiedFactor
   refine ⟨d, M, hM, fun w => ?_⟩
   rw [hword, ← P.map_sequentialWordEffect Q π hπunit hπprod p w, hrestore]
 
-/-- Core Theorem 4.11(a) on the actual generated algebra, conditional solely
+/-- Theorem 4.11(a) of version 2 on the actual generated algebra, conditional solely
 on the simple-factor classification premise. -/
 theorem exists_projectiveRepresentation_of_zeroAlbertWeights_in_generatedMenu_of_classifiedFactors {n : ℕ}
     (p : Fin n → E) (hp : ∀ i, P.product (p i) (p i) = p i)

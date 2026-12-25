@@ -8,14 +8,15 @@ public import UnitalJordanProduct
 
 /-! # Jordan polynomials and their two evaluations (companion `app:cert:h5`, "Two evaluations")
 
-The paper's `𝒫` is the free unital Jordan algebra on four letters.  Every statement of companion `app:cert:h5`
+In this file "the paper" is the companion paper of version 2.  Its `𝒫` is the free unital Jordan
+algebra on four variables.  Every statement of its appendix `app:cert:h5`
 about `𝒫` is of the form "for all `F` (of bounded degree) with `σ̂(F) = 0`, `ν̂(F) = 0`", and both
 `σ̂` and `ν̂` are unital Jordan homomorphisms.  They factor through any presentation of `𝒫` by
-Jordan expressions, so this file works with the *syntax* `JPoly X` of Jordan expressions (unit, letters,
-sums, real multiples, products) and evaluate it in any unital commutative bilinear product
-(`JTarget`).  No quotient by the Jordan identity is needed for these statements: a polynomial of
-degree at most `d` is represented by an expression of syntactic degree at most `d`, and both
-evaluations respect every Jordan relation because their targets are Jordan algebras.
+Jordan expressions, so this file works with the *syntax* `JPoly X` of Jordan expressions (unit,
+variables, sums, real multiples, products) and evaluate it in any unital commutative bilinear
+product (`JTarget`).  No quotient by the Jordan identity is needed for these statements: a
+polynomial of degree at most `d` is represented by an expression of syntactic degree at most `d`,
+and both evaluations respect every Jordan relation because their targets are Jordan algebras.
 
 Degree conventions: `deg` is the syntactic total degree (sum over products, maximum over sums);
 `LinearIn j F` is the syntactic form of "degree one in `x_j`" (every monomial has exactly one
@@ -32,7 +33,7 @@ namespace AlbertSequential.HorizonFive
 
 open AlbertSequential AlbertSequential.NativeAnalysis
 
-/-- Jordan expressions on letters `X`. -/
+/-- Jordan expressions in the variables `X`. -/
 inductive JPoly (X : Type) : Type where
   | one : JPoly X
   | var : X → JPoly X

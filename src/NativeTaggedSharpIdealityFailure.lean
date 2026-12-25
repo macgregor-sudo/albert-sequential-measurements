@@ -6,7 +6,8 @@ public import NativeSupportedInstrumentSimulation
 public import RealSupportedSharpDilation
 public import ComplexWindowDeterminantAndMax
 
-/-! Certainty-face disturbance in the actual tagged Albert simulator. -/
+/-! Certainty-face disturbance in the actual tagged completely positive
+realization of the Albert word probabilities. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +15,7 @@ open scoped Matrix ComplexOrder
 
 namespace AlbertSequential.NativeAnalysis
 
-/-- The rank-one density on one of the original scalar rails. -/
+/-- The rank-one density on one of the original one-dimensional blocks. -/
 def nativeTaggedScalarRail {S : Type*} [Fintype S] [DecidableEq S] {n : ℕ} (i : S) :
     Matrix (Sigma (nativeTaggedBlock (S := S) (n := n)))
       (Sigma (nativeTaggedBlock (S := S) (n := n))) ℝ :=
@@ -211,7 +212,7 @@ private theorem exists_real_supported_literalDilation {d : ℕ} {I : Type*}
   · rw [(hB x a).2]
     exact normalizedKrausOutput_supported _ _ (r.outcome_supported hsup x a)
 
-/-- A scalar rail of the general complex model. None denotes the initial ray
+/-- A one-dimensional block of the general complex model. None denotes the initial ray
 and some j denotes the reset ray of test j. -/
 def nativeGeneralScalarRail {n : ℕ} (i : Option (Fin n)) : ComplexMatrix (17*n+1) :=
   let e := Fintype.equivFinOfCardEq (show Fintype.card
@@ -221,7 +222,7 @@ def nativeGeneralScalarRail {n : ℕ} (i : Option (Fin n)) : ComplexMatrix (17*n
       omega)
   complexTaggedScalarRail e i
 
-/-- The displayed pure state in the yes face over the initial scalar rail. -/
+/-- The displayed pure state in the yes face over the initial one-dimensional block. -/
 def nativeGeneralCertainInitState (n : ℕ) (a : ℝ) : ComplexMatrix ((17*n+1)+(17*n+1)) :=
   let X := nativeGeneralScalarRail (none : Option (Fin n))
   let V := (Matrix.fromRows (Real.sqrt a • X) (Real.sqrt (1-a) • X)).submatrix
@@ -229,8 +230,8 @@ def nativeGeneralCertainInitState (n : ℕ) (a : ℝ) : ComplexMatrix ((17*n+1)+
   V * Vᴴ
 
 /-- The literal doubled construction for the general preparation-dependent
-simulator fails ideality on the image of its initial rail whenever this rail
-has strictly interior yes weight. -/
+realization fails ideality on the image of its initial one-dimensional block
+whenever this block has strictly interior yes weight. -/
 theorem nativeGeneral_sharp_initialRail_disturbance {n : ℕ}
     (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i)) (ρ : Albert) (hρ : IsDensity ρ) (j : Fin n)
     (ha0 : 0 < tracePairing (p j) ρ) (ha1 : tracePairing (p j) ρ < 1) :
@@ -289,7 +290,7 @@ theorem nativeGeneral_sharp_initialRail_disturbance {n : ℕ}
   rw [hbranch]
   exact (binaryYesFaceState_not_first_corner (s j) hX ha0 ha1 hAX Y).symm
 
-/-- The unchanged scalar reset rail of the tagged 68-dimensional model, after
+/-- The unchanged one-dimensional reset block of the tagged 68-dimensional model, after
 its literal coordinate renaming and complexification. -/
 def nativeMScalarRail (i : Fin 4) : ComplexMatrix 68 :=
   let e := Fintype.equivFinOfCardEq (show Fintype.card
@@ -305,9 +306,9 @@ def nativeMCertainCState : ComplexMatrix 136 :=
     (finSumFinEquiv : Fin 68 ⊕ Fin 68 ≃ Fin 136).symm id
   V * Vᴴ
 
-/-- The actual proposed sharp repeatable model of M has a common A-yes and
-B-yes certainty state on the C reset plane. The certain A press sends that
-state to the A reset rail, and B yes drops to exactly one third. -/
+/-- The actual proposed sharp repeatable model of `maximizerConfig` has a state on the C reset
+plane for which yes on test A and yes on test B are both certain. Pressing A, with its certain
+yes, sends that state to the A reset block, where yes on B has probability exactly one third. -/
 theorem nativeM_sharp_two_presses :
     ∃ (r : BinaryKrausRealization 68 (Fin 4)) (s : SharpDilationData 68 (Fin 4))
       (Z : ComplexMatrix 136),

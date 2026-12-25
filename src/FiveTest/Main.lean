@@ -10,8 +10,9 @@ public import Mathlib.Tactic.NormNum
 
 /-! # thm:five:refl and prop:five:short(a)
 
-Not a `module` file: it joins the `module` files (`FiveTest.*`, `LengthSeven.*` and their imports)
-with the Mathlib-only Lemma B package (namespace `LemmaB`, plain imports).
+The labels thm:five:refl, prop:five:short and cor:five:minimum are those of the companion paper.
+Lemma A is `lem:cer:gram28` of the paper and Lemma B is `lem:cer:negative` (namespace `LemmaB`).
+This file joins them.
 
 Statements (model class (I) in the algebraic form `AlgebraicProjectiveData`, which the
 bridges `HilbertProjectiveData.toAlgebraic` (ℝ, ℂ) and `QuaternionicProjectiveData.toAlgebraic`
@@ -24,7 +25,7 @@ bridges `HilbertProjectiveData.toAlgebraic` (ℝ, ℂ) and `QuaternionicProjecti
 * `five_short_e3`: none reproduces from `e/3` every five-test word of length `≤ 11` that begins
   with "yes" on `p₀` (prop:five:short(a), second half).
 
-**Unconditional.** The two hypotheses `ReflTableValues` and `ReflTableModel` are discharged here:
+**Unconditional.** The two hypotheses `ReflTableValues` and `ReflTableModel` are proved here:
 `reflTableValues` (`tableValues_native` at `reflQuad`, with `reflQuad_isAtom`) and
 `reflTableModel` (`tableModel_lemmaB`; its `toTraces` at the native traces is
 `reflTraces`, `toTraces_reflQuad`). Everything else (traces, 𝒜 = 1/11664, trace relation,
@@ -42,7 +43,7 @@ open AlbertSequential.NativeAnalysis
 /-! ## The thirteen traces in Lemma B's format -/
 
 /-- Lemma B's trace record for the reflected quadruple (field `oCD` precedes `oBD`; `t_k` are the
-double pairings `AB|CD, AC|BD, AD|BC`). -/
+double-pair traces `AB|CD, AC|BD, AD|BC`). -/
 noncomputable def reflTraces : LemmaB.Traces where
   oAB := 1 / 2
   oAC := 5 / 18
@@ -58,7 +59,7 @@ noncomputable def reflTraces : LemmaB.Traces where
   t2 := 43 / 648
   t3 := 43 / 648
 
-/-- Dictionary: `reflTraces` are the native traces of `reflQuad` (interface `nativeTraceData`,
+/-- Dictionary: `reflTraces` are the native traces of `reflQuad` (`nativeTraceData`,
 ω by middle letter, and Lemma B's `ω_r = t₁ + t₂ + t₃ − 2t_r`). -/
 theorem reflTraces_native :
     reflTraces.oAB = (nativeTraceData reflQuad).o 0 1 ∧ reflTraces.oAC = (nativeTraceData reflQuad).o 0 2 ∧
@@ -93,7 +94,7 @@ theorem reflTraces_Acal : reflTraces.Acal = 1 / 11664 := by
 theorem reflTraces_Acal_eq_native : reflTraces.Acal = fourPointInvariant reflQuad := by
   rw [reflTraces_Acal, fourPointInvariant_reflQuad]
 
-/-- The 28 words of Lemma A (interface `word28`) and of Lemma B (`LemmaB.word28`) coincide. -/
+/-- The 28 words of Lemma A (`word28`) and of Lemma B (`LemmaB.word28`) coincide. -/
 theorem word28_agree : ∀ k : Fin 28, LengthSeven.word28 k = LemmaB.word28 k := by decide
 
 /-- lem:cer:tablemodel at the reflected quadruple, as a statement (proved below as `reflTableModel`). -/
@@ -106,10 +107,10 @@ def ReflTableModel : Prop :=
 def ReflTableValues : Prop :=
   TableValues (nativeTraceData reflQuad) (nativeWordProbability reflQuad (reflQuad 0))
 
-/-- **Discharged** (`tableValues_native` at `reflQuad`). -/
+/-- **Proved** (`tableValues_native` at `reflQuad`). -/
 theorem reflTableValues : ReflTableValues := tableValues_native reflQuad reflQuad_isAtom
 
-/-- The table–model package's `toTraces` at the native traces is `reflTraces`
+/-- The comparison form's `toTraces` at the native traces is `reflTraces`
 (`t₁ = (ω_C+ω_D)/2`, `t₂ = (ω_B+ω_D)/2`, `t₃ = (ω_B+ω_C)/2`). -/
 theorem toTraces_reflQuad : TableModel.toTraces (nativeTraceData reflQuad) = reflTraces := by
   obtain ⟨o1, o2, o3, o4, o5, o6⟩ := reflQuad_overlaps
@@ -121,7 +122,7 @@ theorem toTraces_reflQuad : TableModel.toTraces (nativeTraceData reflQuad) = ref
     o1, o2, o3, o4, o5, o6, r1, r2, r3, r4, w1, w2, w3, reflTraces]
   norm_num
 
-/-- **Discharged** (`tableModel_lemmaB`; `o_AB, o_AC, o_AD ≠ 0`). -/
+/-- **Proved** (`tableModel_lemmaB`; `o_AB, o_AC, o_AD ≠ 0`). -/
 theorem reflTableModel : ReflTableModel := by
   intro k l
   have hB : (nativeTraceData reflQuad).o 0 1 ≠ 0 := by
@@ -235,16 +236,16 @@ theorem five_short_e3 (M : AlgebraicProjectiveData (Fin 5) A)
   ring
 
 /-- **cor:five:minimum, upper bounds** (`L_min(p₀) ≤ 10`): for every `L ≥ 10`, no representation
-reproduces from `p₀` all five-test words through length `L`. The printed lower bounds are not
-formalized. -/
+reproduces from `p₀` all five-test words through length `L`. The lower bounds are proved
+in `MatchingModels.FiveTestMinimum`. -/
 theorem cor_five_minimum_upper_p0 (L : ℕ)
     (hL : 10 ≤ L) (M : AlgebraicProjectiveData (Fin 5) A)
     (hM : ∀ w : Word (Fin 5), w.length ≤ L →
       M.probability w = nativeWordProbability pentadF (pentadF 0) w) : False :=
   five_short_p0 M (fun w hw => hM w (hw.trans hL))
 
-/-- **cor:five:minimum, upper bounds** (`L_min(e/3) ≤ 11`), in the form "words beginning with yes
-on `p₀`" (the words the proof uses); a fortiori for all words through length `L ≥ 11`. -/
+/-- **cor:five:minimum, upper bounds** (`L_min(e/3) ≤ 11`), for all words through length
+`L ≥ 11`; the proof uses only words beginning with yes on `p₀`. -/
 theorem cor_five_minimum_upper_e3 (L : ℕ)
     (hL : 11 ≤ L) (M : AlgebraicProjectiveData (Fin 5) A)
     (hM : ∀ w : Word (Fin 5), w.length ≤ L →

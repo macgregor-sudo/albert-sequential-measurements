@@ -264,8 +264,9 @@ private theorem repairedTest_exists {d : ℕ} {X : Type*} (r : BinaryKrausRealiz
     change P b * Y * P b + trace ((1 - P b) * Y) • (B b * (B b)ᴴ) = Y
     rw [hl, hr', Matrix.sub_mul, Matrix.one_mul, hl, sub_self, Matrix.trace_zero, zero_smul, add_zero]
 
-/-- The same-dimensional CP repair preserves every reachable matrix and is repeatable
-on every positive input. The original effect changes only for a universally absent outcome. -/
+/-- The same-dimensional completely positive repair preserves every reachable matrix and is
+repeatable on every positive input. The original effect changes only for a universally absent
+outcome. -/
 theorem binaryKraus_repeatability_repair {d : ℕ} {X : Type*} (r : BinaryKrausRealization d X)
     (h : ∀ w i b, binaryKrausProbability r (w ++ [(i,b),(i,!b)]) = 0) :
     ∃ t : BinaryKrausRealization d X,

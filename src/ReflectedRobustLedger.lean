@@ -9,7 +9,7 @@ public import ReflectedRobustData4
 public import ReflectedRobustData5
 public import ReflectedRobustData6
 
-/-! Check the complete reflected witness at its fixed native table. -/
+/-! Check the complete certificate for the reflected quadruple at its fixed native table. -/
 
 set_option autoImplicit false
 set_option maxRecDepth 100000

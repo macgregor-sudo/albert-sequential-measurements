@@ -129,7 +129,7 @@ theorem measuredEffect_eq_of_quadraticRepresentation (T : PositiveBinaryInstrume
   rw [inner_sub_right,hall,sub_self]
 
 /-- The actual positive normalized instrument exists for EVERY idempotent,
-including the zero and unit effects, without assuming an instrument contract. -/
+including the zero and unit effects, without assuming that an instrument exists. -/
 def quadraticInstrument (p : E) (hp : P.product p p=p) : PositiveBinaryInstrument P where
   yes := P.quadraticRepresentation p
   no := P.quadraticRepresentation (P.unit-p)

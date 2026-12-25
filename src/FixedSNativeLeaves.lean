@@ -6,7 +6,7 @@ public import FixedSCornerConditions
 public import FiniteCornerWitness
 
 /-! Native evaluation of the actual constructed leaves, under arbitrary label
-maps and raw preparation elements. No positivity/normalization is needed for
+maps and for every element ρ. No positivity/normalization is needed for
 leaf vanishing; native purity is used only at the stored yes-atom base. -/
 @[expose] public section
 set_option autoImplicit false

@@ -4,8 +4,9 @@ module
 public import CompactConstraints
 public import ChoiWordContinuity
 
-/-! Finite-menu and error-gap consequences for concrete stationary Choi words.
-The parameter compactness premise in this intermediate module is discharged by
+/-! Reduction to finitely many tests, and a positive margin when no model matches, for
+concrete stationary Choi words.
+The parameter compactness premise in this intermediate module is proved in
 the positive-matrix module (`PositiveMatrixCompactness`).
 -/
 @[expose] public section

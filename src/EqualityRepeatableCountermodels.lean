@@ -35,7 +35,7 @@ private theorem RepeatableProcess.run_append {I S : Type*} (M : RepeatableProces
     · exact ih _
     · rfl
 
-/-- The three families of printed basic equalities, at all finite word lengths. -/
+/-- The three families of basic equalities of version 2, at all finite word lengths. -/
 def BasicWordEqualities {I : Type*} (P : Word I → ℝ) : Prop :=
   (∀ u i, P (u ++ [(i, true)]) + P (u ++ [(i, false)]) = P u) ∧
   (∀ u v i b, P (u ++ [(i, b), (i, b)] ++ v) = P (u ++ [(i, b)] ++ v)) ∧
@@ -51,7 +51,7 @@ private theorem RepeatableProcess.run_repeated {I S : Type*} (M : RepeatableProc
     rw [M.stable, ite_eq_left he, hid]
   · rfl
 
-/-- The two printed witnesses are even idempotent as state updates. -/
+/-- A repeatable process whose updates are idempotent satisfies the three basic equalities. -/
 theorem RepeatableProcess.basicWordEqualities {I S : Type*} (M : RepeatableProcess I S)
     (hid : ∀ i s, M.next i (M.next i s) = M.next i s) (s : S) :
     BasicWordEqualities (M.probability s) := by
@@ -109,14 +109,14 @@ theorem resetFirstOnYes_basic : BasicWordEqualities (resetFirstOnYes.probability
   · rcases s with ⟨x,y⟩
     cases y <;> rfl
 
-/-- The two sides of the first additional equality on the printed repeatable process. -/
+/-- The two sides of the first additional equality on `resetSecond`. -/
 theorem resetSecond_extraOne :
     let P := resetSecond.probability (true, true)
     P [(0, false), (1, true)] - P [(0, true), (1, true)] - P [(1, true)] = -1 ∧
     P [(1, false), (0, true)] - P [(1, true), (0, true)] - P [(0, true)] = -2 := by
   norm_num [RepeatableProcess.probability, RepeatableProcess.run, resetSecond]
 
-/-- The two sides of the second additional equality on the printed repeatable process. -/
+/-- The two sides of the second additional equality on `resetFirstOnYes`. -/
 theorem resetFirstOnYes_extraTwo :
     let P := resetFirstOnYes.probability (true, true)
     P [(0, true), (1, true), (0, false)] = 1 ∧

@@ -7,7 +7,7 @@ public import WindowProbabilitySpectralGramWeight
 public import WindowProbabilitySpectralFlagSectors
 public import Mathlib.MeasureTheory.Function.Jacobian
 
-/-! Apply the actual pointwise Weyl factor to the finite spectral atlas. -/
+/-! Apply the actual pointwise Weyl factor to the finitely many translated charts. -/
 
 @[expose] public section
 noncomputable section
@@ -17,11 +17,12 @@ namespace AlbertSequential.WindowProbability
 open MeasureTheory Set NormedSpace
 open scoped Matrix Matrix.Norms.Frobenius ENNReal
 
-/-- The angular integration weight in the six real coordinates of the atlas. -/
+/-- The angular integration weight in the six real coordinates of the charts. -/
 def spectralAngularWeight (v : Fin 6 → ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal |(spectralAngularRealDerivative (spectralAngularOffsets v)).det|
 
-/-- The actual unnormalized three-eigenvalue weight at environment dimension four. -/
+/-- The actual unnormalized three-eigenvalue weight for a 3 by 4 Gaussian
+matrix (`k = 4` columns). -/
 def spectralFourColumnWeight (x : Fin 3 → ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.exp (-(∑ i, x i)) * fourColumnEigenvalueWeight x)
 

@@ -7,7 +7,7 @@ public import NativePeirceHalfOperators
 noncomputable section
 namespace AlbertSequential
 
-/-- Slots 23, 31, 12 in the order of the deposited appendix. -/
+/-- Slots 23, 31, 12 in the order of Appendix A of the paper. -/
 def cyclicSlot (i : Fin 3) (a : Octonion) : Albert :=
   ![slotElem12 a,slotElem02 (octonionConj a),slotElem01 a] i
 

@@ -34,7 +34,7 @@ private theorem restrictedProduct_formallyReal (B : NativeJordanSubalgebra) : B.
   exact h
 
 /-- The trace-one atom predicate in `Albert` agrees with intrinsic Jordan
-primitivity in every standard rank-three Hermitian carrier. -/
+primitivity in every standard rank-three Hermitian algebra. -/
 theorem h3_primitive_iff_atom (k : CDLevel) (p : (H3Subalgebra k).carrier) :
     (H3Subalgebra k).restrictedProduct.IsPrimitive p ↔ IsAtom p.val := by
   let B := H3Subalgebra k

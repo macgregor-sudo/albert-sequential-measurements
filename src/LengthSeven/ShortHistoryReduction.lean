@@ -28,8 +28,8 @@ structure ShortHistoryRelations {V : Type*} [AddCommGroup V] [Module ℝ V]
     W.P 0 (W.P x (W.P y (W.P z (W.P 0 W.ξ)))) +
       W.P 0 (W.P z (W.P y (W.P x (W.P 0 W.ξ)))) = (2 * τ.om y) • W.ξ
 
-/-- In a walk space, the singleton follows by compressing at the initial letter.
-For the six-letter identity, the two paths in the second vector relation are reverses. -/
+/-- In a walk space, the value of a one-letter walk follows by compressing at the initial letter.
+For the six-letter identity, the two histories in the second vector relation are reverses. -/
 theorem ShortHistoryRelations.toWalkHypotheses {V : Type*} [AddCommGroup V] [Module ℝ V]
     {W : AlgebraicWalkSpace V} {τ : TraceData} (h : ShortHistoryRelations W τ) :
     AlgebraicWalkHypotheses W τ := by

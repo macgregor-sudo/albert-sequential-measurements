@@ -2,7 +2,8 @@
 module
 public import ElevenWords.ElevenSupport
 
-/-! Word codes extracted from the deposited tail table by tools/check_eleven_tail_source.py. -/
+/-! Word codes extracted from the table of tails (`tab:cer:tails`)
+of the companion paper of version 2. -/
 @[expose] public section
 namespace AlbertSequential.Ends.Eleven.Printed
 open AlbertSequential.Ends.Eleven
@@ -34,8 +35,8 @@ private theorem published_codes :
     (tailsD.map code).toFinset = tailDCodes.toFinset ∧
     (farFace.map code).toFinset = farFaceCodes.toFinset := by decide
 
-/-- Membership in the eleven-step ledger, expressed using the two prefix families,
-the two tail families, and the far-face words parsed from the deposited TeX. -/
+/-- Membership in the eleven-step list of words, expressed using the two prefix families,
+the two tail families, and the far-face words parsed from the TeX source of the companion paper. -/
 theorem ledger_mem_iff_deposited (w : Word (Fin 4)) :
     w ∈ BlockB.elevenLedgerWords ↔
       ((∃ u, code u ∈ prefix012Codes ∧ ∃ v, code v ∈ tailBCodes ∧ u ++ v = w) ∨

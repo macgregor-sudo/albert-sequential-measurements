@@ -6,7 +6,7 @@ public import ThirteenTracesAndAform
 public import CornerNumericalData
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-/-! The normalized tetrahedron identity on an arbitrary real Hilbert space. -/
+/-! The tetrahedron identity on an arbitrary real Hilbert space. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -15,16 +15,16 @@ open scoped Matrix
 
 namespace AlbertSequential
 
-/-- The positive normalizing radius of an ordered triangle. -/
+/-- The positive normalizing square root of an ordered triangle. -/
 def tetrahedronTriangleRadius (o : OverlapData) (j k l : Fin 4) : ℝ :=
   Real.sqrt (o j k * o k l * o l j)
 
-/-- Product of the three triangle radii at the selected base. -/
+/-- Product of the three normalizing square roots at the base `j`. -/
 def tetrahedronRadiusProduct (o : OverlapData) (j k l m : Fin 4) : ℝ :=
   tetrahedronTriangleRadius o j k l * tetrahedronTriangleRadius o j l m *
     tetrahedronTriangleRadius o j m k
 
-/-- The printed normalized statistic, for the actual three ordered
+/-- The tetrahedron statistic of the paper, for the actual three ordered
 quadruple scalars (Q_{j;klm},Q_{j;lmk},Q_{j;mkl}). -/
 def tetrahedronNormalizedAtOrder (o : OverlapData) (R : TriangleData)
     (j k l m : Fin 4) (Q : Fin 3 → ℝ) : ℝ :=
@@ -71,8 +71,9 @@ private theorem tetrahedron_order_edges {j k l m : Fin 4}
     fun h' => (by decide : (1 : Fin 4) ≠ 3) (h h'),
     fun h' => (by decide : (2 : Fin 4) ≠ 3) (h h')⟩
 
-/-- The printed scale identity (\Delta_j=(\nu_1\nu_2\nu_3)^2D_{tet}), for
-arbitrary symmetric strictly positive off-diagonal overlaps and ordered scalar data. -/
+/-- The scale identity (\Delta_j=(\nu_1\nu_2\nu_3)^2D_{tet}), which relates the discriminant to
+the tetrahedron statistic, for arbitrary symmetric strictly positive off-diagonal overlaps
+and ordered scalar data. -/
 theorem tetrahedronDiscriminant_eq_radius_sq_mul_normalized
     (o : OverlapData) (R : TriangleData) (j k l m : Fin 4) (Q : Fin 3 → ℝ)
     (ho : ∀ x y, o x y = o y x) (hpos : ∀ x y, x ≠ y → 0 < o x y)
@@ -118,8 +119,8 @@ theorem tetrahedronRadiusProduct_pos
 
 universe u
 
-/-- Core Theorem 4.9 (Theorem 5.9 in version 2) on the bounded real operators of any real Hilbert space.
-The supplied R1–R3 bundle records the four idempotents, four triangles, and
+/-- Theorem 4.9 (Theorem 5.9 in version 2) on the bounded real operators of any real Hilbert
+space. The supplied corner relations (R1) to (R3) record the four idempotents, four triangles, and
 three ordered quadruples. The proof applies even without self-adjointness. -/
 theorem hilbert_tetrahedronNormalized_eq_zero
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -136,7 +137,7 @@ theorem hilbert_tetrahedronNormalized_eq_zero
   exact (mul_eq_zero.mp hΔ).resolve_left
     (pow_ne_zero 2 (tetrahedronRadiusProduct_pos o j k l m hpos hR.distinct).ne')
 
-/-- Trace-input form of the same identity, using the existing four-point
+/-- Trace-input form of the same identity, using the tetrahedron
 statistic and the literal ordered (Q) computed from the double-pair traces. -/
 theorem hilbert_fpTetraDtet_eq_zero
     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
@@ -151,8 +152,8 @@ theorem hilbert_fpTetraDtet_eq_zero
   rw [fpTetraDtet_eq_normalizedAtOrder]
   exact hilbert_tetrahedronNormalized_eq_zero P o R _ _ _ _ _ hR hpos hP
 
-/-- Inputs to the existing normalized holonomy API, in the same cyclic order
-as the displayed normalized statistic. -/
+/-- Inputs to the normalized holonomies, in the same cyclic order
+as in the tetrahedron statistic. -/
 def tetrahedronHolonomyData (o : OverlapData) (R : TriangleData)
     (j k l m : Fin 4) (Q : Fin 3 → ℝ) : CornerNumericalData where
   o01 := o j k
@@ -172,8 +173,8 @@ def tetrahedronHolonomyData (o : OverlapData) (R : TriangleData)
   ν1 := tetrahedronTriangleRadius o j l m
   ν2 := tetrahedronTriangleRadius o j m k
 
-/-- The scaled contraction constants used by the existing corner API agree
-exactly with the printed square-root denominators. -/
+/-- The scaled contraction constants agree exactly with the quotients by
+square roots in the tetrahedron statistic. -/
 theorem tetrahedronHolonomyData_constants
     (o : OverlapData) (R : TriangleData) (j k l m : Fin 4) (Q : Fin 3 → ℝ)
     (ho : ∀ x y, o x y = o y x) (hpos : ∀ x y, x ≠ y → 0 < o x y)
@@ -281,7 +282,7 @@ private theorem normalized_pair_defect_zero (J K L M : A)
   exact (smul_eq_zero.mp h).resolve_left (by positivity)
 
 /-- The normalized corner holonomies are supported and unitary in the base
-corner, with the printed scalar Hermitian parts, mixed products and far face. -/
+corner, with the stated scalar Hermitian parts, mixed products and far face. -/
 theorem tetrahedronNormalizedHolonomy_defects_zero
     (P : Fin 4 → A) (o : OverlapData) (R : TriangleData)
     (j k l m : Fin 4) (Q : Fin 3 → ℝ)

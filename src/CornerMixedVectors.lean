@@ -3,8 +3,8 @@ module
 
 public import CornerSquareVectors
 
-/-! Ordered mixed contractions. The third slot is (h2,h0), with Q312;
-imperfect T02 and T20 are never identified. -/
+/-! Mixed contractions of the products h0h1, h1h2 and h2h0. The third is h2h0, with constant
+Q312; a product and the one in reverse order (T20 and T02) are not assumed equal. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

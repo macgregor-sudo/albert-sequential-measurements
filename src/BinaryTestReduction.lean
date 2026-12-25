@@ -4,8 +4,8 @@ module
 public import WordReduction
 public import Interfaces.OperationalBoundaries
 
-/-! Fixed outcome relabeling and deterministic binary settings. These modes
-preserve the original setting index, so no memory or menu index is added. -/
+/-! Fixed outcome relabelling and deterministic binary settings. These modes
+preserve the original setting index, so no memory and no further test is added. -/
 @[expose] public section
 namespace AlbertSequential
 

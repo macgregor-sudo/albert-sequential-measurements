@@ -11,13 +11,14 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! # `thm:glennie` Step 3: Total Defect Norm Identity
+/-! # `thm:glennie` of version 2, Step 3: Total Defect Norm Identity
 
-Coordinate-free Second-Tits proof (valid for every `p_D : Albert` with `IsAtom p_D`, with no
-Zariski-density patch or diagonal-entry exclusion) of:
+Coordinate-free Second-Tits proof (valid for every `p_D : Albert` with `IsAtom p_D`) of:
 * `defectVec p_D = (3 : ℝ) • defectAdI (projPerpAlbert (jordanMul M M))`, where
   `M = projPerpAlbert p_D = p_D - standardComplexWindow.embedding (windowProj standardComplexWindow p_D)`,
 * `tracePairing (defectVec p_D) (defectVec p_D) = 72 * (windowProj standardComplexWindow p_D : ComplexMatrix3).det.re`.
+
+A complex window is a complex subalgebra in the sense of the paper.
 -/
 
 @[expose] public section
@@ -1159,7 +1160,7 @@ theorem tracePairing_defectVec_eq_72_det (p_D : Albert) (hp_D : IsAtom p_D) :
     tracePairing_projPerp_sq_eq_two_det hp_D]
   ring
 
-/-! ## Section 5: Automorphism & General-Window Transport -/
+/-! ## Section 5: Automorphism Transport to a General Complex Subalgebra -/
 
 theorem tracePairing_defect_transport (g : NativeAlbertAutomorphism)
     (p_D : Albert) (hp_D : IsAtom p_D) :

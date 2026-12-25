@@ -134,7 +134,7 @@ theorem derivationMenuTangent_injective {ι : Type*} (menu : ι → Albert) (hp 
   ext x
   exact hgen x B hmenu
 
-/-- The linearized quotient on the generating four-atom locus. -/
+/-- The linearized quotient at a generating quadruple of atoms. -/
 theorem finrank_albertGeneratingLinearizedQuotient (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hgen : GeneratesAlbert p) :
     Module.finrank ℝ (((i : Fin 4) → albertAtomTangent (p i)) ⧸ (derivationMenuTangent p hp).range) = 12 := by

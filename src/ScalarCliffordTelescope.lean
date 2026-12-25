@@ -3,8 +3,9 @@ module
 
 public import CliffordDefectData
 
-/-! Exact terminal scalar telescope. Symmetry of the pairing suffices; no
-skew-adjointness, square relation, Clifford relation or positivity is assumed. -/
+/-! Exact terminal scalar telescope (a multiple of `⟨ξ, ξ⟩` written as a sum of terms, each with one
+defect). Symmetry of the pairing suffices; no skew-adjointness, square relation, Clifford relation
+or positivity is assumed. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

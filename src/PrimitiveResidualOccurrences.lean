@@ -4,9 +4,9 @@ module
 public import PrimitivePurityDecomposition
 public import ResidualTelescopeSeparator
 
-/-! Literal occurrence-list binder for primitive residual expansions. A common
+/-! The literal list of occurrences in the primitive residual expansions. A common
 left amplitude polynomial and every actual signed term are retained. The right
-history is explicitly historyPrefix ++ [yes a], so its one-letter cost is visible. -/
+history is explicitly historyPrefix ++ [yes a], so its one extra letter is visible. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

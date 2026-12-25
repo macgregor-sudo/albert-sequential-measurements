@@ -86,7 +86,7 @@ private theorem fixed_iff_commutes (R : H →L[ℝ] H) (hR : star R * R = 1) (hR
     change R * X.val * star R = X.val
     rw [h, mul_assoc, hR', mul_one]
 
-/-- The two consecutive generator averages on the real signed carrier. -/
+/-- The two consecutive generator averages on the real space `signedFiniteTrace`. -/
 def phasePairAverage : signedFiniteTrace b →ₗ[ℝ] signedFiniteTrace b :=
   (phaseAverage b S.toOperatorStructure.rightI).comp (phaseAverage b S.toOperatorStructure.rightJ)
 

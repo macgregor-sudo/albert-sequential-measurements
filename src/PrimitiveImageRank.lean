@@ -11,7 +11,8 @@ namespace AlbertSequential.UnitalJordanProduct
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
-/-- Rank preservation and the canonical trace-square identity of Lemma B.2. -/
+/-- Rank preservation and the canonical trace-square identity of Lemma B.2 of version 2 of the
+paper. -/
 theorem quadraticImage_primitive_ray_and_traceSq (P : UnitalJordanProduct E)
     (hfr : P.FormallyReal) (a x q : E) (hq : P.IsPrimitive q) {μ : ℝ} (hμ : 0 ≤ μ)
     (hx : x = μ • q) :

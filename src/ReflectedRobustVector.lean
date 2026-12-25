@@ -6,7 +6,7 @@ public import ReflectedRobustTranscript
 namespace AlbertSequential.FiveTest
 open LengthSeven LengthSeven.Robust
 
-/-- The 22 terms of the reflected vector, in printed order. -/
+/-- The 22 terms of the reflected vector, in the order of the companion paper of version 2. -/
 def reflectedRobustVector : List (ℚ × List Letter) :=
   [((2 : ℚ), [1, 2, 3, 0].map lt),
     ((-2 : ℚ), [1, 3, 2, 0].map lt),

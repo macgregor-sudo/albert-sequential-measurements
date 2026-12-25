@@ -4,8 +4,8 @@ module
 public import NativeCubicLowerBounds
 public import FixedSCornerConditions
 
-/-! Conceptual all-state mass bound from the trace and monic cubic of the
-literal sum of four fixed-S atoms. Only the sum is diagonalized. -/
+/-! A lower bound, uniform over all states, on the expectation of the sum of the four atoms of
+`fixedS`, from the trace and monic cubic of that literal sum. Only the sum is diagonalized. -/
 @[expose] public section
 set_option autoImplicit false
 noncomputable section

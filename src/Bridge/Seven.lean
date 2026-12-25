@@ -11,8 +11,8 @@ public import Uniform.Main
 
 It rests on `Uniform.Main`
 (`AlbertSequential.LengthSeven.Uniform.uniform_lengthSeven_e3_algebraic`,
-`uniform_lengthSix_pA_algebraic`). Each Challenge model class is turned into the development's algebraic comparator by
-`Bridge.Models`; generation gives `𝒜 > 0` by the four-point criterion.
+`uniform_lengthSix_pA_algebraic`). Each kind of Challenge model is turned into the development's
+algebraic model by `Bridge.Models`; generation gives `𝒜 > 0` by the four-point criterion.
 -/
 
 @[expose] public section

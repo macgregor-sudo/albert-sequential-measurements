@@ -16,7 +16,7 @@ public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
 /-!
-# Finite-`S` Native Corner Binding
+# The corner relations for the quadruple `fixedS`
 
 Proves the literal rational `fixedS` configuration (`atomA, atomB, atomC, atomD`
 in upper slots `[01, 02, 12]`), all four `IsAtom` identities, all 12 ordered
@@ -623,7 +623,7 @@ theorem fixedS_native_R1 (a b : Fin 4) (hab : a ≠ b) :
   · rw [ite_of_neg (by decide)]; exact quadraticMap_atomD_atomB
   · rw [ite_of_neg (by decide)]; exact quadraticMap_atomD_atomC
 
-/-! ## Section 5: Small Pair Table `(P)` & Actual Triangle Symmetry on All 64 Triples -/
+/-! ## Section 5: Table of Pair Values & Actual Symmetry of Shape Invariants on All 64 Triples -/
 
 private theorem jordanMul_diagAtom0_apply (y : Albert) :
     jordanMul (diagAtom 0) y =

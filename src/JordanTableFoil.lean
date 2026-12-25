@@ -98,7 +98,8 @@ private theorem factor_words_mem_complexTables {V : Type} [AddCommGroup V] [Modu
   exact (R.complexExtensionModel_probability w).trans ((cyclicHilbertModel_probability A w).trans
     ((AlbertChallenge.Bridge.ofProjectiveRepresentation_probability M w).trans (hM w)))
 
-/-- Forward inclusion of the foil identity on the actual orthogonal ideals.
+/-- The tables of the algebra lie in the convex hull of the finite-dimensional complex
+Hilbert-space tables and the Albert tables, shown on the actual orthogonal ideals.
 Only the simple-factor classification is an input. -/
 theorem canonicalProjectiveTables_subset_foil_of_classifiedFactors
     (hclass : P.SimpleFactorsAlbertOrHermitian hinner) (n : ℕ) (hfr : P.FormallyReal) :
@@ -171,14 +172,15 @@ theorem canonicalProjectiveTables_subset_foil_of_classifiedFactors
 
 end UnitalJordanProduct
 /-- The classification input states the exact existing simple-factor
-classification premise for every finite-dimensional Euclidean Jordan carrier. -/
+classification premise for every finite-dimensional Euclidean Jordan algebra. -/
 def AllSimpleFactorsAlbertOrHermitian : Prop :=
   ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (P : UnitalJordanProduct E)
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z)),
     P.SimpleFactorsAlbertOrHermitian hinner
 
-/-- The actual convex hull identity, conditional on the complete
+/-- The tables of finite-dimensional formally real Jordan algebras are the convex hull of the
+finite-dimensional complex Hilbert-space tables and the Albert tables, conditional on the complete
 simple-factor classification. No topological closure is taken. -/
 theorem finiteJordanTables_eq_convexHull_of_classifiedFactors
     (hclass : AllSimpleFactorsAlbertOrHermitian) (n : ℕ) :
@@ -226,8 +228,10 @@ theorem finiteJordanTables_eq_convexHull_of_classifiedFactors
     have hc : e ∘ e.symm ∘ p = p := funext fun i => e.apply_symm_apply (p i)
     rw [hc,hw]
 
-/-- The foil equivalence for any linear word inequality, including all
-finitely supported inequalities and arbitrary empty-word coefficients. -/
+/-- If a linear word inequality holds for the finite-dimensional complex Hilbert-space tables,
+it holds for all finite-dimensional Jordan tables exactly when it holds for the Albert tables.
+This is conditional on the simple-factor classification and covers all linear word inequalities,
+including all finitely supported inequalities and arbitrary empty-word coefficients. -/
 theorem finiteJordan_linear_inequality_iff_of_classifiedFactors
     (hclass : AllSimpleFactorsAlbertOrHermitian) {n : ℕ}
     (L : (Word (Fin n) → ℝ) →ₗ[ℝ] ℝ)

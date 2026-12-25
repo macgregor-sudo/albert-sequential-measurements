@@ -7,7 +7,8 @@ public import Robustness.PositiveInstrumentStability
 noncomputable section
 namespace AlbertSequential
 
-/-- The uncapped branch error in the face-calibration estimate of core §6. -/
+/-- The uncapped branch error in the face-calibration estimate, Proposition 6.20 of version 2 of the
+paper (Section 6.6). -/
 def faceCalibrationError (δ τ : ℝ) : ℝ :=
   (δ + τ + Real.sqrt ((δ - τ)^2 + 4*τ)) / 2
 

@@ -14,7 +14,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
     (P : UnitalJordanProduct E)
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z))
 
-/-- The canonical densities are a compact sphere image under the actual Jordan square. -/
+/-- The canonical densities, normalized by the trace with value one on primitive idempotents, are a
+compact sphere image under the actual Jordan square. -/
 theorem isCompact_canonicalDensity (hfr : P.FormallyReal) :
     IsCompact {ρ | P.IsCanonicalDensity hfr ρ} := by
   let B := P.canonicalTraceFormOfFormallyReal hfr

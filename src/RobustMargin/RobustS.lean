@@ -10,20 +10,25 @@ public import RobustMargin.DataS4
 -- build order only: keeps large modules from compiling concurrently (memory)
 import RobustMargin.RobustM
 
-/-! # thm:cer:seven(b) for `S`
+/-! # thm:cer:seven(b) of version 2 for `S`
 
-Certificate vector: Φ_S^rob = Σ_s sgn(s)(w_C η^C_s + w_R η^R_s + w_H η^H_s), (w_C,w_R,w_H) = (3,14,−13) (B first), (4,15,−13) (B middle), (6,17,−15) (B last), as 18 path vectors `[w]` (`η^H_s = [xyz]`, `η^C_s = [xyzA]`,
-`η^R_s = [xyzx]`).  `pairsS` holds a kernel-checked defect decomposition for each of the 324 ordered
-pairs, along the printed derivation of lem:cer:gram7 (computing row: the `η^R` vector for RC/RH pairs,
-the `η^C` vector for CH pairs, the first vector otherwise).  `θ = 3 / 2 ^ 20`.
+Certificate vector: Φ_S^rob = Σ_s sgn(s)(w_C η^C_s + w_R η^R_s + w_H η^H_s), (w_C,w_R,w_H) =
+(3,14,−13) (B first), (4,15,−13) (B middle), (6,17,−15) (B last), as 18 history vectors `[w]`
+(`η^H_s = [xyz]`, `η^C_s = [xyzA]`, `η^R_s = [xyzx]`).  `pairsS` holds a kernel-checked defect
+decomposition for each of the 324 ordered pairs, along the derivation of lem:cer:gram7 of version 2
+(the row computed is that of the `η^R` vector for a pair of `η^R` with `η^C` or `η^H`, of the `η^C`
+vector for a pair of `η^C` with `η^H`, and of the first vector otherwise).  `θ = 3 / 2 ^ 20`.
 
 Results (all computed by the kernel from the decomposition data, nothing copied):
 * `lam2_nonneg_S`: `Λ''(g) ≥ 0` for the word values `g` of every `WalkForm`;
-* `octVal_S`: on any table with `TableValues` at the traces of `S`, `Λ'' = −3 γ` with the paper's
-  `γ = 412734271 / 18345885696` (`γ` is the constant from `e/3`; words here are read from `p_A`, which multiplies by 3);
-* `counterT_S`, `counterW_S_*`: the counters `T` and `W_π` equal the printed totals;
-* `l1_S`: the unmerged `ℓ¹` norm of `Λ''` is at most `19519 * 10 ^ 6` (the paper's bound
-  `2892 * 10 ^ 7` uses `(1 + c_max)²` for every defect; the exact norm is smaller);
+* `octVal_S`: on any table with `TableValues` at the traces of `S`, `Λ'' = −3 γ` with
+  `γ = 412734271 / 18345885696` (`γ` is the constant from `e/3`; words here are read from `p_A`,
+  which multiplies by 3);
+* `counterT_S`, `counterW_S_*`: the counters `T` and `W_π` equal the totals of the companion paper
+  of version 2;
+* `l1_S`: the unmerged `ℓ¹` norm of `Λ''` is at most `19519 * 10 ^ 6` (the bound
+  `2892 * 10 ^ 7` of version 2 uses `(1 + c_max)²` for every purity residual; the exact norm is
+  smaller);
 * `robust_S`: prop:robust(a): `3γ ≤ ‖λ''‖₁ δ` for every `WalkForm` within `δ` of the table on the
   support of `Λ''`. -/
 

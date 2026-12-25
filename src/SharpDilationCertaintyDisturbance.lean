@@ -5,7 +5,7 @@ public import DegenerateSharpDilation
 public import RealFiniteKrausComplexification
 import Mathlib.LinearAlgebra.Matrix.PosDef
 
-/-! Exact certainty-face outputs for the paper's doubled binary dilation. -/
+/-! Exact certainty-face outputs for the doubled binary dilation. -/
 
 @[expose] public section
 noncomputable section

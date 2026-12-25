@@ -9,7 +9,8 @@ namespace AlbertSequential
 open Matrix
 open scoped ComplexOrder
 
-/-- Least number of ancillary coordinates for the menu's sharp outcome projections. -/
+/-- Least number of ancillary coordinates for the sharp outcome projections of
+a finite set of tests. -/
 def menuDefectRank {d : ℕ} {X : Type*} [Fintype X] (A : X → ComplexMatrix d) : ℕ :=
   Finset.univ.sup (fun x => (A x - A x ^ 2).rank)
 

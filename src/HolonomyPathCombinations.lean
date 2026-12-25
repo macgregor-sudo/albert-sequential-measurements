@@ -3,7 +3,7 @@ module
 
 public import HolonomyPaths
 
-/-! Actual finite right-path combinations for the constructor. The depth bound
+/-! Actual finite right-path combinations, used in `PrimitiveVectorBuilders`. The depth bound
 is structural: each generator/skew action adds exactly one path entry. -/
 @[expose] public section
 noncomputable section

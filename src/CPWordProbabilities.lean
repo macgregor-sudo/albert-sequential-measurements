@@ -4,7 +4,7 @@ module
 public import StationaryLinearCPModels
 
 /-! Positivity and reality of unconditional word states. In particular, using
-the real trace component in the shared interface loses no complex equality
+the real trace component in the shared definitions loses no complex equality
 for normalized CP models. No conditional probabilities or divisions occur.
 -/
 @[expose] public section

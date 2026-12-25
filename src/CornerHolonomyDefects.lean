@@ -5,7 +5,7 @@ public import CliffordDefectData
 
 /-! Hermitian and skew-Hermitian defects in a supported proper corner.
 The corner unit J need not be the ambient unit and h need not be unitary.
-Paper indices 1,2,3 become Fin-3 indices 0,1,2 in the later cubic binder. -/
+Paper indices 1,2,3 become Fin-3 indices 0,1,2 in `CornerCubicVectors`. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

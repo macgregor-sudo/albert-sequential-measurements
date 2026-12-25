@@ -13,8 +13,8 @@ namespace AlbertSequential.UnitalJordanProduct
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (P : UnitalJordanProduct E)
 
-/-- In a simple finite EJA every pair of distinct primitive frame members has
-a nonzero connecting Peirce space. -/
+/-- In a simple Euclidean Jordan algebra every pair of distinct primitive frame members
+has a nonzero connecting Peirce space. -/
 theorem frameOffDiagonal_ne_bot_of_simple {n : ℕ} (c : Fin n → E)
     (hc : ∀ r, P.IsPrimitive (c r)) (hor : ∀ r s, r ≠ s → P.product (c r) (c s) = 0)
     (hunit : ∑ r, c r = P.unit)

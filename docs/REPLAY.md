@@ -25,4 +25,4 @@ editions.
 
 ## Recorded results
 
-Results recorded for the version 2 release: the six exact-arithmetic scripts pass; the 141 checking clients compile; the axiom audit accepts 38,148 exported declarations in 965 modules and its negative control fails on `sorryAx`; Comparator accepts `Solution` and rejects `Challenge` used as the solution.
+Results recorded for release v2.0.0: the six exact-arithmetic scripts pass; the 141 checking clients compile; the axiom audit accepts 38,148 exported declarations in 965 modules and its negative control fails on `sorryAx`; Comparator accepts `Solution` and rejects `Challenge` used as the solution.

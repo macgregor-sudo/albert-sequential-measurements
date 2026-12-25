@@ -5,6 +5,8 @@ public import GlennieIdentity.SecondOrderQuotient
 
 /-! # Second-order neighbourhood, part (a) (`prop:so:kernel`(a)): `E₁ = W ⊕ tJ` is special
 
+The label `prop:so:kernel` is of the companion paper.
+
 `D₁ = ℂ_i ⊕ t𝕆` (`t² = 0`), modelled as `D1` with `(c₀, o₁)(d₀, p₁) = (c₀d₀, c₀p₁ + o₁d₀)`; it is an
 associative unital real algebra (`D1.instRing`).  `E₁ = {(x₀, x₁) ∈ J × J | x₀ ∈ W}` with the product
 `(x₀∘y₀, x₀∘y₁ + x₁∘y₀)`; the entrywise map `red1 : E₁ → M₃(D₁)` is an injective Jordan homomorphism

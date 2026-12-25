@@ -3,7 +3,7 @@ module
 
 public import Robustness.HilbertPreparationHull
 
-/-! The physical trace-norm hull consists of positive, normalized operators. -/
+/-! The trace-norm hull consists of positive, normalized operators. -/
 
 @[expose] public section
 noncomputable section
@@ -93,7 +93,7 @@ private theorem positive_real_smul {A : H →L[𝕜] H} (hA : A.IsPositive) (r :
   rw [← algebraMap_smul 𝕜]
   exact hA.smul_of_nonneg (RCLike.ofReal_nonneg.mpr hr)
 
-/-- Operator-norm domination passes positive preparations through the physical trace-norm limit. -/
+/-- Operator-norm domination passes positive preparations through the trace-norm limit. -/
 theorem positive_of_mem_traceNormPreparationHull (V : Submodule ℝ (H →L[𝕜] H))
     (tr : V →ₗ[ℝ] ℝ) (F : Outcome I → V →ₗ[ℝ] V) (initial : V) (traceNorm : V → ℝ)
     (hinitial : initial.val.IsPositive) (hp : ∀ q X, X.val.IsPositive → (F q X).val.IsPositive)

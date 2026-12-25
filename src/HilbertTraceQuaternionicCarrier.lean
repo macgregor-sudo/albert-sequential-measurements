@@ -5,7 +5,7 @@ public import HilbertTracePairing
 public import HilbertTraceModulus
 public import HilbertTraceQuaternionic
 
-/-! The normalized trace on the actual right-quaternionic operator carrier. -/
+/-! The normalized trace on the actual space of right-linear trace-class operators. -/
 
 @[expose] public section
 
@@ -19,7 +19,7 @@ namespace AlbertSequential.HilbertTrace
 variable {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 variable (b : HilbertBasis ι ℝ H) (S : RightQuaternionicHilbertStructure H)
 
-/-- The actual right-linear operators in the realified signed finite-trace carrier. -/
+/-- The actual right-linear operators in the realified space `signedFiniteTrace`. -/
 def quaternionicSignedFiniteTrace : Submodule ℝ (H →L[ℝ] H) :=
   signedFiniteTrace b ⊓ S.toOperatorStructure.operatorAlgebra.toSubalgebra.toSubmodule
 
@@ -47,7 +47,7 @@ theorem quaternionicSignedTrace_dyad (u : H) :
   rw [← quaternionicDyad_normalized_trace b S u]
   ring
 
-/-- The real part of the native quaternionic trace pairing with an actual right-linear operator. -/
+/-- The real part of the quaternionic trace pairing with an actual right-linear operator. -/
 def quaternionicTracePairing (A : S.toOperatorStructure.operatorAlgebra) :
     quaternionicSignedFiniteTrace b S →ₗ[ℝ] ℝ :=
   (1 / 4 : ℝ) • (signedTracePairingLinear b A.val (fun T =>

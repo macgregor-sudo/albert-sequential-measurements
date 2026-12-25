@@ -7,7 +7,8 @@ import DiagPeirceAnchor
 import Mathlib.Tactic.Module
 import Mathlib.Analysis.Matrix.PosDef
 
-/-! The two exact spectral coordinates and the forward cone of the atomic corner. -/
+/-! The two exact spectral coordinates and the forward cone of the atomic corner.
+The printed formulas cited below are those of version 2 of the paper. -/
 @[expose] public section
 noncomputable section
 

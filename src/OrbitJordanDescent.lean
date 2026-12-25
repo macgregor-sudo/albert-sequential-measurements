@@ -4,7 +4,7 @@ module
 public import JordanSquareLifts
 
 /-!
-The final Peirce step of the printed reconstruction, proved for an arbitrary
+The final Peirce step of the reconstruction of Section 3.3 of the paper, proved for an arbitrary
 spanning orbit family. Pair-purity and reflected-label relations are explicit
 inputs and must be supplied by the square-lift/null argument. A merely linear
 map or an assumed reconstruction bundle is not used as the endpoint.

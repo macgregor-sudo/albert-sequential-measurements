@@ -3,8 +3,8 @@ module
 public import BinaryProjectionDilation
 public import Interfaces.OperationalBoundaries
 
-/-! The sum-coordinate construction is bound to the literal first-block
-inclusion and Fin(d+d) coordinates of the core operational contract. -/
+/-! The sum-coordinate construction agrees with the literal first-block inclusion
+`firstBlockInclusion` and its Fin(d+d) coordinates. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

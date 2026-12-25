@@ -5,17 +5,20 @@ public import RobustMargin.NativeMS
 public import Robustness.SpectralRoundingScalars
 public import Robustness.WitnessTransport
 
-/-! Exact numerical readout and defect thresholds in companion §2.5. -/
+/-! Exact numerical readout and defect thresholds in Section 2.4 of the companion paper of
+version 2. -/
 @[expose] public section
 noncomputable section
 
 namespace AlbertSequential.BlockB
 
-/-- Exact native witness margin divided by the merged coefficient norm. -/
+/-- Exact native margin of the separating functional for `maximizerConfig`, divided by the merged
+coefficient norm. -/
 def maximizerRobustRatio : ℝ :=
   (4588961 / 169869312 : ℝ) / robustFunctionalM.coefficientNorm
 
-/-- Exact native witness margin divided by the merged coefficient norm. -/
+/-- Exact native margin of the separating functional for `fixedS`, divided by the merged coefficient
+norm. -/
 def fixedSRobustRatio : ℝ :=
   (412734271 / 18345885696 : ℝ) / robustFunctionalS.coefficientNorm
 

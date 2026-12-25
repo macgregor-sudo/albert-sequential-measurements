@@ -79,7 +79,7 @@ instance : IsCommJordan P.Element where
 @[simp] theorem element_value_mul (x y : P.Element) :
     (x*y).value=P.product x.value y.value := rfl
 
-/-- Literal polarization consumer; no further algebraic property is assumed. -/
+/-- The polarized Jordan identity; no further algebraic property is assumed. -/
 theorem cyclic_identity (a b c x : E) :
     (P.product a (P.product (P.product b c) x)-P.product (P.product b c) (P.product a x))+
       (P.product b (P.product (P.product c a) x)-P.product (P.product c a) (P.product b x))+

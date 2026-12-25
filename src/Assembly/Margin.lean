@@ -12,12 +12,12 @@ Generic composition of earlier modules (no new mathematics):
 * `isCompact_projectionMomentDomain` (MomentTopology): admissible all-word projection moments
   form a compact set; `continuous_momentWordProbability`: every word probability is continuous;
 * `exists_finite_positive_error_gap` (CompactConstraints): continuous coordinates that cannot all
-  match have a finite collection with a strictly positive maximum-error gap on a compact set;
+  match have a finite collection with a strictly positive margin on a compact set;
 * `momentsToProjectiveData` / `realizedMoments_probability` (ProjectionMomentRealization): every
-  admissible moment family is realised by an `AlgebraicProjectiveData` on the universal
+  admissible moment family is realized by an `AlgebraicProjectiveData` on the universal
   projection algebra with the same word probabilities;
 * `momentsOfProjectiveData_admissible` / `momentWordProbability_eq_probability`
-  (AlgebraicMomentBinding): every algebraic projective model has admissible moments with the same
+  (AlgebraicMomentBinding): every algebraic model has admissible moments with the same
   word probabilities.
 
 So exclusion of every algebraic model on a word set `S` (tested only on the universal projection
@@ -30,7 +30,7 @@ namespace AlbertSequential.Ends
 
 open AlbertSequential
 
-/-- Moment-level margin: exclusion on the universal projection algebra gives a uniform gap on the
+/-- Moment-level margin: exclusion on the universal projection algebra gives a uniform margin on the
 compact moment domain, witnessed in one finite subset of `S`. -/
 theorem moment_margin_of_noMatch {n : ℕ} (S : Set (Word (Fin n))) (t : Word (Fin n) → ℝ)
     (hno : ∀ M : AlgebraicProjectiveData (Fin n) (UniversalProjectionAlgebra n),
@@ -55,7 +55,7 @@ theorem moment_margin_of_noMatch {n : ℕ} (S : Set (Word (Fin n))) (t : Word (F
     obtain ⟨i, hi, hgap⟩ := h m hm
     exact ⟨i.1, Finset.mem_map.mpr ⟨i, hi, rfl⟩, hgap⟩
 
-/-- Transfer of a moment-level gap to any algebraic model (universe-polymorphic). -/
+/-- Transfer of a moment-level margin to any algebraic model (universe-polymorphic). -/
 theorem algebraic_gap_of_moment {n : ℕ} {F : Finset (Word (Fin n))} {δ : ℝ}
     {t : Word (Fin n) → ℝ}
     (h : ∀ m ∈ projectionMomentDomain n, ∃ w ∈ F, δ ≤ |momentWordProbability m w - t w|)

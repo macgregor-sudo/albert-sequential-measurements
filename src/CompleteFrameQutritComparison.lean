@@ -3,9 +3,10 @@ module
 
 public import QutritProjectiveStatistics
 
-/-! The m≤4 mutually-unbiased clause of the COMPLETE-measurement theorem.
+/-! The clause on at most four mutually unbiased frames of the theorem on complete measurements in
+version 2.
 An actual family of qutrit projectors and the normalized state I/3 is built.
-The conclusion compares literal chronological PXP folds for every word. -/
+The conclusion compares the successive updates `X ↦ PXP` for every word. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

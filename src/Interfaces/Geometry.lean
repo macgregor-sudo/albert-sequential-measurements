@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.Order
 /-! Native subalgebras and the strong C3 triple statement. This file gives
 definitions and statement types, not an embedding, classification or geometric theorem.
 All Albert products are `jordanMul`, never inherited coordinate multiplication.
-The 52-term invariant, all-degeneracy normal forms, quaternionic windows and
+The four-point invariant, all-degeneracy normal forms, quaternionic subalgebras and
 measure laws are not stated here. -/
 @[expose] public section
 noncomputable section
@@ -47,7 +47,8 @@ structure NativeAlbertAutomorphism where
 abbrev ComplexMatrix3 := Matrix (Fin 3) (Fin 3) ℂ
 abbrev Hermitian3 := selfAdjoint ComplexMatrix3
 
-/-- An actual complex Hermitian embedding. Product preservation is written
+/-- An actual complex Hermitian embedding; its image, a complex window, is a complex subalgebra in
+the sense of the paper. Product preservation is written
 using the ambient matrix expression; the variable z is the Hermitian product.
 Hermitian closure is separately explicit, so this clause cannot be vacuous. -/
 structure ComplexWindow where
@@ -93,8 +94,8 @@ structure ComplexTripleContract : Prop where
       (∀ i, IsComplexRankOneProjection (P i)) ∧ IsComplexDensity3 σ ∧
       ∀ w, complexWordProbability3 P σ w = nativeWordProbability p ρ w
 
-/-- Restriction through a supplied complex window, not existence of that
-window. The output state is not presumed equal to an unnormalized trace image. -/
+/-- Restriction through a supplied complex subalgebra, not existence of that
+subalgebra. The output state is not presumed equal to an unnormalized trace image. -/
 structure ComplexRestrictionContract : Prop where
   common_density_transport : ∀ (W : ComplexWindow) (ρ : Albert), IsDensity ρ →
     ∃ σ : ComplexMatrix3, IsComplexDensity3 σ ∧
@@ -106,7 +107,7 @@ structure ComplexRestrictionContract : Prop where
         ∀ w, complexWordProbability3 (fun i => (P i : ComplexMatrix3)) σ w =
           nativeWordProbability p ρ w
 
-/-- Interface consumer only: generation genuinely forces membership in any
+/-- Example only: generation genuinely forces membership in any
 supplied unital subalgebra containing the generators. -/
 example {ι : Type*} (p : ι → Albert) (h : GeneratesAlbert p)
     (B : NativeJordanSubalgebra) (hp : ∀ i, p i ∈ B.carrier) (x : Albert) :

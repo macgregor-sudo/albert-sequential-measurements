@@ -10,6 +10,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Five-Test Peirce-Clifford Graded Agreement (`cor:five:minimum` lower-bound core)
 
+Here `cor:five:minimum` is of the companion paper, and `pentadF` is the family of five atoms
+of version 2 of the paper.
+
 Formalizes the quaternionic comparison pair `pentadFPlus` and `pentadFMinus` obtained from
 `pentadF` by replacing `octL` in `pentadF 4` with `+octK` and `-octK` (where `octK = octonionMul octI octJ`),
 proves that all members are atoms inside `standardQuaternionicWindow.subalgebra.carrier`, and proves
@@ -18,10 +21,10 @@ and through length `10` from `(1 / 3 : ℝ) • albertUnit`, together with the e
 at length `10` (from `p₀`, defects `± 1 / 1296`) and length `11` (from `e / 3`, defects `± 1 / 3888`).
 
 The agreement proof avoids word enumeration by verifying by `decide +kernel` on a pure integer
-Cayley-Dickson Jordan mirror `IntMirror.{ZQ, ZO, ZA}` a 27-element graded Peirce-Clifford basis closing
-under all five Jordan multiplications `L_{p_r}` (`r : Fin 5`) with `M₀(r) + c M₁(r)` (`c ∈ {0, +1, -1}`),
-where `M₀` raises weight by at most `1` and `M₁` only jumps from weight `5` to weight `0`, followed by
-a two-type reset-interval induction over chronological words.
+Cayley–Dickson Jordan mirror `IntMirror.{ZQ, ZO, ZA}` a 27-element graded Peirce-Clifford basis
+closing under all five Jordan multiplications `L_{p_r}` (`r : Fin 5`) with `M₀(r) + c M₁(r)`
+(`c ∈ {0, +1, -1}`), where `M₀` raises weight by at most `1` and `M₁` only jumps from weight `5` to
+weight `0`, followed by a two-type reset-interval induction over chronological words.
 -/
 
 set_option autoImplicit false
@@ -30,7 +33,7 @@ set_option autoImplicit false
 
 namespace AlbertSequential.MatchingModels
 
-/-! ## Section 1: Pure-Integer Cayley-Dickson Jordan Mirror `IntMirror.{ZQ, ZO, ZA}` -/
+/-! ## Section 1: Pure-Integer Cayley–Dickson Jordan Mirror `IntMirror.{ZQ, ZO, ZA}` -/
 
 namespace IntMirror
 
@@ -284,7 +287,7 @@ end IntMirror
 
 open IntMirror
 
-/-! ## Section 2: Quaternionic Comparator Pentads `pentadFPlus` and `pentadFMinus` -/
+/-! ## Section 2: Five Quaternionic Atoms for Comparison, `pentadFPlus` and `pentadFMinus` -/
 
 def atomScale : Fin 5 → ℤ
   | 0 => 1
@@ -334,7 +337,8 @@ private theorem qPentadScaled_mK_quat :
 
 noncomputable section
 
-/-- Quaternionic comparator pentad obtained by replacing `octL` in `pentadF 4` with `+octK` (`+octI * octJ`). -/
+/-- Five quaternionic atoms for comparison, with `octL` in `pentadF 4` replaced by `+octK`
+(`+octI * octJ`). -/
 def pentadFPlus : Fin 5 → Albert
   | 0 => diagAtom 0
   | 1 => (1 / 2 : ℝ) • octDyad ![octOne, octOne, 0]
@@ -342,7 +346,8 @@ def pentadFPlus : Fin 5 → Albert
   | 3 => (1 / 2 : ℝ) • octDyad ![octOne, octJ, 0]
   | 4 => (1 / 2 : ℝ) • octDyad ![octOne, octK, 0]
 
-/-- Quaternionic comparator pentad obtained by replacing `octL` in `pentadF 4` with `-octK` (`-(octI * octJ)`). -/
+/-- Five quaternionic atoms for comparison, with `octL` in `pentadF 4` replaced by `-octK`
+(`-(octI * octJ)`). -/
 def pentadFMinus : Fin 5 → Albert
   | 0 => diagAtom 0
   | 1 => (1 / 2 : ℝ) • octDyad ![octOne, octOne, 0]
@@ -1756,7 +1761,8 @@ private theorem compl4_Y_cast (u : ZO) (F : Fin 5 → Albert)
     stepU4_eq (castZA_zCompl u F hF 1) h2 hs.2.2.1 (by norm_num) (by norm_num [atomScale])
   exact stepU4_eq (castZA_zCompl u F hF 2) h3 hs.2.2.2 (by norm_num) (by norm_num [atomScale])
 
-/-- Ten-letter square separating word `(X, yes 4, X^rev, yes 0)` of core appendix `app:cert`. -/
+/-- Ten-letter square separating word `(X, yes 4, X^rev, yes 0)` of
+appendix `app:cert` of the companion paper. -/
 def pentadSepWord10 : Word (Fin 5) :=
   [(2, false), (1, false), (3, false), (2, false), (4, true),
    (2, false), (3, false), (1, false), (2, false), (0, true)]

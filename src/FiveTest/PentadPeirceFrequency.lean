@@ -68,7 +68,8 @@ private theorem grade_coeff1 (a r : Fin 5) (k j : Fin 27) (h : m1Coeff r k j ≠
   obtain ⟨z,hz⟩ := exists_rowIndex_of_coeff_ne_zero _ _ he
   exact grade_m1 a r k (j,z) hz
 
-/-- Formal polynomial coordinates of left multiplication by the pentad chain. -/
+/-- Polynomial coordinates of the chain of the five atoms, built by successive left
+multiplications from the unit. -/
 def pentadChainPolynomial : List (Fin 5) → Fin 27 → Polynomial ℚ
   | [], j => C (unitVec j)
   | r :: L, j => ∑ k : Fin 27,

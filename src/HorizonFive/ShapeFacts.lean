@@ -6,6 +6,8 @@ public import NativeAtomReflections
 
 /-! # Shapes and values of the top-degree symbols (for the final assembly of companion `app:cert:h5`)
 
+The labels beginning eq:cer:h5 are those of the companion paper of version 2.
+
 * reduced-word combinatorics: `reducedB_append`, `reducedB_reverse`, `groupElt` and `reduceRW`
   facts (`groupElt_reduceRW`, `reduceRW_append`, cancellation of `v^R v`);
 * symbol shapes: a symbol of length at most five has degree at most nine; degree nine means

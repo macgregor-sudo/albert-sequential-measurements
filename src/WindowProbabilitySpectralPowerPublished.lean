@@ -3,7 +3,8 @@ module
 
 public import WindowProbabilitySpectralPowerSimplex
 
-/-! Identify the printed generic density with the actual normalized Gaussian Gram matrix. -/
+/-! Identify the generic density of the companion paper with the law of the actual
+normalized Gaussian Gram matrix. -/
 
 @[expose] public section
 noncomputable section
@@ -89,7 +90,7 @@ theorem aemeasurable_normalizedGramEigenvaluePair (m : ℕ) :
   filter_upwards [he] with Z hZ
   exact (normalizedGramEigenvaluePair_eq_of_chart m Z hZ).symm
 
-/-- The actual normalized matrix's ordered simplex spectrum has the printed density. -/
+/-- The actual normalized matrix's ordered simplex spectrum has this density. -/
 theorem lintegral_normalizedGramEigenvaluePair_eq_weight (m : ℕ) (g : ℝ × ℝ → ℝ≥0∞) (hg : Measurable g) :
     (∫⁻ Z, g (normalizedGramEigenvaluePair (m + 3) Z) ∂standardComplexGaussianMatrix (m + 3)) =
       (∫⁻ p in orderedEigenvalueSimplex, powerSimplexWeight m p)⁻¹ *
@@ -112,12 +113,12 @@ theorem lintegral_normalizedGramEigenvaluePair_eq_weight (m : ℕ) (g : ℝ × �
       exact (lintegral_map' hm (measurable_rawPowerHermitianGram m).aemeasurable).symm
     _ = _ := lintegral_traceNormalizedPowerSpectrum_eq_weight m g hg
 
-/-- The normalized printed eigenvalue density as a Borel measure on the ordered simplex. -/
+/-- The normalized eigenvalue density as a Borel measure on the ordered simplex. -/
 def normalizedPowerOrderedSimplexDensity (m : ℕ) : Measure (ℝ × ℝ) :=
   (∫⁻ p in orderedEigenvalueSimplex, powerSimplexWeight m p)⁻¹ •
     (volume.restrict orderedEigenvalueSimplex).withDensity (powerSimplexWeight m)
 
-/-- Exact equality of the actual normalized Gram spectrum law and the printed density. -/
+/-- Exact equality of the actual normalized Gram spectrum law and this density. -/
 theorem normalizedGramEigenvaluePair_law_eq_density (m : ℕ) :
     (standardComplexGaussianMatrix (m + 3)).map (normalizedGramEigenvaluePair (m + 3)) =
       normalizedPowerOrderedSimplexDensity m := by

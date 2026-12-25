@@ -5,7 +5,7 @@ public import ThreeAtomAndFourPoint
 public import FullSimplexCohomology
 public import Mathlib.Tactic.FinCases
 
-/-! The literal companion noncocycle and containment restriction maps. -/
+/-! The literal noncocycle and containment restriction maps of the companion paper of version 2. -/
 @[expose] public section
 noncomputable section
 
@@ -13,7 +13,7 @@ open scoped BigOperators
 
 namespace AlbertSequential
 
-/-- The ordered five atoms printed as the configuration `C`. -/
+/-- The ordered five atoms called the configuration `C` in the companion paper. -/
 def companionCConfig : Fin 5 → Albert := Fin.snoc fixedS (diagAtom 2)
 
 theorem companionCConfig_isAtom (i : Fin 5) : IsAtom (companionCConfig i) := by
@@ -85,7 +85,8 @@ theorem fourPointAtomCochain_not_cocycle :
   rw [companionCConfig_coboundary] at hc
   norm_num at hc
 
-/-- The value of the companion's containment presheaf on a family of indices. -/
+/-- The value of the companion's containment presheaf on a family of indices. The
+subalgebra of a `QuaternionicWindow` is a quaternionic subalgebra in the sense of the paper. -/
 def containingQuaternionicWindows {I : Type*} (p : I → Albert) (S : Set I) :
     Set QuaternionicWindow :=
   {Q | ∀ i ∈ S, p i ∈ Q.subalgebra.carrier}

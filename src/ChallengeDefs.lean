@@ -16,7 +16,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 /-!
 # Statements on sequential ideal measurements
 
-The comparison covers the Albert criterion, the four-point invariant, the tetrahedron
+The compared statements include the Albert criterion, the four-point invariant, the tetrahedron
 identities and the seven-press bounds. Tests are on trace-one idempotents. Word probabilities
 come from the quadratic updates in the Albert algebra and the palindromic projection product
 in the real, complex and quaternionic models.
@@ -92,7 +92,7 @@ def albertMatrix (x : Albert) : Fin 3 → Fin 3 → Octonion :=
     | 2, 1 => octConj (x.2 2)
     | _, _ => 0
 
-/-- The (non-associative) product of two octonionic 3×3 matrices. -/
+/-- The (nonassociative) product of two octonionic 3×3 matrices. -/
 def octMatrixMul (x y : Fin 3 → Fin 3 → Octonion) : Fin 3 → Fin 3 → Octonion :=
   fun i j => ∑ k : Fin 3, octMul (x i k) (y k j)
 
@@ -252,7 +252,7 @@ def QuaternionicRepresentation.probability {n : ℕ} {H : Type v} [NormedAddComm
   M.state (wordOperator M.projection w)
 
 /-- An algebraic model of `n` tests: self-adjoint idempotents in a real `*`-algebra and a
-real-linear functional that is Hermitian, positive on `x* x` and normalised. -/
+real-linear functional that is Hermitian, positive on `x* x` and normalized. -/
 structure AlgebraicModel (n : ℕ) (A : Type v) [Ring A] [StarRing A] [Algebra ℝ A]
     [StarModule ℝ A] where
   /-- The element `P_i` of test `i`. -/
@@ -290,7 +290,7 @@ def NoRepresentationOn {n : ℕ} (p : Fin n → Albert) (ρ : Albert) (W : Set (
 /-! ## The four-point invariant -/
 
 /-- The thirteen traces of four atoms: transition probabilities `o_{ij} = ⟨p_i, p_j⟩`, shape
-traces `R_{ijk} = ⟨p_i ∘ p_j, p_k⟩`, double-pair traces `t₁, t₂, t₃`. This one is the transition
+invariants `R_{ijk} = ⟨p_i ∘ p_j, p_k⟩`, double-pair traces `t₁, t₂, t₃`. This one is the transition
 probability `o_{ij} = ⟨p_i, p_j⟩ = tr(p_i ∘ p_j)`. -/
 def overlap (p : Fin 4 → Albert) (i j : Fin 4) : ℝ := tracePairing (p i) (p j)
 /-- The shape invariant `R_{ijk} = ⟨p_i ∘ p_j, p_k⟩ = tr((p_i ∘ p_j) ∘ p_k)` of three of the atoms. -/
@@ -329,7 +329,9 @@ def rankOne (v : Fin 3 → Octonion) : Albert :=
   (fun i => octNormSq (v i),
     ![octMul (v 0) (octConj (v 1)), octMul (v 0) (octConj (v 2)), octMul (v 1) (octConj (v 2))])
 
-/-- The maximiser `M`: `v_A = (1,0,0)`, `v_B = (1,√2,0)/√3`, `v_C = (1,i,1)/√3`,
+/-- A quadruple `M` at which the four-point invariant is largest (proved in the library; no compared
+statement uses `M`):
+`v_A = (1,0,0)`, `v_B = (1,√2,0)/√3`, `v_C = (1,i,1)/√3`,
 `v_D = (1,j,ℓ)/√3`. -/
 def quadrupleM : Fin 4 → Albert :=
   let s := 1 / Real.sqrt 3
@@ -350,9 +352,9 @@ def quadrupleS : Fin 4 → Albert :=
 
 /-- A unital Jordan subalgebra `B` of `J` is *special*: an injective, real-linear, unital Jordan
 homomorphism maps it into the complex Hermitian `d × d` matrices for some `d > 0`, whose Jordan
-product is `(XY + YX)/2`. This is a finite-dimensional form of the papers' notion (isomorphism onto a
-Jordan algebra of self-adjoint operators on a complex Hilbert space); for subalgebras of `J` the two
-agree. -/
+product is `(XY + YX)/2`. The paper calls a Jordan algebra special when it is isomorphic to a Jordan
+subalgebra of an associative algebra with the product `(XY + YX)/2`; for unital subalgebras of `J`
+the two agree. -/
 def JordanSubalgebra.IsSpecial (B : JordanSubalgebra) : Prop :=
   ∃ (d : ℕ) (f : B.carrier →ₗ[ℝ] Matrix (Fin d) (Fin d) ℂ), 0 < d ∧ Function.Injective f ∧
     (∀ x, (f x).IsHermitian) ∧ f ⟨albertUnit, B.unit_mem⟩ = 1 ∧
@@ -371,10 +373,10 @@ def ProjectiveRepresentation.HasDensityState {n d : ℕ}
 
 /-- The pair-overlap scalars indexed by the four tests. -/
 abbrev OverlapData := Fin 4 → Fin 4 → ℝ
-/-- The triangle trace scalars indexed by triples of the four tests. -/
+/-- The shape-invariant scalars indexed by triples of the four tests. -/
 abbrev TriangleData := Fin 4 → Fin 4 → Fin 4 → ℝ
 
-/-- The idempotence and corner identities used in the tetrahedron calculation. -/
+/-- The idempotence and corner relations used in the tetrahedron calculation. -/
 structure CornerRelationsAtOrder {A : Type*} [NonUnitalRing A] [Module ℝ A]
     (X : Fin 4 → A) (o : OverlapData) (R : TriangleData)
     (j k l m : Fin 4) (Q : Fin 3 → ℝ) : Prop where
@@ -395,12 +397,12 @@ structure CornerRelationsAtOrder {A : Type*} [NonUnitalRing A] [Module ℝ A]
 def tetrahedronTriangleRadius (o : OverlapData) (j k l : Fin 4) : ℝ :=
   Real.sqrt (o j k * o k l * o l j)
 
-/-- Product of the three triangle radii at the selected base. -/
+/-- Product of the three normalizing square roots at the base `j`. -/
 def tetrahedronRadiusProduct (o : OverlapData) (j k l m : Fin 4) : ℝ :=
   tetrahedronTriangleRadius o j k l * tetrahedronTriangleRadius o j l m *
     tetrahedronTriangleRadius o j m k
 
-/-- The printed normalized statistic, for the actual three ordered
+/-- The tetrahedron statistic of the paper, for the actual three ordered
 quadruple scalars (Q_{j;klm},Q_{j;lmk},Q_{j;mkl}). -/
 def tetrahedronNormalizedAtOrder (o : OverlapData) (R : TriangleData)
     (j k l m : Fin 4) (Q : Fin 3 → ℝ) : ℝ :=
@@ -421,7 +423,8 @@ def tetrahedronNormalizedAtOrder (o : OverlapData) (R : TriangleData)
   let S := c1 * c2 * c3 - c1 * M23 - c2 * M13 - c3 * M12
   M.det - (c4 - S) ^ 2
 
-/-- The four-point polynomial in edge, triangle and double-pair data. -/
+/-- The four-point invariant as a polynomial in the overlaps, the shape invariants and the
+combinations `ω_r` of the double-pair traces. -/
 def fourPointOmegaPoly
     (oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD ω1 ω2 ω3 : ℝ) : ℝ :=
   oAB * oAC * oAD * oBC * oBD * oCD
@@ -434,7 +437,8 @@ def fourPointOmegaPoly
     + 2 * ω3 * (RABC * RBCD * oAD + RABD * RACD * oBC)
     - 2 * ω1 * ω2 * ω3
 
-/-- The four-point polynomial in the six overlaps, four triangle traces and three double-pair traces. -/
+/-- The four-point invariant as a polynomial in the six overlaps, four shape invariants and three
+double-pair traces. -/
 def fourPointTracePoly
     (oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD t1 t2 t3 : ℝ) : ℝ :=
   fourPointOmegaPoly oAB oAC oAD oBC oBD oCD RABC RABD RACD RBCD
@@ -450,7 +454,7 @@ def unorderedPairClass (a b : Fin 4) : Fin 3 :=
 def tetraQOfTraces (t : Fin 3 → ℝ) (j k l m : Fin 4) : ℝ :=
   t (unorderedPairClass j m) + t (unorderedPairClass j k) - t (unorderedPairClass j l)
 
-/-- The normalized statistic from the thirteen trace values. -/
+/-- The tetrahedron statistic from the thirteen trace values. -/
 def tetrahedronStatisticOfTraces (σ : Equiv.Perm (Fin 4))
     (o : OverlapData) (R : TriangleData) (t : Fin 3 → ℝ) : ℝ :=
   tetrahedronNormalizedAtOrder o R (σ 0) (σ 1) (σ 2) (σ 3)

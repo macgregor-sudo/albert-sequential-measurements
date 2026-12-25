@@ -21,7 +21,7 @@ upper entries of the resulting Hermitian matrix before pivot scaling. -/
 def unitLowerComplexCholesky (z w v : ℂ) : ComplexMatrix3 :=
   !![1, 0, 0; star z, 1, 0; star w, star v, 1]
 
-/-- Columns of the exact pivot-scaled complex Cholesky chart. -/
+/-- The Hermitian matrix of the pivot-scaled complex Cholesky chart. -/
 def complexCholeskyMatrix (r : Fin 3 → ℝ) (z w v : ℂ) : ComplexMatrix3 :=
   let L := unitLowerComplexCholesky z w v
   L * Matrix.diagonal (fun i => (r i : ℂ)) * L.conjTranspose

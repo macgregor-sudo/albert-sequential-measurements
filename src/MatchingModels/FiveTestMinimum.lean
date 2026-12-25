@@ -5,9 +5,9 @@ public import MatchingModels.FiveTestLowerBound
 public import FiveTest.Main
 
 /-!
-# Minimum Separating Word Length (`cor:five:minimum` equality)
+# Minimum Separating Word Length (equality in `cor:five:minimum` of the companion paper)
 
-Composes the explicit 12-dimensional Class-(I) comparators from `MatchingModels.FiveTestLowerBound`
+Composes the explicit 12-dimensional class (I) models from `MatchingModels.FiveTestLowerBound`
 with the unconditional non-reproducibility upper bounds from `FiveTest.Main` (`cor_five_minimum_upper_p0`,
 `cor_five_minimum_upper_e3`, `five_short_p0_hilbert`, `five_short_e3_hilbert`,
 `five_short_p0_quaternionic`, `five_short_e3_quaternionic`) to establish `cor:five:minimum`:
@@ -16,8 +16,9 @@ with the unconditional non-reproducibility upper bounds from `FiveTest.Main` (`c
 * `L_min(e / 3) = 11`,
 
 as exact `IsLeast` and `sInf` theorems across real Hilbert (`ℝ`), complex Hilbert (`ℂ`),
-quaternionic (`QuaternionicOperatorStructure`), full Class-(I), and `AlgebraicProjectiveData`
-sequential projective models.
+quaternionic (`QuaternionicOperatorStructure`) and full class (I) sequential projective
+representations, and across algebraic models (`AlgebraicProjectiveData`). The Hilbert spaces and
+algebras range over `Type`.
 -/
 
 @[expose] public section
@@ -28,22 +29,22 @@ namespace AlbertSequential.MatchingModels
 
 open AlbertSequential.FiveTest
 
-/-- `NoRealHilbertMatch ρ L`: no real Hilbert projective model reproduces `pentadF` from `ρ`
-through word length `L`. -/
+/-- `FiveTestSeparatesRealHilbert ρ L`: no real sequential projective representation reproduces
+`pentadF` from `ρ` through word length `L`. -/
 def FiveTestSeparatesRealHilbert (ρ : Albert) (L : ℕ) : Prop :=
   ∀ {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (M : HilbertProjectiveData (Fin 5) ℝ H),
     ¬ (∀ w : Word (Fin 5), w.length ≤ L → M.probability w = nativeWordProbability pentadF ρ w)
 
-/-- `FiveTestSeparatesComplexHilbert ρ L`: no complex Hilbert projective model reproduces
-`pentadF` from `ρ` through word length `L`. -/
+/-- `FiveTestSeparatesComplexHilbert ρ L`: no complex sequential projective representation
+reproduces `pentadF` from `ρ` through word length `L`. -/
 def FiveTestSeparatesComplexHilbert (ρ : Albert) (L : ℕ) : Prop :=
   ∀ {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (M : HilbertProjectiveData (Fin 5) ℂ H),
     ¬ (∀ w : Word (Fin 5), w.length ≤ L → M.probability w = nativeWordProbability pentadF ρ w)
 
-/-- `FiveTestSeparatesQuaternionic ρ L`: no quaternionic projective model reproduces `pentadF`
-from `ρ` through word length `L`. -/
+/-- `FiveTestSeparatesQuaternionic ρ L`: no quaternionic sequential projective representation
+reproduces `pentadF` from `ρ` through word length `L`. -/
 def FiveTestSeparatesQuaternionic (ρ : Albert) (L : ℕ) : Prop :=
   ∀ {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     {Q : QuaternionicOperatorStructure H} (M : QuaternionicProjectiveData (Fin 5) Q),
@@ -57,8 +58,8 @@ def FiveTestSeparatesClassI (ρ : Albert) (L : ℕ) : Prop :=
   FiveTestSeparatesComplexHilbert ρ L ∧
   FiveTestSeparatesQuaternionic ρ L
 
-/-- `FiveTestSeparatesAlgebraic ρ L`: no `AlgebraicProjectiveData` model reproduces `pentadF` from
-`ρ` through word length `L`. -/
+/-- `FiveTestSeparatesAlgebraic ρ L`: no algebraic model (`AlgebraicProjectiveData`) reproduces
+`pentadF` from `ρ` through word length `L`. -/
 def FiveTestSeparatesAlgebraic (ρ : Albert) (L : ℕ) : Prop :=
   ∀ {A : Type} [Ring A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
     [SMulCommClass ℝ A A] [StarModule ℝ A] (M : AlgebraicProjectiveData (Fin 5) A),

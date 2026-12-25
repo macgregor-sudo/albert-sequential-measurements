@@ -6,10 +6,10 @@ public import OrbitPeirceLifts
 public import OrbitExpectation
 
 /-!
-Complete abstract assembly of all-history cyclic reconstruction. Every
+Complete abstract proof of the all-history cyclic reconstruction. Every
 native atom/reflection/Peirce input is explicit. The target pair relations,
 linear well-definedness, Jordan preservation and expectation are conclusions,
-not fields of an assumed reconstruction contract.
+not assumptions.
 -/
 @[expose] public section
 noncomputable section

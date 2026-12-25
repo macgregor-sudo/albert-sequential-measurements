@@ -63,7 +63,8 @@ theorem orderedMatrixEigenvaluePair_inducedFour_law_eq_density :
     exact orderedMatrixEigenvaluePair_of_isHermitian _ (normalizedComplexGram_isHermitian 4 Z)
   rw [hEq, normalizedFourColumnEigenvaluePair_law_eq_density]
 
-/-- The ordered eigenvalues of the actual projected invariant Albert atom have the ordered density. -/
+/-- The ordered eigenvalues of the projection (shadow) of an atom drawn from an
+automorphism-invariant probability have the ordered density. -/
 theorem projectedAlbertAtom_orderedEigenvalueLaw_eq_density (W : ComplexWindow)
     (μ : Measure Albert) [IsProbabilityMeasure μ] (hμ : ∀ᵐ p ∂μ, IsAtom p)
     (hinv : ∀ (f : Albert ≃ₗ[ℝ] Albert),
@@ -76,7 +77,8 @@ theorem projectedAlbertAtom_orderedEigenvalueLaw_eq_density (W : ComplexWindow)
   rw [← hSpec.map_map_of_aemeasurable (measurable_projectedMatrix W).aemeasurable,
     hW, orderedMatrixEigenvaluePair_inducedFour_law_eq_density]
 
-/-- Relabelling the actual projected spectrum uniformly gives the density on the whole simplex. -/
+/-- Relabelling the eigenvalues of this projection uniformly gives
+the density on the whole simplex. -/
 theorem projectedAlbertAtom_uniformlyRelabelledEigenvalueLaw_eq_density (W : ComplexWindow)
     (μ : Measure Albert) [IsProbabilityMeasure μ] (hμ : ∀ᵐ p ∂μ, IsAtom p)
     (hinv : ∀ (f : Albert ≃ₗ[ℝ] Albert),

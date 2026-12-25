@@ -31,7 +31,8 @@ theorem exists_sharpDilation_of_defect_bound {d m : ℕ} {X : Type*}
   exact Classical.choice (exists_optimalBinaryFrameChoice (krausEffect_positive _)
     (by rw [← r.no_effect]; exact krausEffect_positive _) (bound x) hd)
 
-/-- Companion Proposition 6.4, with the maximum over the actual menu. -/
+/-- Proposition 6.4 of the companion paper of version 2, with the maximum over the actual set
+of tests. -/
 theorem exists_optimalSharpDilation {d : ℕ} {X : Type*} [Fintype X]
     (r : BinaryKrausRealization d X) :
     let m := menuDefectRank (fun x => krausEffect (r.kraus x true))

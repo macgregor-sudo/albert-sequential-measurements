@@ -24,7 +24,7 @@ theorem nativeChronologicalMap_append (p : ι → Albert) (u v : Word ι) :
   ext x
   simp only [LinearMap.comp_apply,nativeChronologicalMap_apply,nativeBranchState,List.foldl_append]
 
-/-- Core Remark 4.2, including the state space dimension and the trace readout. -/
+/-- Remark 4.2 of version 2, including the state space dimension and the trace readout. -/
 theorem native_chronological_composition (p : ι → Albert) :
     Module.finrank ℝ Albert = 27 ∧
     (∀ (u v w : Word ι), nativeChronologicalMap p (u++v++w) =

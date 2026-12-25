@@ -11,7 +11,7 @@ open scoped ComplexOrder
 namespace AlbertSequential
 
 /-- With the established input-first Choi convention, this transpose is the
-usual effect Phi*(I). Kraus binding identifies it with sum K* K. -/
+usual effect Phi*(I). The Kraus form identifies it with sum K* K. -/
 def matrixMapEffect {d : ℕ} (Phi : ComplexMatrix d →ₗ[ℂ] ComplexMatrix d) :
     ComplexMatrix d := (choiOutputTrace (linearMapChoi Phi)).transpose
 

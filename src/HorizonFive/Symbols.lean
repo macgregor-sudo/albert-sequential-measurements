@@ -6,6 +6,9 @@ public import JordanPeircePositiveMultiplication
 
 /-! # Canonical relations and canonical symbols (companion `app:cert:h5`, "From words to symbols", second half)
 
+In this file "the paper", and the labels beginning lem:cer:h5 and eq:cer:h5, refer to the
+companion paper of version 2.
+
 For a symmetry `s` of a unital Jordan algebra, `A_s = 2L_s`, `C_s = U_s` satisfy
 (eq:cer:h5:canon): `A_s² = 2(id + C_s)`, `A_s C_s = C_s A_s = A_s`, `C_s² = id`, `C_s e = e`.
 All of them follow from `s ∘ s = e` and the Peirce cubic `L_s³ = L_s` (`CanonRelations.ofCube`).
@@ -17,8 +20,8 @@ A *symbol* (`isSymbol`) is an operator word with adjacent operators on different
 last operator is an `A` (or the empty word).  `normalize` rewrites every operator word into a
 combination of symbols with no more operators, preserving the value in every target satisfying
 the canonical relations (`evalOps_normalize`).  Hence the paper's (eq:cer:h5:goal)
-(`SymbolTransfer5`) implies `OperatorWordTransfer5`, hence the horizon-five clause
-(`horizonFive_of_symbolTransfer`).
+(`SymbolTransfer5`) implies `OperatorWordTransfer5`, hence `HorizonFiveClause`, the
+statement for words of length at most five (`horizonFive_of_symbolTransfer`).
 
 Also proved: the contraction identity `L_s U_s = L_s` used in lem:cer:h5:refl(b), in the form
 `ς(tut) ∘ ς(t) = ς(u) ∘ ς(t)` (`native_reflection_contraction`). -/
@@ -33,7 +36,7 @@ open AlbertSequential AlbertSequential.NativeAnalysis
 namespace JTarget
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] (T : JTarget E)
 
-/-- The canonical relations (eq:cer:h5:canon) for the letter values `v`. -/
+/-- The canonical relations (eq:cer:h5:canon) for the values `v` of the variables. -/
 structure CanonRelations (v : Test → E) : Prop where
   AA : ∀ i y, T.Aop (v i) (T.Aop (v i) y) = (2 : ℝ) • (y + T.Uop (v i) y)
   AC : ∀ i y, T.Aop (v i) (T.Uop (v i) y) = T.Aop (v i) y
@@ -395,7 +398,7 @@ theorem operatorTransfer_of_symbolTransfer (h : SymbolTransfer5) : OperatorWordT
   rw [← ha]
   exact h p hp G hGmem (by rw [hs]; exact h0)
 
-/-- **Reduction proved**: the paper's (eq:cer:h5:goal) implies the horizon-five clause. -/
+/-- **Reduction proved**: the paper's (eq:cer:h5:goal) implies `HorizonFiveClause`. -/
 theorem horizonFive_of_symbolTransfer (h : SymbolTransfer5) : HorizonFiveClause :=
   horizonFive_of_operatorTransfer (operatorTransfer_of_symbolTransfer h)
 

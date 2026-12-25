@@ -4,14 +4,14 @@ module
 
 public import LengthSeven.GramTable.Instances
 
-/-! # Lemma A: walk lemmas
+/-! # Lemma A (lem:cer:gram28): walk lemmas
 
 One lemma per walk value, for generic letters `x, y, z` (an ordering of `B, C, D`), proved from
 `UsedRules` by replaying its rule steps: each step lemma (`stepR1`, `stepR2`, `stepL2`, `stepY`,
 `stepD` of `Rules.lean`) gives one scalar relation among walk values, earlier walk lemmas at
-permuted letters supply the known values, and `linear_combination` closes the goal.  Trace atoms
-are first brought to the normal form `o a b`, `R a b c` with `0 < x < y < z` in argument order
-(`walk_nf`). -/
+permuted letters supply the known values, and `linear_combination` closes the goal.  The symbols
+`o`, `R`, `ω` are first brought to the normal form `o a b`, `R a b c` with `0 < x < y < z` in
+argument order (`walk_nf`). -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -21,7 +21,7 @@ namespace AlbertSequential.LengthSeven.LemmaA
 open AlbertSequential AlbertSequential.LengthSeven
 
 set_option hygiene false in
-/-- Unfold pattern evaluation and chains; sort the arguments of the trace atoms. -/
+/-- Unfold pattern evaluation and chains; sort the arguments of the symbols `o`, `R`, `ω`. -/
 local macro "walk_nf" : tactic =>
   `(tactic| (try simp only [List.map_cons, List.map_nil, PL.ev_A, PL.ev_X, PL.ev_Y, PL.ev_Z,
     List.getLastD_cons, List.getLastD_nil, TraceData.chainProd, WalkForm.L_nil,

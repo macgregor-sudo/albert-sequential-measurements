@@ -12,19 +12,19 @@ public import AlbertUniformSeparation
 /-!
 # Representation-side bridge: every Challenge model is a development algebraic model
 
-The development's exclusion theorems are proved for its algebraic comparator class
+The development's exclusion theorems are proved for its class of algebraic models
 `AlbertSequential.AlgebraicProjectiveData` (self-adjoint idempotents in a real `*`-algebra, a
-Hermitian, positive, normalised real functional). Each of the Challenge's three model classes yields
-such data with the same word probabilities:
+Hermitian, positive, normalized real functional). Each of the Challenge's three kinds of model
+yields such data with the same word probabilities:
 
 * `AlgebraicModel n A`: the same data (`ofAlgebraicModel`).
 * `ProjectiveRepresentation n 𝕜 H`: the bounded operators regarded as a real algebra
-  (`HilbertOperatorAlgebra 𝕜 H`), with the functional `T ↦ Re φ(T)` symmetrised through the
+  (`HilbertOperatorAlgebra 𝕜 H`), with the functional `T ↦ Re φ(T)` symmetrized through the
   self-adjoint part (`ofProjectiveRepresentation`). A positive `𝕜`-linear state need not be
   Hermitian on all operators when `𝕜 = ℝ`; only its values on self-adjoint elements are used, and
   word operators are self-adjoint.
 * `QuaternionicRepresentation n S`: the `ℍ`-linear operators themselves, a real `*`-algebra, with
-  the given state symmetrised the same way (`ofQuaternionicRepresentation`). No identification of
+  the given state symmetrized the same way (`ofQuaternionicRepresentation`). No identification of
   the commutant with the development's `QuaternionicOperatorStructure` is needed.
 
 The only algebraic identity used is the palindrome identity `Q₁⋯Q_m⋯Q₁ = (Q_m⋯Q₁)* (Q_m⋯Q₁)` for
@@ -127,7 +127,7 @@ theorem wordOperator_map {A B F : Type*} [Ring A] [Ring B] [FunLike F A B] [Ring
   rw [map_mul, map_list_prod, map_list_prod, List.map_reverse, List.map_dropLast, List.map_map]
   simp only [Function.comp_def, hQ]
 
-/-! ### From a real functional to the development's algebraic comparator -/
+/-! ### From a real functional to the development's algebraic model -/
 
 section Functional
 
@@ -143,8 +143,8 @@ def restrictSelfAdjoint (f : A →ₗ[ℝ] ℝ) : selfAdjoint A →ₗ[ℝ] ℝ 
     rw [show ((r • x : selfAdjoint A) : A) = r • (x : A) from rfl, map_smul]
     rfl
 
-/-- Self-adjoint idempotents and a normalised real functional, nonnegative on `x* x`, give the
-development's algebraic comparator data (the functional is replaced by its value on the
+/-- Self-adjoint idempotents and a normalized real functional, nonnegative on `x* x`, give the
+development's algebraic model data (the functional is replaced by its value on the
 self-adjoint part, which changes nothing on self-adjoint elements). -/
 def ofFunctional (P : Fin n → A) (hidem : ∀ i, P i * P i = P i) (hstar : ∀ i, star (P i) = P i)
     (f : A →ₗ[ℝ] ℝ) (h1 : f 1 = 1) (hpos : ∀ x, 0 ≤ f (star x * x)) :

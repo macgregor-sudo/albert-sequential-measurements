@@ -3,7 +3,7 @@ module
 
 public import HilbertTracePairing
 
-/-! Polarization of the basis-independent Hilbert–Schmidt mass and trace pairing. -/
+/-! Polarization of the basis-independent squared Hilbert–Schmidt norm and trace pairing. -/
 
 @[expose] public section
 
@@ -57,7 +57,7 @@ private theorem tsum_re_inner_eq_mass_difference (C B : H →L[𝕜] H)
   rw [add_apply, sub_apply, norm_add_sq (𝕜 := 𝕜), norm_sub_sq (𝕜 := 𝕜)]
   ring
 
-/-- The actual real diagonal of the product of two Hilbert–Schmidt maps equals their native
+/-- The actual real diagonal of the product of two Hilbert–Schmidt maps equals their
 Hilbert–Schmidt inner pairing, and the two diagonals may use different Hilbert bases. -/
 theorem tsum_re_diagonal_comp_adjoint_eq (c : HilbertBasis κ 𝕜 H) (C B : H →L[𝕜] H)
     (hC : hilbertSchmidtMassSq b C ≠ ∞) (hB : hilbertSchmidtMassSq b B ≠ ∞) :
@@ -85,7 +85,7 @@ theorem tsum_re_diagonal_comp_adjoint_eq (c : HilbertBasis κ 𝕜 H) (C B : H �
 
 variable [Algebra ℝ (H →L[𝕜] H)] [IsScalarTower ℝ 𝕜 (H →L[𝕜] H)]
 
-/-- Exact evaluation of the weighted native trace on the summable positive dyads of a factor. -/
+/-- Exact evaluation of the weighted trace on the summable positive dyads of a factor. -/
 theorem signedTracePairing_eq_factor_sum (c : HilbertBasis κ 𝕜 H) (A B : H →L[𝕜] H)
     (T : signedFiniteTrace b) (hT : B ∘L ContinuousLinearMap.adjoint B = T.val)
     (hB : hilbertSchmidtMassSq b B ≠ ∞) :
@@ -97,7 +97,7 @@ theorem signedTracePairing_eq_factor_sum (c : HilbertBasis κ 𝕜 H) (A B : H �
   rw [← hT]
   exact tsum_re_diagonal_comp_adjoint_eq b c (A ∘L B) B hAB hB
 
-/-- On positive factors the trace pairing is the squared Hilbert–Schmidt mass of the
+/-- On positive factors the trace pairing is the squared Hilbert–Schmidt norm of the
 composed factors. This gives positivity and identifies the zero pairing with `A T = 0`. -/
 theorem signedTracePairing_nonneg_zero_iff_of_factors
     (A F B : H →L[𝕜] H) (T : signedFiniteTrace b)
@@ -149,7 +149,7 @@ section Complex
 
 variable [InnerProductSpace ℂ H]
 
-/-- The weighted native trace is nonnegative on positive complex operators and vanishes exactly
+/-- The weighted trace is nonnegative on positive complex operators and vanishes exactly
 when the input is supported in the effect's kernel. -/
 theorem complex_signedTracePairing_nonneg_zero_iff (c : HilbertBasis ι ℂ H)
     (A : H →L[ℂ] H) (T : signedFiniteTrace c) (hA : A.IsPositive) (hT : T.val.IsPositive) :
@@ -165,7 +165,7 @@ section Real
 
 variable [InnerProductSpace ℝ H]
 
-/-- The weighted native trace is nonnegative on positive real operators and vanishes exactly
+/-- The weighted trace is nonnegative on positive real operators and vanishes exactly
 when the input is supported in the effect's kernel. -/
 theorem real_signedTracePairing_nonneg_zero_iff (c : HilbertBasis ι ℝ H)
     (A : H →L[ℝ] H) (T : signedFiniteTrace c) (hA : A.IsPositive) (hT : T.val.IsPositive) :

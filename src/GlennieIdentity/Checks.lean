@@ -15,7 +15,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Verification, Axiom Audit, and Non-Vacuity / Sharpness Controls (`BlockA`)
 
-Consumer and audit module covering every headline declaration of
+Examples and axiom audit covering every headline declaration of
 (`BlockA.GlennieBimodule`, `BlockA.GlennieWindowTrace`, `BlockA.GlennieDefect`,
 `GlennieIdentity.GlennieGeneral`, `BlockA.SecondOrderResidual`, and `GlennieIdentity.Statements.GlennieGeneral`)
 plus non-vacuity and sharpness controls:
@@ -25,10 +25,13 @@ plus non-vacuity and sharpness controls:
    and `AppF.glennie_maximizer` (`2^24/3^9`).
 2. Degenerate 4-atom controls (`diagAtom 0, diagAtom 0, diagAtom 1, diagAtom 2` and four
    distinct quaternionic atoms in `standardQuaternionicWindow`) with `LHS = 0 = RHS`.
-3. `cor:so:residual` non-vacuity on actual projective equalities (`eq:cer:extraeq` and
-   repetition equality) along explicit `C³` curves of atoms leaving `standardComplexWindow`.
-4. Off-window state sharpness (`Q ≠ 0`, `ρ ∉ W`, `IsDensity ρ`) for `cor:so:residual`,
+3. `cor:so:residual` (companion paper) non-vacuity on actual projective equalities
+   (`eq:cer:extraeq` of version 2 of the paper, and repetition equality) along explicit `C³`
+   curves of atoms leaving `standardComplexWindow`.
+4. Sharpness for a state outside `W` (`Q ≠ 0`, `ρ ∉ W`, `IsDensity ρ`) for `cor:so:residual`,
    showing why `ρ ∈ W` is genuinely required to improve `O(t²)` to `O(t³)`.
+
+A complex window is a complex subalgebra in the sense of the paper.
 -/
 
 @[expose] public section
@@ -428,7 +431,7 @@ theorem glennie_degenerate_diagonal_control :
   refine ⟨hatom, hN, hA0, hF0, hLHS, ?_⟩
   rw [hA0, mul_zero]
 
-/-- Non-repeated degenerate 4-atom control: four distinct non-orthogonal atoms
+/-- Non-repeated degenerate 4-atom control: four distinct nonorthogonal atoms
 `fixedS 0, fixedS 1, fixedS 2, qD` inside `standardQuaternionicWindow`, where `N(p_A+p_B+p_C) = 1/6 ≠ 0`
 and `tripleDelta ≠ 0`, yet `𝒜 = 0`, `F = 0`, and `LHS = 0 = RHS`. -/
 theorem glennie_degenerate_quaternionic_control :
@@ -862,7 +865,7 @@ theorem cor_so_residual_nonvacuity_extraeq :
         extraEqCurve_contDiff extraEqCurve_isAtom extraEqCurve_base
     exact ⟨hr, hr0, hdr0, hQ, hbigO, hprob⟩
 
-/-! ## Section 3: Off-Window State Sharpness (`Q ≠ 0`, `ρ ∉ W`, `⟨ρ, r(t)⟩ ≠ O(t³)`) -/
+/-! ## Section 3: Sharpness for a State Outside `W` (`Q ≠ 0`, `ρ ∉ W`, `⟨ρ, r(t)⟩ ≠ O(t³)`) -/
 
 def subJ {n : ℕ} (x y : JTerm n) : JTerm n := .add x (.smul (-1) y)
 def twoJ {n : ℕ} (x : JTerm n) : JTerm n := .add x x

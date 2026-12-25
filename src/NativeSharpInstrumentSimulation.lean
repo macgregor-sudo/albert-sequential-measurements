@@ -4,9 +4,9 @@ module
 public import NativeSupportedInstrumentSimulation
 public import RealSupportedSharpDilation
 
-/-! Thin join to the SAME-CHOICE sharp dilation. SharpDilationData d
-has ambient dimension d+d: base69 gives138 and base68 gives136. The maps are
-sharp projection updates followed by channels, not ideal projective updates. -/
+/-! Applies the sharp dilation to the supported real instruments constructed
+before. SharpDilationData d has ambient dimension d+d: base 69 gives 138 and base 68 gives 136. The
+maps are sharp projection updates followed by channels, not ideal projective updates. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

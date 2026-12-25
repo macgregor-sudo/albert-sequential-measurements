@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 
 /-! Norm bounds for positive unital states follow from the order-unit cone
 inequality, without assuming normality, continuity or a density representation.
-Actual bounded-operator order-unit bindings are in `BoundedOperatorOrderUnit`.
+The order-unit bounds for actual bounded operators are in `BoundedOperatorOrderUnit`.
 -/
 @[expose] public section
 noncomputable section

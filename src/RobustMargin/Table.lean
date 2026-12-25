@@ -7,10 +7,11 @@ public import Mathlib.Tactic.FinCases
 /-! # Octonionic table values on the words of the decompositions
 
 `TraceTable` holds thirteen rational trace values; `TraceTable.Holds T τ` says `τ` has them.
-`fvalQ` evaluates a table word by (W1)/(W2) (`TableValues.chain`, `TableValues.oneNo`), and
-`Defect.xok` checks that a defect's constant is the purity constant of its shape, so that the
-residual functional `X = g(t q v v̄ q) − 2c g(t q v) + c² g(t q)` vanishes on every table with
-`TableValues` (`TableValues.mid*`/`long*`).  Soundness: `fvalQ_sound`, `xok_sound`. -/
+`fvalQ` evaluates a table word by the rules (W1) for yes histories and (W2) for words with one no
+(`TableValues.chain`, `TableValues.oneNo`), and `Defect.xok` checks that a defect's constant is the
+purity constant of its shape, so that the residual functional
+`X = g(t q v v̌ q) − 2c g(t q v) + c² g(t q)`, where `v̌ = purityMirror v`, vanishes on every table
+with `TableValues` (`TableValues.mid*`/`long*`).  Soundness: `fvalQ_sound`, `xok_sound`. -/
 
 set_option autoImplicit false
 @[expose] public section

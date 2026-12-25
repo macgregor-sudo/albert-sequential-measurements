@@ -5,6 +5,9 @@ public import HorizonFive.Assembly
 
 /-! # Infrastructure for lem:cer:h5:lift (recognition through length five)
 
+In this file "the paper", and the labels beginning lem:cer:h5 and eq:cer:h5, refer to the
+companion paper of version 2.
+
 * `RecognitionThroughFivePos`: the typed statement `RecognitionThroughFive` of `Lemmas.lean`
   restricted to `1 ≤ n`.  The unrestricted typed statement is unsatisfiable at `n = 0`
   (`not_recognitionThroughFive`): for `y = 0` it asks for a Jordan expression of degree `0` that
@@ -51,7 +54,7 @@ theorem not_recognitionThroughFive : ¬ RecognitionThroughFive := by
 
 /-! ## Notation for lifts and their special values -/
 
-/-- The letter `x_i`. -/
+/-- The variable `x_i`. -/
 def jX (i : Test) : JPoly Test := .var i
 /-- The Jordan product `a ∘ b`. -/
 def jM (a b : JPoly Test) : JPoly Test := .mul a b

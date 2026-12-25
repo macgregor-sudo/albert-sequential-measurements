@@ -6,7 +6,7 @@ public import Glennie.Native
 
 /-! Literal six-coordinate equivalence to the recovered compact real model.
 The old model is an isolated proof representation. No old native norm or
-coordinatewise multiplication instance is installed on the current carriers.
+coordinatewise multiplication instance is installed on `Octonion` or `Albert`.
 Both products below are the explicit symmetrized binary octonion-matrix product. -/
 
 @[expose] public section

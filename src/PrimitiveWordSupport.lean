@@ -3,8 +3,8 @@ module
 
 public import PrimitiveResidualOccurrences
 
-/-! Literal finite primitive access lists: multiplicities and actual word
-lengths, rather than a reduced/deduplicated purity ledger. -/
+/-! Literal finite lists of the words used for primitives, with multiplicities and actual word
+lengths, rather than a list of purity relations with repetitions removed. -/
 @[expose] public section
 namespace AlbertSequential
 

@@ -7,8 +7,9 @@ public import MatchingModels.QuatPair
 /-!
 # thm:eleven with its side assertion
 
-Core `thm:eleven` states, for four atoms with `𝒜 > 0`, that "all six transition probabilities lie
-in `(0,1)`", then (a)–(c). `BlockB.thm_eleven_full` proves the list facts and (a)–(c);
+`thm:eleven` of version 2 of the paper states, for four atoms with `𝒜 > 0`, that "all six
+transition probabilities lie in `(0,1)`", then (a)–(c). `BlockB.thm_eleven_full` proves the list
+facts and (a)–(c);
 `MatchingModels.overlap_pos_lt_one_of_fourPoint_pos` proves the side assertion. This module states
 the conjunction.
 -/
@@ -27,8 +28,8 @@ open AlbertSequential.Ends.Eleven
 attribute [local irreducible] fourPointInvariant tracePairing albertTrace
 
 /-- **thm:eleven, with the side assertion.** The conjunction of `thm_eleven_full` (list sizes,
-ledger identity, (a), (b), (c)) and the statement that every transition probability
-`o_{ij} = ⟨p_i, p_j⟩`, `i ≠ j`, lies in `(0, 1)`. -/
+the equality `elevenLedgerWords = elevenBase`, (a), (b), (c)) and the statement that every
+transition probability `o_{ij} = ⟨p_i, p_j⟩`, `i ≠ j`, lies in `(0, 1)`. -/
 theorem thm_eleven_with_overlaps (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     (∀ i j : Fin 4, i ≠ j → 0 < fpOverlap p i j ∧ fpOverlap p i j < 1) ∧

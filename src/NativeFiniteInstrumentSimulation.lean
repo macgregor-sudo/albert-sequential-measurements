@@ -4,7 +4,8 @@ module
 public import NativeTaggedInitialModels
 public import RealFiniteKrausComplexification
 
-/-! Exact finite-menu real instrument simulation in dimensions17n+1 and17n.
+/-! Exact simulation of a finite set of tests by real instruments, in dimensions
+17n+1 and 17n.
 These are stationary all-word constructions for the specified initial density.
 Arbitrary quantum instruments are distinct from ideal projective updates. -/
 @[expose] public section

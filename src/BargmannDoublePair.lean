@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Tactic.Ring
 
-/-! Double-pair traces and the real parts of the four-vector Bargmann cycles. -/
+/-! Double-pair traces and the real parts of the four-vector Bargmann invariants. -/
 
 @[expose] public section
 noncomputable section
@@ -21,7 +21,7 @@ private theorem projection_eq_vecMulVec (u : Fin 3 → ℂ) :
 
 private theorem inner_eq_dotProduct (u v : Fin 3 → ℂ) : qutritInner u v = star u ⬝ᵥ v := rfl
 
-/-- The Bargmann cycle with its indicated four-vector order. -/
+/-- The Bargmann invariant of four vectors, in the order indicated. -/
 def cycle (a b c d : Fin 3 → ℂ) : ℂ :=
   qutritInner a b * qutritInner b c * qutritInner c d * qutritInner d a
 
@@ -65,7 +65,7 @@ theorem dyad_isRankOneProjection (u : Fin 3 → ℂ) (hu : qutritInner u u = 1) 
       rw [mulVecLin_apply, dyad_mulVec, hu, one_smul]
   rw [Matrix.rank, hrange, finrank_span_singleton hne]
 
-/-- The ordered complex trace of four dyads is precisely the Bargmann cycle. -/
+/-- The ordered complex trace of four dyads is precisely the Bargmann invariant. -/
 theorem trace_dyad_cycle (a b c d : Fin 3 → ℂ) :
     trace (qutritRankOneProjection a * qutritRankOneProjection b *
       qutritRankOneProjection c * qutritRankOneProjection d) = cycle a b c d := by
@@ -88,7 +88,7 @@ private theorem cycle_reverse_re (a b c d : Fin 3 → ℂ) :
     ring
   rw [h, Complex.star_def, Complex.conj_re]
 
-/-- A double-pair trace is the average of the real parts of its two four-cycles. -/
+/-- A double-pair trace is the average of the real parts of its two Bargmann invariants. -/
 theorem doublePairTrace_dyads (a b c d : Fin 3 → ℂ) :
     doublePairTrace (qutritRankOneProjection a) (qutritRankOneProjection b)
       (qutritRankOneProjection c) (qutritRankOneProjection d) =
@@ -101,7 +101,8 @@ theorem doublePairTrace_dyads (a b c d : Fin 3 → ℂ) :
     cycle_reverse_re a b d c]
   ring
 
-/-- Each signed combination of the three double-pair traces recovers one real cycle. -/
+/-- Each signed combination of the three double-pair traces is the real part of one
+four-vector Bargmann invariant. -/
 theorem omega_dyads (a b c d : Fin 3 → ℂ) :
     let A := qutritRankOneProjection a
     let B := qutritRankOneProjection b

@@ -3,9 +3,9 @@ module
 public import Robustness.RealOperatorDescent
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 
-/-! CONDITIONAL range preservation on actual Hilbert operators. The complex
-operator isometric-CFC class remains explicit; this module does not construct
-it or extend an original real state to the complexification. -/
+/-! Conditional range preservation on actual Hilbert operators. The complex
+operator class for the isometric continuous functional calculus remains explicit; this module does
+not construct it or extend an original real state to the complexification. -/
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

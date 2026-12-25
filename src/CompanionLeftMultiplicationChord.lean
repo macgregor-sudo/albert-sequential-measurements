@@ -7,7 +7,8 @@ public import NativeWordPositivity
 public import NativeAtomCompression
 import Mathlib.Tactic.LinearCombination
 
-/-! Sparse native coordinates for the repeated C,D,C word in companion Proposition 2.7. -/
+/-! Sparse native coordinates for the repeated C,D,C word in Proposition 2.7 of the
+companion paper of version 2. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis
@@ -215,7 +216,7 @@ theorem leftModelSparseTraceChord
     rw [hV, hV, hV, c3]
     unfold leftModelChord
     ring
-  -- The six overlaps, four triangles and three Omega identities use the source ordering.
+  -- The six overlaps, four shape invariants and three Omega identities use the source ordering.
   change ∀ i, fourPointTraceVec (p a b) i =
     leftModelChord a (fourPointTraceVec (p 1 0) i) (fourPointTraceVec (p (-1) 0) i)
   intro i

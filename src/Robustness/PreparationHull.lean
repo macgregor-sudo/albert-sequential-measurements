@@ -19,7 +19,8 @@ open scoped Topology
 
 variable {E I : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- The actual positive-mass chronological outputs from the single prescribed initial state. -/
+/-- The actual normalized chronological outputs of positive probability from the single prescribed
+initial state. -/
 def preparedStates (tr : E →ₗ[ℝ] ℝ) (F : Outcome I → E →ₗ[ℝ] E) (initial : E) : Set E :=
   {z | ∃ v : Word I, 0 < tr (wordMap F v initial) ∧
     z = (tr (wordMap F v initial))⁻¹ • wordMap F v initial}
@@ -89,7 +90,7 @@ theorem prepared_native_table (p : I → Albert) (tr : E →ₗ[ℝ] ℝ)
   rw [map_smul, map_smul, smul_eq_mul, ← wordMap_append F v w initial, hmatch (v ++ w), hZ,
     nativeWordProbability_smul p (albertTrace Z)⁻¹ Z w, happend]
 
-/-- A state in the physical trace-norm preparation hull has the entire word table of one
+/-- A state in the trace-norm preparation hull has the entire word table of one
 native state in the compact convex reachable state space. -/
 theorem native_table_of_mem_traceNormPreparationHull (p : I → Albert) (tr : E →ₗ[ℝ] ℝ)
     (F : Outcome I → E →ₗ[ℝ] E) (initial : E) (traceNorm : E → ℝ)
@@ -124,7 +125,7 @@ theorem native_table_of_mem_traceNormPreparationHull (p : I → Albert) (tr : E 
   obtain ⟨ρ, hρ, h⟩ := hmem
   exact ⟨ρ, hρ, fun w => (congrFun h w).symm⟩
 
-/-- Certainty in the physical preparation hull preserves every suffix readout. -/
+/-- Certainty in the preparation hull preserves the probability of every suffix. -/
 theorem certainty_in_traceNormPreparationHull (p : I → Albert)
     (hp : ∀ i, jordanMul (p i) (p i) = p i) (tr : E →ₗ[ℝ] ℝ)
     (F : Outcome I → E →ₗ[ℝ] E) (initial : E) (traceNorm : E → ℝ)
@@ -141,7 +142,7 @@ theorem certainty_in_traceNormPreparationHull (p : I → Albert)
   change nativeWordProbability p (quadraticMap (nativeOutcome p q) ρ) u = nativeWordProbability p ρ u
   rw [hf]
 
-/-- The physical trace norm controls each word readout using the actual positive/negative
+/-- The trace norm controls each word probability using the actual positive/negative
 decomposition and the trace decrease of every positive branch. -/
 theorem word_readout_lipschitz_of_decomposition {C : Set E} (tr : E →ₗ[ℝ] ℝ)
     (F : Outcome I → E →ₗ[ℝ] E) (traceNorm : E → ℝ)

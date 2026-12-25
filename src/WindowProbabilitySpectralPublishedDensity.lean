@@ -3,7 +3,8 @@ module
 
 public import WindowProbabilitySpectralSimplexLaw
 
-/-! Identify the printed simplex law with the actual normalized Gaussian Gram matrix. -/
+/-! Identify the simplex law of the companion paper with the law of the actual
+normalized Gaussian Gram matrix. -/
 
 @[expose] public section
 noncomputable section
@@ -87,7 +88,7 @@ theorem aemeasurable_normalizedFourColumnEigenvaluePair :
   filter_upwards [he] with Z hZ
   exact (normalizedFourColumnEigenvaluePair_eq_of_chart Z hZ).symm
 
-/-- The actual normalized matrix's ordered simplex spectrum has the printed density. -/
+/-- The actual normalized matrix's ordered simplex spectrum has this density. -/
 theorem lintegral_normalizedFourColumnEigenvaluePair_eq_weight (g : ℝ × ℝ → ℝ≥0∞) (hg : Measurable g) :
     (∫⁻ Z, g (normalizedFourColumnEigenvaluePair Z) ∂standardComplexGaussianMatrix 4) =
       (∫⁻ p in orderedEigenvalueSimplex, fourColumnOrderedSimplexWeight p)⁻¹ *
@@ -107,12 +108,12 @@ theorem lintegral_normalizedFourColumnEigenvaluePair_eq_weight (g : ℝ × ℝ �
       exact (lintegral_map' hm measurable_rawFourColumnHermitianGram.aemeasurable).symm
     _ = _ := lintegral_traceNormalizedFourColumnSpectrum_eq_weight g hg
 
-/-- The normalized printed eigenvalue density as a Borel measure on the ordered simplex. -/
+/-- The normalized eigenvalue density as a Borel measure on the ordered simplex. -/
 def normalizedFourColumnOrderedSimplexDensity : Measure (ℝ × ℝ) :=
   (∫⁻ p in orderedEigenvalueSimplex, fourColumnOrderedSimplexWeight p)⁻¹ •
     (volume.restrict orderedEigenvalueSimplex).withDensity fourColumnOrderedSimplexWeight
 
-/-- Exact equality of the actual normalized Gram spectrum law and the printed density. -/
+/-- Exact equality of the actual normalized Gram spectrum law and this density. -/
 theorem normalizedFourColumnEigenvaluePair_law_eq_density :
     (standardComplexGaussianMatrix 4).map normalizedFourColumnEigenvaluePair =
       normalizedFourColumnOrderedSimplexDensity := by

@@ -14,7 +14,8 @@ namespace AlbertSequential.FiveTest
 
 open LengthSeven LengthSeven.LemmaA LengthSeven.Robust
 
-/-- The reflected tail coefficients with the deposited uniform Young penalty. -/
+/-- The reflected tail coefficients with one AM–GM parameter for all residuals, as in the companion
+paper of version 2. -/
 def reflectedRobustTailTerms : List (ℚ × Word Letter) :=
   uniformReflectionPenalty reflectedRobustEpsilon reflectedGramPairs
 
@@ -33,7 +34,8 @@ theorem reflectedRobustTailTerms_nonnegative {V : Type*} [AddCommGroup V] [Modul
   uniformReflectionPenalty_nonneg W _ reflectedRobustEpsilon_pos reflectedRobustVector _
     reflectedGramPairs_spec reflectedGramPairs_ok
 
-/-- Expand each anchored reflected word into the literal signed five-test terms. -/
+/-- Expand each reflected word, with its leading yes on A, into the literal signed five-test
+terms. -/
 def expandReflectedFunctional (L : List (ℚ × Word Letter)) : FiniteRealWordFunctional 5 where
   terms := L.flatMap fun m => (reflectedAnchoredTerms (dropYesA m.2)).map fun t =>
     ((m.1 : ℝ) * (t.1 : ℝ), t.2)
@@ -133,7 +135,7 @@ theorem reflectedFiveTestFunctional_nonneg (M : AlgebraicProjectiveData (Fin 5) 
   exact BlockB.toE3Functional_nonneg_of_walkForm (quadModel M) _ fun h =>
     reflectedRobustTailTerms_nonnegative (WalkForm.ofAlgebraic (quadModel M) h)
 
-/-- The explicit separation threshold printed in the companion. -/
+/-- The explicit separation threshold of the companion paper of version 2. -/
 def reflectedFiveTestMargin : ℝ := (11/11664) / ((5:ℝ)^5 * 32750000000000)
 
 theorem reflectedFiveTestMargin_gt : (9/10^21 : ℝ) < reflectedFiveTestMargin := by

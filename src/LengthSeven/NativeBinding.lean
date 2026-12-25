@@ -19,7 +19,7 @@ in `LengthSeven.OmegaControl`.
 distinct letters (the paper cites thm:fourpoint).  Proof: an
 overlap `1` forces equal atoms and an overlap `0` forces orthogonal atoms
 (`atom_tracePairing_eq_one_iff`, `atom_tracePairing_eq_zero_iff`); in
-both cases the four atoms lie in a quaternionic window (`lemma_A_degenerate`),
+both cases the four atoms lie in a quaternionic subalgebra (`lemma_A_degenerate`),
 where `𝒜 = 0` (`lemma_A_zero_of_quat`). -/
 
 set_option autoImplicit false
@@ -62,7 +62,7 @@ theorem nativeTraceData_om_fixedS (y : Letter) (hy : y ≠ 0) :
   · simpa [nativeTraceData] using h0
   · simpa [nativeTraceData] using h1
 
-/-- ω control at `maximizerConfig` (configuration M): every `ω_y = 1/27`. -/
+/-- ω control at `maximizerConfig`: every `ω_y = 1/27`. -/
 theorem nativeTraceData_om_maximizer (y : Letter) (hy : y ≠ 0) :
     (nativeTraceData maximizerConfig).om y = 1 / 27 := by
   obtain ⟨-, -, -, -, -, h1, h2, h3, -⟩ := maximizerConfig_traces 1

@@ -4,11 +4,11 @@ module
 
 public import LengthSeven.ComparisonForm.Amps
 
-/-! # Table-model identity, part 2 (frames A, C): the model values in the gauge parameters
+/-! # Comparison-form identity (lem:cer:tablemodel), part 2 (components A, C): amplitude pairings
 
-`qg_i_j p` is `⟨amp(w_i), T_{f_i f_j} amp(w_j)⟩_𝒞` expanded in the 13 gauge parameters
-(any field); `qn_i_j` is its value at `paramsN`, a polynomial in `n_x` and the other ten
-traces. -/
+`qg_i_j p` is `⟨amp(w_i), T_{f_i f_j} amp(w_j)⟩_𝒞` expanded in the 13 parameters of
+the comparison form (any field); `qn_i_j` is its value at `paramsN`, a polynomial in `n_x` and the
+other ten traces. -/
 
 @[expose] public section
 

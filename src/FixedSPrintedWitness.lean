@@ -25,7 +25,7 @@ theorem fixedS_atomCorner_discriminant : (atomCornerData fixedS).scalarParameter
       nativeOverlaps fixedS 1 2 * nativeOverlaps fixedS 2 3 * nativeOverlaps fixedS 3 1) = _
   norm_num [nativeOverlaps_fixedS_eq]
 
-/-- The base order of the four printed word families. -/
+/-- The base order of the four word families of the companion paper of version 2. -/
 abbrev fixedSPrintedMenu (j : Fin 4) : Fin 4 → Albert := fixedS ∘ swapBase j
 
 /-- Occurrences retain repetitions and the left polynomial associated to each residual. -/
@@ -35,7 +35,7 @@ def fixedSPrintedOccurrences : List (ResidualTelescopeOccurrence 4) :=
     (fun j => atomCornerScalar (fixedSPrintedMenu j))
     (fun j a => swapBase j a) (fun _ => 1)
 
-/-- The fixed-S separator with the base transpositions of the printed list. -/
+/-- The separating functional for `fixedS`, with the base transpositions of those families. -/
 def fixedSPrintedWitness : FiniteRealWordFunctional 4 :=
   combinedCornerWitness
     (fun j => atomCornerData (fixedSPrintedMenu j))

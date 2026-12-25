@@ -5,9 +5,9 @@ public import SequentialEffectLifts
 public import LinearRelationDescent
 
 /-!
-The ordered-double-sum step of the printed reconstruction is expressed by
+The double-sum step of the paper's reconstruction (prop:bri:eta) is expressed by
 bilinear span induction. A lift for each pair of generators gives a lift for
-the square of every finite linear relation. Native generator cross-lifts are
+the square of every finite linear relation. The lifts of products of two generators are
 explicit hypotheses, to be supplied by the Peirce/reflection construction.
 -/
 @[expose] public section
@@ -89,8 +89,8 @@ theorem unitAndAtomRelation_selfAdjoint (e : J) (q : κ → J) (Q : κ → A)
     | smul r z hz ih => simp only [Prod.smul_snd, star_smul, star_trivial, ih]
   exact hall (x, Z) h
 
-/-- The finite cross-term proof extends over BOTH finite spans. This is the
-printed ordered double sum, without a fixed finite generator count. -/
+/-- The proof for products of two generators extends over BOTH finite spans. This is the
+paper's double sum, without a fixed finite generator count. -/
 theorem unitAndAtomRelation_product_lift (P : ι → A) (θ : Word ι → J)
     (e : J) (q : κ → J) (Q : κ → A) (jmul : J →ₗ[ℝ] J →ₗ[ℝ] J)
     (hcross : ∀ i j : Option κ, HasSequentialEffectLift P θ

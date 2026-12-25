@@ -4,9 +4,9 @@ module
 public import FieldDimensionTableClasses
 public import CyclicFiniteDimension
 
-/-! Exact prop:field(a): existential table classes agree over R,C,H, both
-finite and arbitrary dimensional. Carrier universe is arbitrary; transformed
-carriers are explicitly constructed and need not equal the input Hilbert space.
+/-! Exact prop:field(a) of version 2: existential table classes agree over R,C,H, both
+finite and arbitrary dimensional. The Lean universe is arbitrary; transformed
+Hilbert spaces are explicitly constructed and need not equal the input one.
 No resizing across unequal universes or fixed-dimension equality is claimed. -/
 @[expose] public section
 noncomputable section
@@ -59,8 +59,8 @@ theorem mem_finiteQuaternionicProjectiveTables_of_model (S : RightQuaternionicHi
     f ∈ finiteQuaternionicProjectiveTables.{u} n :=
   ⟨H, inferInstance, inferInstance, inferInstance, S, hfinite, M, hf⟩
 
-/-- The finite RIGHT-quaternionic premise is the literal accepted source module.
-It supplies the real-finite premise of the GNS corollary without replacing it. -/
+/-- The finite RIGHT-quaternionic premise is the literal source module.
+It supplies the real-finite premise of the cyclic (GNS) corollary without replacing it. -/
 theorem RightQuaternionicHilbertStructure.cyclicHilbert_finite
     (S : RightQuaternionicHilbertStructure H)
     (hfinite : letI := S.oppositeModule
@@ -201,7 +201,7 @@ theorem finite_real_projectiveTable_is_quaternionic
       ((M.quaternionExtensionModel_probability w).trans (hf w))
 end FiniteTables
 
-/-- Arbitrary-dimensional models, at EACH arbitrary carrier universe. -/
+/-- Arbitrary-dimensional models, for Hilbert spaces in EACH Lean universe. -/
 theorem real_complex_projectiveTables_eq (n : ℕ) :
     hilbertProjectiveTables.{u} ℝ n = hilbertProjectiveTables.{u} ℂ n :=
   Set.Subset.antisymm (fun _ h => real_projectiveTable_is_complex h)
@@ -222,7 +222,7 @@ theorem finite_real_quaternionic_projectiveTables_eq (n : ℕ) :
   Set.Subset.antisymm (fun _ h => finite_real_projectiveTable_is_quaternionic h)
     (fun _ h => finite_quaternionic_projectiveTable_is_real h)
 
-/-- Exact two-branch prop:field(a) endpoint. Equality is between actual
+/-- Both parts of prop:field(a) of version 2. Equality is between actual
 existential ALL-word table classes, with source-field finite dimension separate. -/
 theorem projectiveTables_field_equivalence (n : ℕ) :
     (hilbertProjectiveTables.{u} ℝ n = hilbertProjectiveTables.{u} ℂ n ∧

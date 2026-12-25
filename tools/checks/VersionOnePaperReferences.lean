@@ -99,7 +99,7 @@ import ThreeAtomAndFourPoint
 import Uniform.Corollaries
 import Uniform.Main
 
-/- Declarations named by the 253 typeset references in the two v1 TeX files. -/
+/- The 217 declarations named by the 253 typeset references in the two v1 TeX files. -/
 #print axioms AlbertChallenge.Bridge.cor_helly_classI
 #print axioms AlbertChallenge.albert_criterion
 #print axioms AlbertChallenge.fourPoint_criterion

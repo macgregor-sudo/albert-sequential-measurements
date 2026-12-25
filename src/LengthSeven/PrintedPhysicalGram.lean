@@ -8,7 +8,8 @@ noncomputable section
 namespace AlbertSequential.LengthSeven
 
 /-- All five three-letter families and all four two-letter families in
-Appendix C.1, paired in chronological order against the actual conditioned form. -/
+Lemma C.1 (b), (c) of version 2, paired in chronological order against the actual
+conditioned form. -/
 def HasPrintedGram {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm V)
     (τ : TraceData) : Prop :=
   ∀ x y z, IsOrderingBCD x y z → ∀ i j,

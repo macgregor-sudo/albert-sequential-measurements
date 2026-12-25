@@ -154,7 +154,8 @@ private theorem albertZero_diag (i : Fin 3) : (0 : Albert).1 i = 0 := rfl
 private theorem albertZero_offDiag (i : Fin 3) : (0 : Albert).2 i = 0 := rfl
 private theorem octScalar_zero : octonionScalar 0 = 0 := rfl
 
-/-- The printed `t^m H₃(B)ᗮ` description, using the repository's native trace pairing. -/
+/-- The description `t^m H₃(B)ᗮ` of the companion paper, using the repository's native trace
+pairing. -/
 theorem higherJetHermitianKernel_iff_top_orthogonal (b : HigherJetBase)
     (M : HigherJetHermitian b b.threshold) :
     M ∈ higherJetHermitianKernel b ↔

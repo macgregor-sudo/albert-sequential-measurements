@@ -38,6 +38,8 @@ Formalizes:
 4. Explicit Hermitian matrix representations `symplecticQuatEmbed` (`M_6(ℂ)`) and
    `lineCliffordEmbed` (`M_{24}(ℂ)`), uniform-trace density transport, and unconditional
    `proper_iff_special`.
+
+The labels `lem:five:…` and `lem:fiv:…` in this file are those of version 2 of the paper.
 -/
 
 @[expose] public section
@@ -4505,7 +4507,7 @@ private theorem not_iso_H3_le_lineSubalgebra (k : CDLevel) (B : NativeJordanSuba
   rcases hχ_e_bool 0 with h0 | h1 <;> linarith
 
 /-- A complex-type subalgebra of the standard quaternionic algebra can
-be sent into the standard complex carrier by an automorphism of its own ambient algebra. -/
+be sent into the standard complex subalgebra by an automorphism of the quaternionic algebra. -/
 theorem subalgebra_H3H_iso_H3C_ambient_conjugate (B : NativeJordanSubalgebra)
     (hBH : B.carrier ≤ (H3Subalgebra .H).carrier)
     (hiso : Nonempty (JordanSubalgebraIso (H3Subalgebra .C) B)) :
@@ -4577,7 +4579,8 @@ theorem subalgebra_H3C_iso_H3R_unitary_conj (B : NativeJordanSubalgebra)
 
 /-! ## Section 5: Explicit Hermitian Matrix Embeddings, State Transport, and `proper_iff_special` -/
 
-/-! ### Section 5.1: `M_6(ℂ)` Symplectic Embedding for Any `QuaternionicWindow` -/
+/-! ### Section 5.1: `M_6(ℂ)` Symplectic Embedding for Any Quaternionic Subalgebra
+(`QuaternionicWindow`) -/
 
 def quatMat2 (q : Quaternion ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ![![⟨q.re, q.imI⟩, ⟨q.imJ, q.imK⟩], ![⟨-q.imJ, q.imK⟩, ⟨q.re, -q.imI⟩]]
@@ -5832,7 +5835,7 @@ theorem proper_iff_special (B : NativeJordanSubalgebra) :
     rw [h3, h0] at htr
     norm_num at htr
 
-/-- Standardize a native frame using an automorphism of its own scalar-level algebra. -/
+/-- Standardize a native Jordan frame using an automorphism of its own scalar-level algebra. -/
 theorem h3FrameToStandard (k : CDLevel) (F : NativeJordanFrame)
     (hF : ∀ m : Fin 3, F.atom m ∈ (H3Subalgebra k).carrier) :
     ∃ α : JordanSubalgebraIso (H3Subalgebra k) (H3Subalgebra k),
@@ -5857,7 +5860,8 @@ theorem h3Copy_not_le_line (k : CDLevel) (B : NativeJordanSubalgebra)
     ¬ B.carrier ≤ (lineSubalgebra q hq).carrier :=
   not_iso_H3_le_lineSubalgebra k B hiso q hq
 
-/-- Every associative native octonion subalgebra lies in a quaternion copy. -/
+/-- Every associative native octonion subalgebra lies in a quaternion subalgebra
+of the octonions. -/
 theorem OctSubalgebra.exists_quaternion_copy_of_associative (F : OctSubalgebra)
     (hF : ∀ x ∈ F.carrier, ∀ y ∈ F.carrier, ∀ z ∈ F.carrier, octAssociator x y z = 0) :
     ∃ φ : Quaternion ℝ →ₗ[ℝ] Octonion, IsQuatEmbedding φ ∧ F.carrier ≤ LinearMap.range φ := by

@@ -7,7 +7,7 @@ public import ComplexWindowDeterminantAndMax
 public import SubalgebraCoordsAndLine
 
 /-! Invariant pure-state probability on the complex rank-three ambient
-algebra in companion Proposition 5.1. -/
+algebra in Proposition 5.1 of the companion paper of version 2. -/
 
 @[expose] public section
 noncomputable section
@@ -262,7 +262,7 @@ theorem hermitianUnitaryConjugate_apply (U : Matrix.unitaryGroup (Fin 3) ℂ)
       complexUnitaryConjugate U M.val := rfl
 
 /-- Each actual complex unitary induces a unital Jordan automorphism of
-the native complex window's carrier. -/
+the native complex subalgebra given by a complex window (`ComplexWindow`). -/
 def complexWindowUnitaryIso (W : ComplexWindow) (U : Matrix.unitaryGroup (Fin 3) ℂ) :
     JordanSubalgebraIso W.toSubalgebra W.toSubalgebra := by
   let E : Hermitian3 ≃ₗ[ℝ] W.toSubalgebra.carrier :=
@@ -323,8 +323,8 @@ local instance : NormedSpace ℝ Albert :=
 local instance : FiniteDimensional ℝ Albert :=
   NativeAnalysis.recoveredCoordinateEquiv.symm.finiteDimensional
 
-/-- The one-column window law for the complex ambient algebra, on the
-actual carrier of the supplied window. -/
+/-- The one-column law for the complex ambient algebra, on the
+supplied complex subalgebra itself. -/
 theorem complexAmbientWindow_probability_law (W : ComplexWindow)
     (μ : Measure W.toSubalgebra.carrier) [IsProbabilityMeasure μ]
     (hμ : ∀ᵐ p ∂μ, IsAtom p.val)
@@ -347,7 +347,7 @@ theorem complexAmbientWindow_probability_law (W : ComplexWindow)
     rw [Measure.map_map hC hf, hc, ← Measure.map_map hf hg, hInv g]
 
 /-- Any native complex ambient algebra containing the supplied
-complex window has the same carrier as that window. -/
+complex subalgebra is equal to it. -/
 theorem complexAmbient_eq_window (V : NativeJordanSubalgebra) (W : ComplexWindow)
     (hW : W.toSubalgebra.carrier ≤ V.carrier)
     (iso : JordanSubalgebraIso V standardComplexWindow.toSubalgebra) :
@@ -365,7 +365,7 @@ theorem complexAmbient_eq_window (V : NativeJordanSubalgebra) (W : ComplexWindow
   rfl
 
 /-- The invariant atom law projects to one complex Gaussian column for
-any complex rank-three ambient containing the supplied window. -/
+any complex rank-three ambient algebra containing the supplied complex subalgebra. -/
 theorem complexAmbientWindow_probability_law_of_iso (V : NativeJordanSubalgebra) (W : ComplexWindow)
     (hW : W.toSubalgebra.carrier ≤ V.carrier)
     (iso : JordanSubalgebraIso V standardComplexWindow.toSubalgebra)

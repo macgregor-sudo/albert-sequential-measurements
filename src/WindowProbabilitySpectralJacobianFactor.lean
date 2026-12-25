@@ -16,7 +16,8 @@ namespace AlbertSequential.WindowProbability
 open MeasureTheory NormedSpace
 open scoped Matrix Matrix.Norms.Frobenius ENNReal
 
-/-- The angular linearization of the exponential, left-translated by its unitary value. -/
+/-- The angular linearization of the exponential, left-translated by the inverse of its
+unitary value. -/
 def spectralAngularMatrixDerivative (v : Fin 3 → ℂ) : (Fin 9 → ℝ) →L[ℝ] ComplexMatrix3 :=
   let U := (spectralExpUnitary v : ComplexMatrix3)
   let L := (ContinuousLinearMap.snd ℝ ComplexMatrix3 ComplexMatrix3).comp spectralChartInputs
@@ -128,7 +129,7 @@ theorem fderiv_spectralExpChart_factor (s : Fin 3 → ℝ) (q : Fin 9 → ℝ) :
   rw [hermitianMatrixRealCoordinateEquiv.symm_apply_apply]
   rfl
 
-/-- Unit modulus of the determinant of an actual abstract frame conjugation in real coordinates. -/
+/-- Unit modulus of the determinant of a unitary conjugation in real coordinates. -/
 theorem abs_det_spectralUnitaryCoordinateConjugation (μ : Measure Hermitian3) [μ.IsAddHaarMeasure]
     (U : Matrix.unitaryGroup (Fin 3) ℂ) : |(spectralUnitaryCoordinateConjugation U).det| = 1 := by
   change |LinearMap.det (hermitianMatrixRealCoordinateEquiv.toLinearMap.comp

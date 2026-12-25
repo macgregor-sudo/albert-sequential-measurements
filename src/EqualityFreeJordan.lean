@@ -90,7 +90,7 @@ def idempotentJordanSetoid (n : ℕ) : Setoid (JTerm n) where
     fun h₁ h₂ E _ _ P p hp => (h₁ E P p hp).trans (h₂ E P p hp)⟩
 
 /-- The free idempotent Jordan algebra as term equivalence classes, evaluated in arbitrary
-unital real Jordan algebras in the model universe. -/
+unital real Jordan algebras in Lean universe 0. -/
 def FreeIdempotentJordan (n : ℕ) := Quotient (idempotentJordanSetoid n)
 
 def freeJordanOfTerm {n : ℕ} (T : JTerm n) : FreeIdempotentJordan n :=
@@ -194,7 +194,7 @@ def freeWordCombination {n : ℕ} (c : Word (Fin n) →₀ ℝ) : FreeIdempotent
 def freeJordanWordSpan (n : ℕ) : Set (FreeIdempotentJordan n) :=
   Set.range freeWordCombination
 
-/-- The first claim of 6.17(b) for actual idempotent Jordan relations. -/
+/-- The first claim of Proposition 6.17(b) of version 2, for actual idempotent Jordan relations. -/
 theorem freeWordCombination_zero {n : ℕ} (c : Word (Fin n) →₀ ℝ)
     (h : freeWordCombination c = freeJordanZero n) :
     IsProjectiveEquality c ∧
@@ -210,7 +210,7 @@ theorem freeWordCombination_zero {n : ℕ} (c : Word (Fin n) →₀ ℝ)
   rw [freeJordanZero, freeJordanToGroup_ofTerm]
   exact zero_smul ℝ _
 
-/-- A free-zero combination vanishes in every Jordan word table from every linear state. -/
+/-- A free-zero combination vanishes in every Jordan word table from every linear functional. -/
 theorem freeWordCombination_zero_readout {E : Type} [AddCommGroup E] [Module ℝ E]
     (P : UnitalJordanProduct E) {n : ℕ} (p : Fin n → E)
     (hp : ∀ i, P.product (p i) (p i) = p i) (φ : E →ₗ[ℝ] ℝ)
@@ -220,7 +220,7 @@ theorem freeWordCombination_zero_readout {E : Type} [AddCommGroup E] [Module ℝ
   rw [evalJordan_wordCombination, Finsupp.sum, map_sum, map_zero] at hval
   simpa only [Finsupp.sum, map_smul, smul_eq_mul] using hval
 
-/-- Proposition 6.17(c), first assertion, on the semantic free-algebra quotient. -/
+/-- Proposition 6.17(c) of version 2, first assertion, on the semantic free-algebra quotient. -/
 theorem projectiveViolation_iff_freeWordSpanKernel {n : ℕ} (p : Fin n → Albert)
     (hp : ∀ i, jordanMul (p i) (p i) = p i) :
     (∃ (c : Word (Fin n) →₀ ℝ) (ρ : Albert), IsProjectiveEquality c ∧ IsDensity ρ ∧

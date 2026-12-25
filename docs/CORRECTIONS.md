@@ -3,7 +3,9 @@
 Version 2 of the core paper and of the companion paper corrects the passages of version 1 listed
 here; each paper's changelog lists the same items. This file gives the computations and examples
 behind them and the Lean declarations that prove the corrected statements. Section numbers are
-those of version 2, which agree with version 1.
+those of version 2, which agree with version 1. The core paper is *On sequential ideal
+measurements in the exceptional Jordan algebra*, [version 2](https://hexagonmath.org/abs/2611.00620v2). The
+terms are those of version 2 of the two papers.
 
 ## Core Section 5.4, double-pair traces and Bargmann invariants
 
@@ -98,13 +100,14 @@ or deleting the final `q` in the left words of defect vectors that differs from 
 7,962 residual occurrences of each configuration it disagrees at 936, comprising 18 contributions to
 `W₃` and 918 to `R₃`. Entry 301 is an example. Its pairing ends its left history with `D`; removing
 that `D` keeps the Gram identity, because the residual lies in the range of the self-adjoint
-projection `D`, but it can change the probability bucket and hence the coefficient.
+projection `D`, but it can change the probability of the left word, by which the occurrences are grouped,
+and hence the coefficient.
 
 Applying the version 1 rule at those entries, with the other elimination choices fixed, gives margins
 `4466849/169869312` for `M` and `394539295/18345885696` for `S` instead of the printed ones. Version 2
 refers to the records, whose totals are the printed ones; Theorem 2.4 is unchanged. Symmetric
-elimination choices can also give different coefficients with the same table contribution and bucket
-masses, so a certificate is identified by its coefficient rule as well as by its margins.
+elimination choices can also give different coefficients with the same table contribution and
+the same sum of absolute coefficients in each group, so a certificate is identified by its coefficient rule as well as by its margins.
 
 Lean: `LengthSeven.Robust.robust_coefficient_recorded_formula` and the module
 `PaperRobustSourceCorrespondence`, which proves the coefficient formula of the records and checks the

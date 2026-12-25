@@ -139,7 +139,7 @@ theorem binaryKrausDilation_isSharpDilation {d : ℕ} {X : Type*}
 
 /-- The basic sharp dilation exists in exactly d+d dimensions. All histories
 are unconditional; no positive branch probability or invertible effect is assumed.
-The same-choice real and repeatable refinements are not asserted here. -/
+The real and repeatable refinements are not asserted here. -/
 theorem exists_basic_sharpDilation {d : ℕ} {X : Type*}
     (r : BinaryKrausRealization d X) :
     ∃ s : SharpDilationData d X, IsSharpDilation r s := by

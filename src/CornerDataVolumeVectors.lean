@@ -6,7 +6,7 @@ public import CornerCubicVectors
 public import CliffordVolumeDefect
 
 /-! Literal six-term H product and data/volume residual lists. Right-path
-depths are proved from the expressions, not supplied as a ledger invariant. -/
+depths are proved from the expressions, not assumed. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

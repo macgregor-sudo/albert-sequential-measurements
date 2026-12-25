@@ -15,7 +15,7 @@ open AlbertSequential AlbertSequential.LengthSeven.LemmaA
 open WalkForm ShortTableInput
 
 set_option hygiene false in
-/-- Evaluate a table polynomial and sort the arguments of the trace atoms. -/
+/-- Evaluate a Gram-entry polynomial and sort the arguments of the symbols `o`, `R`, `ω`. -/
 local macro "gram_nf" : tactic =>
   `(tactic| (simp only [TracePoly.eval, monoEval, traceVars,
     τ.o_symm 1 0,

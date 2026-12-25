@@ -7,7 +7,7 @@ public import GlennieIdentity.GlennieIngredients
 -- build order only: keeps large modules from compiling concurrently (memory)
 import GlennieIdentity.GlennieSOrders
 
-/-! # `thm:glennie` at the configuration `M` (exact instance)
+/-! # `thm:glennie` of version 2 at the configuration `M` (exact instance)
 
 `maximizerConfig = (p_A, p_B, p_C, p_D)` with `v_A = (1,0,0)`, `v_B = (1,√2,0)/√3`,
 `v_C = (1,i,1)/√3`, `v_D = (1,j,ℓ)/√3`.  All entries lie in `ℚ(√2)`, so `F` is evaluated

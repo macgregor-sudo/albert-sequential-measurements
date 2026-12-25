@@ -6,7 +6,7 @@ public import PaperRobustResiduals
 public import FiveTest.Quad
 import Mathlib.Tactic.FieldSimp
 
-/-! Uniform Young penalties for the reflected robustness argument. -/
+/-! One AM–GM parameter for all residuals in the reflected robustness argument. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -16,8 +16,8 @@ namespace AlbertSequential.FiveTest
 
 open LengthSeven LengthSeven.LemmaA LengthSeven.Robust
 
-/-- A schedule whose left-word bucket is one for every path. The assembly
-uses this auxiliary table only to select a uniform penalty parameter. -/
+/-- A trace table on which every left word has probability one. The assembly
+uses this auxiliary table only to select a uniform AM–GM parameter. -/
 def uniformSchedule : TraceTable := ⟨1,1,1,1,1,1,0,0,0,0,0,0,0⟩
 
 private theorem uniformSchedule_oQ (a b : Letter) (h : a ≠ b) :
@@ -47,7 +47,7 @@ private theorem uniformSchedule_eps (ε : ℚ) (α : List Letter) : epsQ uniform
   have hr : rOf 64 1 (1 : ℚ) = 1 := by decide +kernel
   rw [hr, mul_one]
 
-/-- The actual table and defect words with one Young parameter for all defects. -/
+/-- The actual table and defect words with one AM–GM parameter for all residuals. -/
 def uniformReflectionPenalty (ε : ℚ) (pairs : List (ℚ × Entry)) : List (ℚ × Word Letter) :=
   lam2 uniformSchedule ε pairs
 
@@ -60,7 +60,7 @@ theorem uniformReflectionPenalty_nonneg {V : Type*} [AddCommGroup V] [Module ℝ
   lam2_nonneg W uniformSchedule ε hε vecs pairs hp hok
 
 /-- The target value obtained by evaluating the actual table terms and the
-left-word penalties. The calibrated residual-square polynomials vanish. -/
+AM–GM terms of the left words. The calibrated residual-square polynomials vanish. -/
 def uniformReflectionValueQ (T : TraceTable) (ε : ℚ) (pairs : List (ℚ × Entry)) : ℚ :=
   (pairs.map fun p =>
     (p.2.tabs.map fun m => p.1 * m.1 * (fvalQ T m.2).getD 0).sum +
@@ -121,7 +121,7 @@ theorem reflectedTraceTable_holds : reflectedTraceTable.Holds (nativeTraceData r
   · simpa [reflectedTraceTable] using n2.trans w2
   · simpa [reflectedTraceTable] using n3.trans w3
 
-/-- The uniform Young parameter of the deposited calculation. -/
+/-- The uniform AM–GM parameter of the companion paper of version 2. -/
 def reflectedRobustEpsilon : ℚ := (11/1944) / ((713/9)^2 * (97/2))
 
 theorem reflectedRobustEpsilon_pos : 0 < reflectedRobustEpsilon := by norm_num [reflectedRobustEpsilon]

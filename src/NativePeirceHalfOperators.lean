@@ -6,8 +6,8 @@ public import NativeJordanQuadratic
 public import NativeAtomReflections
 public import NativeMatrixTrace
 
-/-! Exact native bindings for the algebraic zero/half Peirce action. All
-products remain the literal compact Albert product, with no new carrier ring. -/
+/-! The algebraic zero/half Peirce action, stated for the native algebra. All
+products remain the literal compact Albert product; no new ring structure is defined. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

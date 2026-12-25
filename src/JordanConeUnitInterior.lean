@@ -4,7 +4,7 @@ public import JordanCubicCritical
 public import EuclideanJordanSquareCone
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
-/-! The unit is an interior point of the actual square cone, core §3. -/
+/-! The unit is an interior point of the actual square cone, Section 2.1 of the paper. -/
 @[expose] public section
 noncomputable section
 open scoped Topology

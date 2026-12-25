@@ -4,8 +4,8 @@ module
 public import PaperRobustVectors
 public import CyclicWordVectors
 
-/-! The companion's vector residual statements in the checked real cyclic model of an
-arbitrary sequential projective representation. -/
+/-! The vector residual statements of the companion paper of version 2 in the checked real cyclic
+model of an arbitrary sequential projective representation. -/
 
 @[expose] public section
 noncomputable section
@@ -23,8 +23,8 @@ variable {A : Type*} [Ring A] [StarRing A] [Module ℝ A]
 local instance : Algebra ℝ A := Algebra.ofModule smul_mul_assoc mul_smul_comm
 attribute [local irreducible] fourPointInvariant
 
-/-- The actual A.2 vector decomposition for every algebraic projective table, evaluated in
-its real cyclic Hilbert representation with the unconditioned corner `P_A Ω`. -/
+/-- The actual vector decomposition of Appendix A.2 of that paper for every algebraic projective
+table, evaluated in its real cyclic Hilbert representation with the unconditioned corner `P_A Ω`. -/
 theorem gram_norm_cyclic_eq_table_add_residuals
     (M : AlgebraicProjectiveData Letter A) (vecs : List (ℚ × List Letter))
     (pairs : List (ℚ × Entry)) (hPairs : pairs.map (fun p => (p.1, p.2.u1, p.2.u2)) = pairSpec vecs)
@@ -58,9 +58,10 @@ theorem robustResidualVector_cyclic_square (M : AlgebraicProjectiveData Letter A
   have h := robustResidualVector_square P (cyclicHilbertProjection_isStarProjection M) (P 0 Ω) d
   simpa only [hprob] using h
 
-/-- The actual A.4 residual telescope in the real cyclic representation, at any base.
-The determinant uses the original native menu; the base-dependent word polynomials are
-evaluated with the corresponding relabelled projections. -/
+/-- The actual residual telescope of Appendix A.4 of that paper in the real cyclic representation,
+at any base: a multiple of a probability written as a sum of terms, each with one residual. The
+determinant uses the original four native atoms; the base-dependent word polynomials are evaluated
+with the corresponding relabelled projections. -/
 theorem atomCornerResidualTelescope_cyclicIdentity (M : AlgebraicProjectiveData (Fin 4) A)
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p) (j : Fin 4) :
     let pj := p ∘ Equiv.swap 0 j

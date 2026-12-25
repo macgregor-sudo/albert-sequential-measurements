@@ -79,7 +79,7 @@ theorem finiteHermitianEmbedding_iff_associativeJordanEmbedding_native
     exact P.finiteHermitianEmbedding_of_no_albertIdeal_native hinner
       (P.not_albertIdeal_of_associativeJordanEmbedding_native hinner h)
 
-/-- Core Theorem 4.11(a) with the actual generated algebra and no classification premise. -/
+/-- Theorem 4.11(a) of version 2 with the actual generated algebra and no classification premise. -/
 theorem exists_projectiveRepresentation_of_zeroAlbertWeights_in_generatedMenu_native {n : ℕ}
     (p : Fin n → E) (hp : ∀ i, P.product (p i) (p i) = p i)
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z))
@@ -109,7 +109,7 @@ theorem exists_projectiveRepresentation_of_special_generatedMenu_native {n : ℕ
     (fun I => ((P.generatedMenuProduct p).not_albertIdeal_of_associativeJordanEmbedding_native
       (P.generatedMenuProduct_inner p hinner) hspecial ⟨I⟩).elim)
 
-/-- For B-primitive menus, the finite exact model exists exactly when every
+/-- For sets of tests with `IsBPrimitiveMenu`, the finite exact model exists exactly when every
 Albert summand has zero weight. The arbitrary-model exclusions use the same
 positive-weight theorem over each of the three fields. -/
 theorem exists_projectiveRepresentation_iff_zeroAlbertWeights_of_BPrimitive_native {n : ℕ}
@@ -146,7 +146,7 @@ theorem exists_projectiveRepresentation_iff_zeroAlbertWeights_of_BPrimitive_nati
     exact hM w
   · exact P.exists_projectiveRepresentation_of_zeroAlbertWeights_in_generatedMenu_native p hp hinner ρ hρ
 
-/-- Proposition 4.14(c) for abstract associative speciality and both table classes. -/
+/-- Proposition 4.14(c) of version 2 for abstract associative speciality and both table classes. -/
 theorem canonicalProjectiveTables_iff_special_native
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z))
     (hfr : P.FormallyReal) :
@@ -158,7 +158,7 @@ theorem canonicalProjectiveTables_iff_special_native
     (P.finiteHermitianEmbedding_or_albertIdeal_native hinner)
   exact ⟨hclasses, hfinite.trans (P.finiteHermitianEmbedding_iff_associativeJordanEmbedding_native hinner)⟩
 
-/-- The three equivalent speciality conditions in core Corollary 4.13. -/
+/-- The three equivalent speciality conditions in Corollary 4.13 of version 2. -/
 theorem special_iff_all_tables_and_four_tables_native
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z))
     (hfr : P.FormallyReal) :

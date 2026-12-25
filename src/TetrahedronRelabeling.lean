@@ -9,7 +9,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Ring
 
 /-! Arbitrary-base and arbitrary-order relabelling of the fixed-base
-associative tetrahedron engine (`TetrahedronEngine.tetrahedron_annihilates_base`),
+tetrahedron identity (`TetrahedronEngine.tetrahedron_annihilates_base`),
 plus cyclic and reversal invariance of the denominator-free discriminant
 `tetrahedronDiscriminantAtOrder`. -/
 
@@ -21,11 +21,11 @@ namespace AlbertSequential
 def reindexOverlap (f : Fin 4 → Fin 4) (o : OverlapData) : OverlapData :=
   fun a b => o (f a) (f b)
 
-/-- Reindex triple shape invariants along `f : Fin 4 → Fin 4`. -/
+/-- Reindex shape invariants along `f : Fin 4 → Fin 4`. -/
 def reindexTriangle (f : Fin 4 → Fin 4) (R : TriangleData) : TriangleData :=
   fun a b c => R (f a) (f b) (f c)
 
-/-- Exact R1--R3 corner relations of `thm:tetra:algebraic` at an arbitrary
+/-- The corner relations (R1) to (R3) of `thm:tetra:algebraic` of version 2 at an arbitrary
 base `j` and ordering `(k, l, m)` of the remaining three indices of `Fin 4`. -/
 structure CornerRelationsAtOrder {A : Type*} [NonUnitalRing A] [Module ℝ A]
     (X : Fin 4 → A) (o : OverlapData) (R : TriangleData)
@@ -43,9 +43,10 @@ structure CornerRelationsAtOrder {A : Type*} [NonUnitalRing A] [Module ℝ A]
   quadruple_lmk : X j * (X l * X m * X k + X k * X m * X l) * X j = (2 * Q 1) • X j
   quadruple_mkl : X j * (X m * X k * X l + X l * X k * X m) * X j = (2 * Q 2) • X j
 
-/-- The denominator-free discriminant `Δ_j` (Eq. `eq:tet:Dprime`)
+/-- The denominator-free discriminant `Δ_j` (Eq. `eq:tet:Dprime` of version 2)
 at arbitrary base `j` and ordered remaining vertices `(k, l, m)`, with `Q`
-ordered `(klm, lmk, mkl)`. Distinct from the normalized statistic `D_tet`. -/
+ordered `(klm, lmk, mkl)`. This is the tetrahedron statistic
+`D_tet` before division by the overlaps: `Δ_j = (ν₁ν₂ν₃)² D_tet` when they are positive. -/
 def tetrahedronDiscriminantAtOrder (o : OverlapData) (R : TriangleData)
     (j k l m : Fin 4) (Q : Fin 3 → ℝ) : ℝ :=
   let r₁ := R j k l

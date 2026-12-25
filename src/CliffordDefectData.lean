@@ -3,7 +3,9 @@ module
 
 public import PositiveFunctionalNull
 
-/-! Defined scalar/vector defects for the printed constructive scalar telescope.
+/-! Defined scalar/vector defects for the scalar telescope, the identity
+`scalarCliffordDefect_telescope` that writes a multiple of `⟨ξ, ξ⟩` as a sum of terms, each with one
+defect.
 None of the square/Clifford defects is assumed to vanish. -/
 @[expose] public section
 noncomputable section

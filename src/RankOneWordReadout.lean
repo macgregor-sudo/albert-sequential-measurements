@@ -47,7 +47,7 @@ private theorem trace_three_dyads (a b c : Fin 3 → ℂ) :
   rw [dotProduct_comm a (star c), ← mul_assoc]
   rfl
 
-/-- Reading the real triangle phase from two all-yes words and one word with
+/-- Reading the real part of the triple product from two yes histories and one word with
 a middle no. The matrices in the trace expressions are the chronological
 updates from the maximally mixed qutrit after cyclically moving the endpoints. -/
 theorem qutrit_triangle_readout (a b c : Fin 3 → ℂ) :
@@ -76,7 +76,7 @@ private theorem trace_sandwich (X P : ComplexMatrix3) (hP : P * P = P) :
     (P * X * P).trace = (X * P).trace := by
   rw [Matrix.trace_mul_cycle P X P, hP, Matrix.trace_mul_comm P X]
 
-/-- The printed triangle readout with its three chronological Lüders word probabilities. -/
+/-- The same formula with its three chronological Lüders word probabilities. -/
 theorem qutrit_triangle_from_words (a b c : Fin 3 → ℂ)
     (ha : qutritInner a a = 1) (hc : qutritInner c c = 1) :
     let A := qutritRankOneProjection a

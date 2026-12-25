@@ -126,7 +126,8 @@ private theorem sum_le_of_distinguished_zero {S : Type*} [Fintype S] [DecidableE
       Finset.card_univ]
 
 /-- A block-diagonal idempotent supports the literal tagged effect defect. Its
-trace counts the non-tested reset rails and at most eight per other spinor. -/
+trace counts the non-tested one-dimensional reset blocks and at most eight per other
+spinor block. -/
 theorem nativeTaggedKraus_defect_support {S : Type*} [Fintype S] [DecidableEq S] {n : ℕ}
     (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i)) (z : S → Albert)
     (hz : ∀ s, IsDensity (z s)) (reset : Fin n → S) (hreset : ∀ i, z (reset i) = p i) (j : Fin n) :

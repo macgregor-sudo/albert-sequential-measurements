@@ -17,7 +17,7 @@ local notation "Carrier" => quaternionicSignedFiniteTrace b S
 def quaternionicBranch {I : Type*} (M : I → QuaternionicInstrument b S) (q : Outcome I) :
     Carrier →ₗ[ℝ] Carrier := if q.2 then (M q.1).branchOne else (M q.1).branchZero
 
-/-- Core Proposition 6.21 on an arbitrary right-quaternionic Hilbert space. -/
+/-- Proposition 6.21 of version 2 of the paper on an arbitrary right-quaternionic Hilbert space. -/
 theorem quaternionic_sharp_effects_disturb (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (M : Fin 4 → QuaternionicInstrument b S) (P : Fin 4 → Op) (hP : ∀ i, IsStarProjection (P i))
     (hE : ∀ i X, (M i).massOne b S X = quaternionicTracePairing b S (P i) X)

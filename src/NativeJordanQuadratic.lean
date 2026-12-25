@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Module.TransferInstance
 
 /-! A separate wrapper algebra binds the generic quadratic identities to the
 literal compact native product. No Mul/One/Star instance is installed
-on the sealed native Albert carrier. -/
+on the sealed native type `Albert`. -/
 
 @[expose] public section
 noncomputable section

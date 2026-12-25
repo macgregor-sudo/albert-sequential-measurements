@@ -4,8 +4,8 @@ module
 public import ThreeAtomAndFourPoint
 public import SubalgebraCoordsAndLine
 
-/-! Core A.7(a) as a trace-preserving Jordan automorphism of the whole standard
-quaternionic window, with normalized columns. -/
+/-! Lemma A.8(a) as a trace-preserving Jordan automorphism of the whole standard quaternionic window
+(the quaternionic subalgebra `H₃(ℍ)`), with normalized columns. -/
 @[expose] public section
 noncomputable section
 
@@ -13,8 +13,8 @@ namespace AlbertSequential
 
 namespace NativeAlbertAutomorphism
 
-/-- An ambient automorphism preserving the standard window restricts to an
-automorphism of that finite dimensional Jordan algebra. -/
+/-- An ambient automorphism preserving the standard subalgebra restricts to an
+automorphism of that finite-dimensional Jordan algebra. -/
 def onStandardQuaternionicWindow (g : NativeAlbertAutomorphism)
     (hg : ∀ x ∈ standardQuaternionicWindow.subalgebra.carrier,
       g.linearEquiv x ∈ standardQuaternionicWindow.subalgebra.carrier) :
@@ -40,8 +40,8 @@ theorem onStandardQuaternionicWindow_apply (g : NativeAlbertAutomorphism)
 
 end NativeAlbertAutomorphism
 
-/-- Every four atoms in the standard quaternionic window admit the four columns
-of Eq. `eq:fp:normal` using a trace-preserving automorphism of that window. -/
+/-- Every four atoms in the standard quaternionic subalgebra admit the four columns
+of Eq. `eq:fp:normal` using a trace-preserving automorphism of that subalgebra. -/
 theorem lemma_A_zero_quaternionic_normal_form (p : Fin 4 → Albert)
     (hp : ∀ i, IsAtom (p i)) (hmem : ∀ i, p i ∈ standardQuaternionicWindow.subalgebra.carrier) :
     ∃ (ψ : JordanSubalgebraIso standardQuaternionicWindow.subalgebra

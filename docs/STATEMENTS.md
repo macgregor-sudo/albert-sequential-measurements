@@ -1,9 +1,9 @@
 # Statements
 
-The [README](../README.md#compared-theorems) states all fifteen version 3
+The [README](../README.md#compared-theorems) states all fifteen
 comparisons. The [theorem map](THEOREM-MAP.md) gives their declaration locators,
-and the [core coverage table](CORE-V3-COVERAGE.md) records how the Lean types
-relate to the numbered statements. Declaration names in this guide are in
+and the [coverage table](CORE-V3-COVERAGE.md) records how the Lean types
+relate to the numbered statements. Numbers of statements, sections and equations are those of version 4 of the paper. Declaration names in this guide are in
 `AlbertChallenge`.
 
 ## Definitions used by the compared statements
@@ -46,9 +46,17 @@ All are defined in `Challenge.lean` with docstrings; Mathlib supplies the rest.
 | `AlgebraicModel.probability` | `φ(wordOperator P w)` |
 | `NoRepresentationOn p ρ W` | no real or complex representation (scalar field in `Type`, carrier in `Type v`), no quaternionic representation and no algebraic model (carriers in `Type v`) agrees with `wordProbability p ρ` on all of `W` |
 | `overlap`, `triangle`, `doublePair` | the thirteen traces of four atoms: `o_ij = ⟨p_i, p_j⟩`, `R_ijk = ⟨p_i ∘ p_j, p_k⟩`, and `t_1, t_2, t_3` |
-| `fourPointInvariant` | the four-point invariant `𝒜`, the polynomial of core equation `eq:A:Acal52` in those traces, with `ω_r = t_1 + t_2 + t_3 − 2 t_r` |
+| `fourPointInvariant` | the four-point invariant `𝒜`, the polynomial of equation (4.4) of the paper in those traces, with `ω_r = t_1 + t_2 + t_3 − 2 t_r` |
 | `rankOne` | `v v†` for `v ∈ 𝕆³` |
 | `quadrupleS` | the rational configuration `S`, in coordinates (diagonal; upper entries): `p_A = diag(1,0,0)`, `p_B = ½(1,1,0; 1,0,0)`, `p_C = ⅓(1,1,1; −i,1,i)`, `p_D = ⅓(1,1,1; −j,−ℓ,−jℓ)` |
+| `OverlapData`, `TriangleData` | real scalars `o_ab` and `R_abc`, functions of two and of three of the four labels |
+| `CornerRelationsAtOrder` | for four distinct ordered labels `j, k, l, m`: the four elements are idempotent, `o` and `R` are symmetric, and the pair relations, the three triangle relations at `j`, the one at `k` and the three quadruple relations at `j` hold, the last with scalars `Q` |
+| `tetrahedronTriangleRadius` | `√(o_jk o_kl o_lj)` |
+| `tetrahedronRadiusProduct` | the product of the three such roots at the base `j`; no compared statement uses it |
+| `tetrahedronNormalizedAtOrder` | the tetrahedron statistic, equation (4.9) of the paper, as a function of `o`, `R` and `Q` |
+| `fourPointOmegaPoly`, `fourPointTracePoly` | the four-point invariant as a polynomial in the overlaps, the shape invariants and either `ω_r` or `t_r` |
+| `unorderedPairClass`, `tetraQOfTraces` | the index of the opposite-edge pair containing an edge, and the scalar `Q` recovered from the three double-pair traces |
+| `tetrahedronStatisticOfTraces` | the tetrahedron statistic computed from the thirteen traces, for a permutation of the four vertices |
 
 ## The compared declarations
 
@@ -57,7 +65,7 @@ All are defined in `Challenge.lean` with docstrings; Mathlib supplies the rest.
 Meaning: if atoms `p_1, …, p_n` generate `J`, then for every `ρ ∈ J` no real, complex or quaternionic
 representation and no algebraic model reproduces `wordProbability p ρ` on all words.
 
-Paper: core `thm:bridgeJ`, the no-go sentence; `cor:fp:noideal` for four atoms, through
+Paper: Theorem 3.1, the last sentence; Corollary 4.11 for four atoms, through
 `fourPoint_criterion`.
 
 Definitions: `IsAtom`, `Generates`, `NoRepresentationOn` and those it uses.
@@ -66,7 +74,7 @@ Gaps: the paper says "from any state"; the Lean statement allows any `ρ ∈ J`.
 spaces are realised as real ones with a right `ℍ`-structure. Representation states are `𝕜`-linear on
 all bounded operators; for `𝕜 = ℝ` this admits states that are not Hermitian, a wider class than the
 paper's. Algebraic models are an addition. Each of these strengthens the statement. The equivalence of
-conditions (1) to (3) of `thm:bridgeJ` is `albert_criterion`.
+conditions (1) to (3) of Theorem 3.1 is `albert_criterion`.
 
 ### `seven_steps_exclude`
 
@@ -74,12 +82,12 @@ Meaning: for four atoms generating `J`, no representation or algebraic model rep
 every word of length at most seven whose first outcome is "yes" on test `0`, and none reproduces from
 `p 0` every word of length at most six.
 
-Paper: core `thm:cer:uniform`(a).
+Paper: Theorem 5.1(a).
 
 Definitions: `NoRepresentationOn`, `maximallyMixed`, `yesFirstUpTo`, `wordsUpTo`.
 
 Gaps: the paper's hypothesis is `𝒜 > 0`; the Lean statement uses `Generates p`, which is equivalent by
-`fourPoint_criterion`. Test `0` is the paper's `A`. Algebraic models are an addition. Version 2 compared part (a). The version 3 comparator also
+`fourPoint_criterion`. Test `0` is the paper's `A`. Algebraic models are an addition. Software v2.0.0 compared part (a). The comparator now also
 includes the Hilbert-space margin in part (b) as `positive_seven_step_margin`. Words are all
 lists of outcomes, reduced or not, as in the paper.
 
@@ -88,7 +96,7 @@ lists of outcomes, reduced or not, as in the paper.
 Meaning: for four atoms generating `J`, some representation on `ℂ¹²` reproduces from `e/3` every word of
 length at most six.
 
-Paper: core `prop:cer:universalsix`, first sentence.
+Paper: Proposition 5.2, first sentence.
 
 Definitions: `ProjectiveRepresentation`, `wordsUpTo`, `maximallyMixed`.
 
@@ -103,7 +111,7 @@ Meaning: for four atoms generating `J`, the set of `L` for which no real, comple
 representation on a Hilbert space in `Type` reproduces from `e/3` every word of length at most `L` has
 least element `7`.
 
-Paper: core "`L_min = 7`", in `thm:cer:uniform` and `prop:cer:universalsix`.
+Paper: `L_min = 7`, in Theorem 5.1(a) and Proposition 5.2.
 
 Definitions: `ProjectiveRepresentation`, `QuaternionicRepresentation`, `wordsUpTo`.
 
@@ -117,7 +125,7 @@ matches the empty word.
 
 Meaning: for any four atoms, `𝒜 ≥ 0`, and `𝒜 > 0` exactly when they generate `J`.
 
-Paper: core `thm:fourpoint`, parts (i) and (iii).
+Paper: Theorem 4.4, parts (i) and (iii).
 
 Definitions: `fourPointInvariant` and the thirteen traces, `Generates`.
 
@@ -125,7 +133,7 @@ The comparison covers parts (i) and (iii). In the library, `thm_fourpoint` also
 gives the quaternionic containment equivalence for copies of `H₃(ℍ)` with a
 trace-preserving identification, and records the normal form and associator
 formula. The strict signs in part (iv) are in `lemma_A_normal_nondegenerate`.
-The definition of `𝒜` is the polynomial in `eq:A:Acal52`.
+The definition of `𝒜` is the polynomial in equation (4.4).
 
 ### `quadrupleS_spec`
 
@@ -143,7 +151,7 @@ Gaps: the traces of `S` are not compared. That `S` generates `J` follows from th
 Meaning: three atoms never generate `J`, and from every state some representation on `ℂ³` reproduces
 every word.
 
-Paper: core `prop:three`.
+Paper: Proposition 4.1.
 
 Definitions: `IsAtom`, `Generates`, `IsDensity`, `ProjectiveRepresentation`.
 
@@ -156,7 +164,7 @@ development's `complexTripleContract_holds` has the rank-one form.
 Meaning: if four atoms have `𝒜 = 0`, then from every state some representation on `ℂ⁶` reproduces every
 word.
 
-Paper: core, the paragraph after `cor:fp:noideal`; for four atoms a case of `thm:bridgeJ`, (1) ⇒ (2).
+Paper: the paragraph after Corollary 4.11; for four atoms a case of Theorem 3.1, (1) ⇒ (2).
 
 Definitions: `IsAtom`, `fourPointInvariant`, `IsDensity`, `ProjectiveRepresentation`.
 
@@ -178,18 +186,19 @@ and a density-operator state reproduces every word from `ρ`; (c) for some state
 quaternionic representation or some algebraic model with carrier in `Type` reproduces every word
 from `ρ`.
 
-Paper: core `thm:bridgeJ`, the equivalence of (1), (2) and (3); the model class is (I).
+Paper: Theorem 3.1, the equivalence of (1), (2) and (3); the model class is (I).
 
 Definitions: `IsAtom`, `Generates`, `JordanSubalgebra`, `JordanSubalgebra.IsSpecial`,
 `ProjectiveRepresentation`, `ProjectiveRepresentation.HasDensityState`, `IsDensity`,
 `NoRepresentationOn`.
 
 Gaps: (a) asks for some subalgebra containing the atoms rather than the generated one (equivalent,
-by restriction), and "special" is witnessed by complex Hermitian matrices of finite size; the paper's
-"special" for a Euclidean Jordan algebra is the operator form (a Jordan algebra of self-adjoint
-operators on a complex Hilbert space). That a subalgebra special in the operator form is not `J`
-follows from `albertJordanHom_eq_zero`, which is not part of this statement; the printed theorem with
-operator-form speciality is proved but not compared (`AlbertChallenge.Bridge.printed_albert_criterion`,
+by restriction), and "special" is witnessed by complex Hermitian matrices of finite size. The paper
+calls a Jordan algebra special if it is isomorphic to a Jordan subalgebra of an associative algebra
+with the product `½(xy + yx)`. An embedding as in (a) is of this kind. Conversely, a subalgebra special in the
+paper's sense is not `J` by `albertJordanHom_eq_zero`, compared as `albert_jordan_hom_eq_zero` and not part of
+this statement, so for unital subalgebras of `J` the two notions agree. The theorem with speciality stated by
+self-adjoint operators on a complex Hilbert space is proved but not compared (`AlbertChallenge.Bridge.printed_albert_criterion`,
 and in every universe `AlbertChallenge.Bridge.proper_iff_hasClassIModel` and
 `nativeOperatorSpecial_iff_proper`). (b) is stronger than the
 printed (2) in two ways: `d` is `6` or `24`, and the quantifier order is "∃ `d`, ∃ projections, ∀ `ρ`"
@@ -207,7 +216,7 @@ idempotents by `isAtom_iff_primitive`).
 Meaning: for every `p ∈ J`, `IsAtom p` (`p ∘ p = p` and `tr p = 1`) holds if and only if `p ∘ p = p`,
 `p ≠ 0`, and `p` is not `q + r` for idempotents `q`, `r` with `q ≠ 0`, `r ≠ 0` and `q ∘ r = 0`.
 
-Paper: core, section on the setting: "the primitive idempotents are the atoms, or pure states".
+Paper: Section 2.1, "the primitive idempotents are the atoms, or pure states".
 
 Definitions: `IsAtom`, `jordanMul`, `albertTrace`.
 
@@ -217,8 +226,8 @@ description of an atom as a minimal nonzero idempotent is not stated in that for
 
 ### Tetrahedron, homomorphism and seven-press comparisons
 
-The [core coverage table](CORE-V3-COVERAGE.md#compared-outcomes-added-for-version-3)
-gives the paper locations and scopes of the five version 3 additions.
+The [coverage table](CORE-V3-COVERAGE.md#the-five-added-comparisons)
+gives the paper locations and scopes of the five comparisons added after software v2.0.0.
 
 ### Gaps common to all compared statements
 
@@ -233,4 +242,4 @@ gives the paper locations and scopes of the five version 3 additions.
 - Real and quaternionic representation states need not be symmetric on non-self-adjoint operators;
   word operators are self-adjoint, so this changes no word value.
 - The edge cases of each definition (zero spaces, `n = 0`, the empty word, `ρ` not a state) are
-  listed in the [version 2 scope notes](https://github.com/macgregor-sudo/albert-sequential-measurements/blob/2e2c3ee33cc970cff32d613af56a011942b0099c/README.md#scope-of-the-formal-statements).
+  listed in the [v2.0.0 scope notes](https://github.com/macgregor-sudo/albert-sequential-measurements/blob/2e2c3ee33cc970cff32d613af56a011942b0099c/README.md#scope-of-the-formal-statements).

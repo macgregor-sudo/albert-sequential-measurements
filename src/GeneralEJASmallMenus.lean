@@ -72,7 +72,7 @@ theorem not_albertIdeal_generatedMenu_of_at_most_three {n : ℕ} (hn : n ≤ 3)
   intro x S hS
   exact hgen x S fun i => hS i.val
 
-/-- Core Corollary 4.13 for any menu of at most three tests, with one finite
+/-- Corollary 4.13 of version 2 for any set of at most three tests, with one finite
 complex projective model carrying a density-matrix state. -/
 theorem exists_projectiveRepresentation_of_at_most_three_native {n : ℕ} (hn : n ≤ 3)
     (p : Fin n → E) (hp : ∀ i, P.product (p i) (p i) = p i)

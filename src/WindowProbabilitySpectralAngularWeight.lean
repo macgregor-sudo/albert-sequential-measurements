@@ -3,7 +3,7 @@ module
 
 public import WindowProbabilitySpectralJacobianFactor
 
-/-! The angular Jacobian factor used by the finite spectral atlas. -/
+/-! The angular Jacobian factor used by the finitely many translated charts. -/
 
 @[expose] public section
 noncomputable section

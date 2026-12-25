@@ -6,7 +6,7 @@ public import Robustness.HilbertWordRounding
 
 /-! One fixed projective family for all unconditional histories, on the same
 real/complex Hilbert space and with the same arbitrary positive state. The
-canonical-root corollaries bind the paper's actual square-root instruments. -/
+canonical-root corollaries apply to the paper's actual square-root instruments. -/
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

@@ -316,7 +316,8 @@ theorem spinFactorTableUnion_subset_finiteComplex (n : ℕ) :
   let := hI
   exact S.canonicalProjectiveTables_subset_finiteComplex hfr n hf
 
-/-- Already at three tests, the union of spin-factor tables is strictly smaller. -/
+/-- Already at three tests, the union of spin-factor tables is strictly smaller
+than the set of finite-dimensional complex tables. -/
 theorem spinFactorTableUnion_ssubset_finiteComplex_three :
     spinFactorTableUnion.{u,v} 3 ⊂ finiteHilbertProjectiveTables.{0} ℂ 3 := by
   refine lt_of_le_of_ne (spinFactorTableUnion_subset_finiteComplex 3) ?_

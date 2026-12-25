@@ -31,14 +31,14 @@ universe u v
 
 /-! ## Theorems -/
 
-/-- **No representation for generating atoms** (thm:bridgeJ, no-go half; cor:fp:noideal).
+/-- **No representation for generating atoms** (Theorem 3.1 and Corollary 4.11).
 If atoms generate `J`, no representation reproduces all their word probabilities from any
 `ρ`. -/
 theorem no_representation_of_generates {n : ℕ} (p : Fin n → Albert) (hp : ∀ i, IsAtom (p i))
     (hg : Generates p) (ρ : Albert) : NoRepresentationOn.{v} p ρ Set.univ := by
   exact Bridge.no_representation_bridge p hp hg ρ
 
-/-- **Seven steps suffice for every generating quadruple** (thm:cer:uniform (a)). From `e/3` no
+/-- **Seven steps suffice for every generating quadruple** (Theorem 5.1(a)). From `e/3` no
 representation reproduces every word of length at most seven beginning with "yes" on test `0`;
 from `p_0` none reproduces every word of length at most six. -/
 theorem seven_steps_exclude (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hg : Generates p) :
@@ -46,7 +46,7 @@ theorem seven_steps_exclude (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (h
       NoRepresentationOn.{v} p (p 0) (wordsUpTo 4 6) := by
   exact Bridge.seven_steps_bridge p hp hg
 
-/-- **Six steps never suffice** (prop:cer:universalsix): for every generating quadruple a
+/-- **Six steps never suffice** (Proposition 5.2): for every generating quadruple a
 representation on `ℂ¹²` reproduces every word of length at most six from `e/3`. -/
 theorem six_step_model (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hg : Generates p) :
     ∃ M : ProjectiveRepresentation 4 ℂ (EuclideanSpace ℂ (Fin 12)),
@@ -66,7 +66,7 @@ theorem least_separating_length (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)
         ¬ ∀ w ∈ wordsUpTo 4 L, M.probability w = wordProbability p maximallyMixed w)} 7 := by
   exact Bridge.least_separating_bridge p hp hg
 
-/-- **The four-point criterion**, parts (i) and (iii) (thm:fourpoint): `𝒜 ≥ 0`, and `𝒜 > 0`
+/-- **The four-point criterion**, parts (i) and (iii) (Theorem 4.4): `𝒜 ≥ 0`, and `𝒜 > 0`
 exactly when the four atoms generate `J`. -/
 theorem fourPoint_criterion (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) :
     0 ≤ fourPointInvariant p ∧ (0 < fourPointInvariant p ↔ Generates p) := by
@@ -77,7 +77,7 @@ theorem quadrupleS_spec :
     (∀ i, IsAtom (quadrupleS i)) ∧ fourPointInvariant quadrupleS = 1 / 5832 := by
   exact Bridge.quadrupleS_spec_bridge
 
-/-- **Three atoms** (prop:three). Three atoms never generate `J`, and from every state some
+/-- **Three atoms** (Proposition 4.1). Three atoms never generate `J`, and from every state some
 representation on `ℂ³` reproduces every word of their tests. (The statement does not record the rank
 of the projections.) -/
 theorem three_atoms (p : Fin 3 → Albert) (hp : ∀ i, IsAtom (p i)) :
@@ -86,7 +86,7 @@ theorem three_atoms (p : Fin 3 → Albert) (hp : ∀ i, IsAtom (p i)) :
         ∀ w : Word 3, M.probability w = wordProbability p ρ w := by
   exact Bridge.three_atoms_bridge p hp
 
-/-- **Vanishing invariant** (the paragraph after cor:fp:noideal). If four atoms have `𝒜 = 0`, then
+/-- **Vanishing invariant** (after Corollary 4.11). If four atoms have `𝒜 = 0`, then
 from every state some representation on `ℂ⁶` reproduces every word of their tests. -/
 theorem zero_invariant_model (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (h0 : fourPointInvariant p = 0) :
@@ -94,7 +94,7 @@ theorem zero_invariant_model (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
       ∀ w : Word 4, M.probability w = wordProbability p ρ w := by
   exact Bridge.zero_invariant_bridge p hp h0
 
-/-- **The Albert criterion** (thm:bridgeJ, (1) ⇔ (2) ⇔ (3), for every finite family of atoms).
+/-- **The Albert criterion** (Theorem 3.1, for every finite family of atoms).
 For atoms `p₁, …, p_n` of `J` each of the following is equivalent to `p₁, …, p_n` not generating
 `J`: some unital Jordan subalgebra containing them is special; one family of orthogonal
 projections on `ℂ^d`, with `d = 6` or `d = 24`, serves every state, that is, from every state a
@@ -120,7 +120,8 @@ theorem isAtom_iff_primitive (p : Albert) :
         jordanMul q r = 0 ∧ p = q + r := by
   exact Bridge.isAtom_iff_primitive_bridge p
 
-/-- The normalized tetrahedron statistic vanishes for the real operator corner relations. -/
+/-- The tetrahedron statistic vanishes for the real operator corner relations, when all overlaps are
+positive and the projection at the base is nonzero. -/
 theorem tetrahedron_identity
     {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (P : Fin 4 → H →L[ℝ] H) (o : OverlapData) (R : TriangleData)
@@ -133,7 +134,8 @@ theorem tetrahedron_identity
       hR.triangle_jkl, hR.triangle_jlm, hR.triangle_jmk, hR.triangle_klm,
       hR.quadruple_klm, hR.quadruple_lmk, hR.quadruple_mkl⟩ hpos hP
 
-/-- The normalized statistic times the six overlaps equals the four-point polynomial. -/
+/-- The tetrahedron statistic times the product of the six overlaps equals the four-point invariant,
+as a polynomial in the thirteen variables, for positive overlaps. -/
 theorem tetrahedron_trace_identity (σ : Equiv.Perm (Fin 4))
     (o : OverlapData) (ho : ∀ i j, o i j = o j i)
     (hpos : ∀ i j, i ≠ j → 0 < o i j)
@@ -155,7 +157,8 @@ theorem albert_jordan_hom_eq_zero
     η = 0 := by
   exact AlbertSequential.albertJordanHom_eq_zero A η hη
 
-/-- A uniform positive probability gap on a word through seven presses beginning with A-yes. -/
+/-- A positive margin, the same for every representation, on some word of length at most seven that
+begins with "yes" on test `0`. -/
 theorem positive_seven_step_margin (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     ∃ δ : ℝ, 0 < δ ∧
@@ -170,7 +173,8 @@ theorem positive_seven_step_margin (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p
         ∃ w ∈ yesFirstUpTo 7, δ ≤ |M.probability w - wordProbability p maximallyMixed w|) := by
   exact Bridge.positive_seven_step_margin_bridge p hp hA
 
-/-- Seven presses separate from every Albert state, and six can match the maximally mixed state. -/
+/-- Seven presses separate from every Albert state, for four atoms with positive invariant, on words
+whose first outcome is "yes"; six can match the maximally mixed state. -/
 theorem seven_steps_every_state (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     (∀ ρ, IsDensity ρ →

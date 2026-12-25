@@ -6,9 +6,10 @@ public import FiveTest.Transfer
 public import GeneralEJAWordTransport
 public import QuaternionicProjectiveData
 
-/-! The explicit signed reflection transfer for a mixed menu. Switching between
-unreflected and reflected lines marks a reflection location. The terminal
-frame fixes the unit, so there is no reflection to insert after the last letter. -/
+/-! The explicit signed reflection transfer for tests and their reflected copies.
+Switching between unreflected and reflected lines marks a reflection location. The last
+operation is applied to the unit, which the reflection fixes, so there is no reflection to insert
+after the last letter. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -51,8 +52,8 @@ theorem reflectionSwitchCount_runs (prev : Bool) (w : MarkedWord ι) :
     cases hlast : lastReflectionMark mark w <;> cases prev <;> cases mark <;>
       simp [reflectionSwitchCount, reflectionRunsFrom, lastReflectionMark, hlast] at h ⊢ <;> omega
 
-/-- With the initial default unreflected, the transition count is the displayed
-run formula (2\#\mathrm{runs}-[\mathrm{last\ reflected}]). -/
+/-- With the initial default unreflected, the transition count is twice the number of runs of
+reflected letters, less one if the last letter is reflected. -/
 theorem reflectionSwitchCount_eq_nu (w : MarkedWord ι) :
     reflectionSwitchCount false w =
       2 * reflectionRunsFrom false w - (if lastReflectionMark false w then 1 else 0) := by
@@ -148,7 +149,7 @@ theorem signedReflectionExpansion_resolves (c : ι) (steps : List (Option (Outco
       · obtain ⟨u, hu, rfl⟩ := List.mem_map.mp ht
         exact .skip (ih u hu)
 
-/-- Compute the common coefficient list for a word in the enlarged menu. -/
+/-- Compute the common coefficient list for a word in the enlarged set of tests. -/
 def signedReflectionTerms (c : ι) (w : MarkedWord ι) : List (ℤ × Word ι) :=
   signedReflectionExpansion c (reflectionSteps false w)
 
@@ -290,8 +291,8 @@ theorem markedJordanMenu_idempotent (P : UnitalJordanProduct E) (p : ι → E)
   · exact hp i
   · exact P.idempotentReflection_idempotent (p c) (hp c) (hp i)
 
-/-- Lemma 4.1(c) on the actual Jordan effects, for every normalized choice
-of original labels and arbitrary subsets encoded by marking the reflected copy. -/
+/-- Lemma 4.1(c) of the companion paper of version 2 on the actual Jordan effects, for every
+normalized choice of original labels and arbitrary subsets encoded by marking the reflected copy. -/
 theorem signedReflectionTransfer_jordan (P : UnitalJordanProduct E) (p : ι → E) (c : ι)
     (hc : P.product (p c) (p c) = p c) (w : MarkedWord ι) :
     P.sequentialWordEffect (markedJordanMenu P p c) w =
@@ -385,7 +386,7 @@ theorem evalCornerWord_operator (P : ι → A) (hstar : ∀ i, star (P i) = P i)
     rw [ih]
 
 /-- The same signed terms evaluate actual projective operators, including
-real, complex and right-quaternionic operators through their algebraic adapters. -/
+real, complex and right-quaternionic operators through their algebraic models. -/
 theorem signedReflectionTransfer_operator (P : ι → A) (hp : ∀ i, P i * P i = P i)
     (hstar : ∀ i, star (P i) = P i) (c : ι) (w : MarkedWord ι) :
     wordOperator (markedProjectionMenu P c) w =
@@ -448,7 +449,7 @@ section Hilbert
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- Keep the actual Hilbert carrier and state while adjoining the reflected projections. -/
+/-- Keep the actual Hilbert space and state while adjoining the reflected projections. -/
 def markedHilbertProjectiveModel (M : HilbertProjectiveData ι 𝕜 H) (c : ι) :
     HilbertProjectiveData (ι × Bool) 𝕜 H where
   projection := markedProjectionMenu M.projection c

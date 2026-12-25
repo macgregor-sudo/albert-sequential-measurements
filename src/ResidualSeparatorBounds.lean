@@ -4,7 +4,7 @@ module
 public import ResidualTelescopeSeparator
 
 /-! Conservative coefficient budgets and approximation bounds for the actual
-constructed finite separator. Canonical norm merges coincident words; the raw
+constructed separating functional. Canonical norm merges coincident words; the raw
 list budget is only an upper bound. Native sign and margin premises stay visible. -/
 @[expose] public section
 noncomputable section

@@ -11,8 +11,8 @@ noncomputable section
 namespace AlbertSequential.LengthSeven
 open AlbertSequential
 
-/-- Forcing words for the seventeen suffixes in Lemma 5.4. Repeated entries
-within the lists have no effect on coverage. -/
+/-- The words whose probabilities imply (R3_0) in Lemma 5.4, for its seventeen suffixes. Repeated
+entries within the lists have no effect on coverage. -/
 def r3PrescribedWords (x y z : Letter) : List (Word Letter) :=
   r2Words [] 0 z y ++ r2Words [] 0 x y ++
     (p3PurityWords x y z ++ p3PurityWords z x y ++ p3PurityWords y x z)

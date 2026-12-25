@@ -4,7 +4,7 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 import Mathlib.Tactic.Linarith
 
-/-! The order-unit Hahn–Banach argument of core Appendix B. -/
+/-! The order-unit Hahn–Banach argument of Appendix B.8 of version 2 of the paper. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

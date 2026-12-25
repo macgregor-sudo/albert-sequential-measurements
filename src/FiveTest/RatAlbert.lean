@@ -7,11 +7,11 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/-! # A computable rational mirror of the native Albert algebra
+/-! # A computable rational copy of the native Albert algebra
 
 `QQ`, `QO`, `QA` are rational quaternions, octonions and Albert elements with the SAME
 formulas as `Defs` (`octonionMul` is the compact Cayley–Dickson product
-`(a,b)(c,d) = (ac − d̄b, da + bc̄)`, `jordanMul` is half the symmetrised `octonionMatrixMul`
+`(a,b)(c,d) = (ac − d̄b, da + bc̄)`, `jordanMul` is half the symmetrized `octonionMatrixMul`
 of `albertMatrix`, slots `(0,1), (0,2), (1,2)`).  The casts `castQ/castO/castA` into the
 native real objects are homomorphisms for every operation used (`castA_jmul`, `castA_U`,
 `castA_tp`), so exact rational identities checked by `decide` transfer to the native

@@ -6,9 +6,9 @@ public import FiveTest.Main
 
 /-! # prop:five:short (b), existence form only
 
-Paper (companion `prop:five:short` (b)): every sequential projective representation of
-the five tests differs from the statistics of `F` from `e/3` by MORE THAN `9 × 10⁻²¹` on some word of
-length at most eleven that begins with "yes" on `p_0`.
+`prop:five:short` (b) of the companion paper of version 2: every sequential projective
+representation of the five tests differs from the statistics of `F` from `e/3` by MORE THAN
+`9 × 10⁻²¹` on some word of length at most eleven that begins with "yes" on `p_0`.
 
 Lean proves only the EXISTENCE of some `δ_F > 0` with "at least `δ_F`" (equivalently, by halving,
 "more than" some positive constant); the explicit constant `9 × 10⁻²¹` is NOT proved here.
@@ -21,8 +21,9 @@ namespace AlbertSequential.Ends
 
 open AlbertSequential AlbertSequential.FiveTest
 
-/-- **prop:five:short (b), existence form**, all three model classes with one `δ_F` and one finite
-witness set of five-test words of length at most eleven beginning with "yes" on `p_0`. -/
+/-- **prop:five:short (b), existence form**, for all three kinds of model (algebraic, real or
+complex Hilbert, quaternionic) with one `δ_F` and one finite set of five-test words of length at
+most eleven beginning with "yes" on `p_0`. -/
 theorem five_short_b_exists :
     ∃ (F : Finset (Word (Fin 5))) (δ : ℝ),
       (∀ w ∈ F, w.length ≤ 11 ∧ w.head? = some (0, true)) ∧ 0 < δ ∧

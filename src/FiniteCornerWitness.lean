@@ -6,7 +6,7 @@ public import ConstructedCornerTelescope
 public import ResidualSeparatorBounds
 
 /-! Literal finite weighted sums of the generic one-base telescopes and their
-conditional explicit witness. Native purity/margin and every other paper input
+conditional explicit separating functional. Native purity/margin and every other paper input
 remain separate hypotheses or excluded applications. -/
 @[expose] public section
 noncomputable section

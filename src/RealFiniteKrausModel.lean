@@ -4,7 +4,7 @@ module
 public import RectangularKrausFamilies
 
 /-! A finite real Kraus model indexed by any finite coordinate set. Conversion
-to the public complex Fin-d interface is a separate literal transport. -/
+to a complex model on `Fin d` is in `RealFiniteKrausComplexification`. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

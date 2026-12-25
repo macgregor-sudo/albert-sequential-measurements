@@ -3,10 +3,10 @@ module
 public import AlgebraicSeparationAssembly
 public import AlgebraicProjectiveNoGo
 
-/-! One finite inequality for all states of a generating native Albert atom
-menu, at the algebraic projective comparison boundary. The native no-go is a
-proved imported theorem, not an assumed reconstruction contract. Concrete
-real/complex/quaternionic operator bindings remain separate. -/
+/-! One finite inequality that holds for every algebraic model and fails for every state of the
+native Albert algebra, for a finite generating family of atoms. The exclusion of a match is a
+proved imported theorem, not an assumption. The real, complex and quaternionic Hilbert-space
+models are treated separately. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential
@@ -31,7 +31,7 @@ def albertUniformSeparation (n : ℕ) : AlbertUniformSeparationContract n where
   all_states p hp hg := uniformMomentSeparator_generating_atoms p hp hg
 
 /-- The same finite coefficients and strict margin work for every algebraic
-projective model and every native density. No state-dependent selection occurs. -/
+model and every native density. No state-dependent selection occurs. -/
 theorem uniformAlgebraicSeparator_generating_atoms {n : ℕ} (p : Fin n → Albert)
     (hp : ∀ i, IsAtom (p i)) (hg : GeneratesAlbert p) :
     ∃ L : ℕ, ∃ c : FiniteRealWordFunctional n, ∃ γ : ℝ,

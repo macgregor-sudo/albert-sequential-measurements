@@ -3,9 +3,9 @@ module
 
 public import DefaultChoiModel
 
-/-! Locally defined finite menus extend without compatibility choices.
+/-! Models of finite sets of tests extend without compatibility choices.
 Only unused labels receive arbitrary normalized defaults. Every word on the
-original menu has exactly the same unnormalized state and probability.
+original set of tests has exactly the same unnormalized state and probability.
 -/
 @[expose] public section
 noncomputable section

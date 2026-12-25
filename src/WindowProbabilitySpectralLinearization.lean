@@ -4,8 +4,8 @@ module
 public import FrameSlotNormalizers
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-/-! The finite-dimensional spectral linearization in the companion's
-three-eigenvalue density. The geometric change of variables is separate. -/
+/-! The finite-dimensional spectral linearization in the three-eigenvalue
+density of the companion paper. The geometric change of variables is separate. -/
 
 @[expose] public section
 noncomputable section
@@ -21,8 +21,8 @@ def hermitianMatrixRealCoordinates (H : ComplexMatrix3) : Fin 9 → ℝ :=
     (H 0 2).re, (H 0 2).im, (H 1 2).re, (H 1 2).im]
 
 /-- The skew-Hermitian matrix with zero diagonal and the supplied upper
-entries. Multiplication by the imaginary unit converts a Hermitian matrix
-with upper entries pre-rotated by its inverse. -/
+entries `v`. It is `i` times the Hermitian matrix with zero diagonal and upper
+entries `-i v`. -/
 def spectralSkewMatrix (v : Fin 3 → ℂ) : ComplexMatrix3 :=
   Complex.I • mkHerm3Matrix 0 (fun i => -Complex.I * v i)
 

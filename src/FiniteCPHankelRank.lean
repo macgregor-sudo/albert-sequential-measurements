@@ -6,7 +6,7 @@ public import CPWordProbabilities
 public import NativeHankelRank
 public import Interfaces.OperationalBoundaries
 
-/-! The finite complex CP rank bound uses d² real coordinates of Hermitian
+/-! The finite complex rank bound for completely positive maps uses d² real coordinates of Hermitian
 branch states. No faithfulness, conditioning or nonzero branch is assumed. -/
 @[expose] public section
 noncomputable section

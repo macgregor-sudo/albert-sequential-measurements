@@ -5,10 +5,10 @@ public import GlennieIdentity.GlennieS
 -- build order only: keeps large modules from compiling concurrently (memory)
 import GlennieIdentity.SecondOrderKernel
 
-/-! # `thm:glennie` at `S` for the other choices of the fourth atom
+/-! # `thm:glennie` of version 2 at `S` for the other choices of the fourth atom
 
-Windows `(A,B,D; C)`, `(A,C,D; B)`, `(B,C,D; A)`: `‖F‖² = 2¹⁷/3⁵, 2¹⁹/3⁶, 2¹⁹/3⁶`, each equal to
-`9·2²¹·N(sum of the three window atoms)·𝒜(S)` (`𝒜` is symmetric). -/
+Choices `(A,B,D; C)`, `(A,C,D; B)`, `(B,C,D; A)`: `‖F‖² = 2¹⁷/3⁵, 2¹⁹/3⁶, 2¹⁹/3⁶`, each equal to
+`9·2²¹·N(sum of the first three atoms)·𝒜(S)` (`𝒜` is symmetric). -/
 
 @[expose] public section
 

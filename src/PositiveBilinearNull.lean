@@ -8,7 +8,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 
 /-!
-The null-vector consequence of Cauchy--Schwarz for a real symmetric positive
+The null-vector consequence of Cauchy–Schwarz for a real symmetric positive
 bilinear form. No algebra product, involution, finite dimension or norm is
 needed. The proof is positivity of one real linear polynomial in t.
 -/

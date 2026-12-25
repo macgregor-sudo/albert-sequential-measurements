@@ -3,7 +3,7 @@ module
 
 public import ThreeAtomAndFourPoint
 
-/-! Four atoms selected from three frames always have a quaternionic carrier. -/
+/-! Four atoms selected from three frames always lie in a common quaternionic subalgebra. -/
 @[expose] public section
 noncomputable section
 

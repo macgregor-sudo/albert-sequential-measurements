@@ -11,7 +11,7 @@ noncomputable section
 
 namespace LemmaB
 
-/-- The basis consisting of the eight words printed for the comparison Clifford algebra. -/
+/-- The basis of the eight words `cliffordBasisWords` of the comparison Clifford algebra. -/
 def printedCliffordBasis (p : Params ℝ) : Module.Basis (Fin 8) ℝ (ComparisonClifford p) :=
   (Pi.basisFun ℝ (Fin 8)).map (cliffordCoordinateEquiv p).symm
 
@@ -21,7 +21,8 @@ theorem printedCliffordBasis_apply (p : Params ℝ) (i : Fin 8) :
   rw [printedCliffordBasis, Module.Basis.map_apply, LinearEquiv.apply_symm_apply, Pi.basisFun_apply,
     cliffordCoordinateEquiv_apply, cliffordCoordinates_basisWords]
 
-/-- The second ghost pairing, in the cyclic order of the printed bivectors. -/
+/-- Pairing with `-ε_a g` is `D̂` times the `χ_a`-coordinate, in cyclic order (eq:cer:ghost of
+version 2). -/
 theorem cliffordPairing_ghostMate (p : Params ℝ) (a : ComparisonClifford p) (i : Fin 3) :
     cliffordPairing p a (-(cliffordGenerator p i * cliffordGhost p)) =
       p.Dhat * cliffordCoordinates p a (![4, 5, 6] i) := by
@@ -72,7 +73,8 @@ private theorem transportedComparisonProjection_equiv (x : Letter) (F : Clifford
     E (transportedComparisonProjection τ hB hC hD x F) = (W).P x (E F) :=
   (E).apply_symm_apply _
 
-/-- The non-positive comparison walk space on the actual abstract Clifford frames. -/
+/-- The comparison walk space, possibly indefinite, on four copies of the
+actual abstract Clifford algebra. -/
 def cliffordComparisonWalkSpace : AlgebraicWalkSpace (CliffordFrames p) where
   form := LinearMap.compl₁₂ (W).form (E).toLinearMap (E).toLinearMap
   symm F G := (W).symm (E F) (E G)
@@ -185,7 +187,8 @@ theorem cliffordComparisonGram_eq_upsilon (u v : List Letter) (hu : u.length ≤
 
 attribute [local irreducible] fourPointInvariant
 
-/-- The literal comparison walk space of core Lemma 6.7 on the native trace data. -/
+/-- The literal comparison walk space of Lemma 6.7 of version 2, on the native trace data. It is on
+the Clifford algebra; Lemma 5.6 of version 4 uses four copies of the octonions. -/
 def nativeCliffordWalkSpace (q : Fin 4 → Albert) (hq : ∀ i, IsAtom (q i)) (hA : 0 < fourPointInvariant q) :
     AlgebraicWalkSpace (CliffordFrames (nativeCliffordParams q)) :=
   cliffordComparisonWalkSpace (nativeTraceData q)

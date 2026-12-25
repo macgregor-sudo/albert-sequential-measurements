@@ -4,8 +4,9 @@ module
 public import Robustness.SpectralRoundingScalars
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 
-/-! Conditional real-isometric-CFC spectral rounding. Native bounded-operator
-instances, order/spectrum identification and trace-class bindings are separate.
+/-! Spectral rounding, conditional on a real isometric continuous functional calculus
+(CFC). Bounded operators, the relation of order and spectrum, and trace-class operators
+are not treated here.
 The globally continuous ramp avoids applying algebraic CFC rules to a globally
 discontinuous cutoff without proving continuity on the actual spectrum.
 -/

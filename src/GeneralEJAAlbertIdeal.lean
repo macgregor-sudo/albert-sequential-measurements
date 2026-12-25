@@ -25,7 +25,7 @@ open NativeAnalysis
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The indicated family generates the whole carrier as a unital Jordan algebra. -/
+/-- The indicated family generates the whole algebra as a unital Jordan algebra. -/
 def GeneratesMenu {ι : Type*} (P : UnitalJordanProduct E) (p : ι → E) : Prop :=
   ∀ S : Submodule ℝ E, P.unit ∈ S →
     (∀ x ∈ S, ∀ y ∈ S, P.product x y ∈ S) → (∀ i, p i ∈ S) → ∀ x, x ∈ S
@@ -362,7 +362,7 @@ theorem no_algebraicModel_of_positive_weight {ι A : Type*}
   rw [hconditioned, hprefix, hsingle]
   exact mul_div_cancel_left₀ _ hjpos.ne'
 
-/-- Core Theorem 4.11(b) on the generated carrier. Trivial tests and tests
+/-- Theorem 4.11(b) of version 2 on the generated algebra. Trivial tests and tests
 with a primitive complement are retained as labels after changing polarity. -/
 theorem no_algebraicModel_of_positive_weight_of_primitiveTests {ι A : Type*}
     [Ring A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
@@ -443,7 +443,7 @@ theorem no_algebraicModel_of_positive_weight_of_primitiveTests {ι A : Type*}
   exact hmatch _
 
 include I in
-/-- An actual Albert ideal of the ambient EJA supplies four idempotent tests
+/-- An actual Albert ideal of the ambient Euclidean Jordan algebra supplies four idempotent tests
 and one canonical state whose table has no algebraic projective model. -/
 theorem exists_four_test_obstruction_of_albertIdeal
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z)) :

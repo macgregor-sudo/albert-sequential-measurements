@@ -10,7 +10,9 @@ namespace AlbertSequential.ProjectiveMetricInvariant
 
 open NativeAnalysis WindowProbability
 
-/-- The native cross is twice the Freudenthal product normalized in the paper. -/
+/-- The atom orthogonal to two distinct atoms `a` and `b` is their native cross product divided by
+`1 - ⟨a, b⟩`. The native cross is twice the Freudenthal product `x * y`, normalized so that `x * x`
+is the adjoint of `x`. -/
 theorem normalized_freudenthal_product_eq_polar {a b q : AlbertAtomSpace} (hab : a ≠ b)
     (hqa : tracePairing q.val a.val = 0) (hqb : tracePairing q.val b.val = 0) :
     (1 - tracePairing a.val b.val)⁻¹ • albertCross a.val b.val = q.val := by

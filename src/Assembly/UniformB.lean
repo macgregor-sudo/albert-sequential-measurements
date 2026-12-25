@@ -6,12 +6,12 @@ public import Uniform.Main
 
 /-! # thm:cer:uniform (b): a positive margin exists (existence only)
 
-Paper (core `thm:cer:uniform` (b)): for atoms `p_A, …, p_D` of `J` with `𝒜 > 0`
+Paper (`thm:cer:uniform` (b), Theorem 5.1(b)): for atoms `p_A, …, p_D` of `J` with `𝒜 > 0`
 there is `δ > 0`, depending on the quadruple, such that every sequential projective representation
 differs from the octonionic table from `e/3` by at least `δ` on some word of length at most seven
 that begins with "yes" on `A`.
 
-Lean: one `δ` (and one finite witness set `F` of such words) serves every algebraic projective
+Lean: one `δ` (and one finite witness set `F` of such words) serves every algebraic
 model over any star ring, every real or complex Hilbert model and every quaternionic model.
 Proof: thm:cer:uniform (a) (`uniform_lengthSeven_e3_algebraic`) applied on
 the universal projection algebra, then `Ends.algebraic_margin_of_noMatch` (compactness of the
@@ -23,15 +23,15 @@ namespace AlbertSequential.Ends
 
 open AlbertSequential AlbertSequential.LengthSeven AlbertSequential.LengthSeven.Uniform
 
-/- Lean 4.36 / Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in this non-module file
+/- Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def`; in a non-module file (not this one)
 defeq checks of `0 < fourPointInvariant p` would evaluate the invariant. No proof here needs its body. -/
 attribute [local irreducible] fourPointInvariant
 
-/-- The word set of thm:cer:uniform (a), first sentence, and of (b): words of length at most seven
+/-- The word set of thm:cer:uniform (a), first clause, and of (b): words of length at most seven
 beginning with "yes" on `A` (all such words, reduced or not). -/
 def wordsE3Seven : Set (Word Letter) := {w | w.length ≤ 7 ∧ w.head? = some (0, true)}
 
-/-- **thm:cer:uniform (b)** (existence of the margin), all three model classes at once. -/
+/-- **thm:cer:uniform (b)** (existence of the margin), all three kinds of model at once. -/
 theorem uniform_b (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     ∃ (F : Finset (Word Letter)) (δ : ℝ), (∀ w ∈ F, w.length ≤ 7 ∧ w.head? = some (0, true)) ∧
@@ -57,7 +57,7 @@ theorem uniform_b (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     obtain ⟨w, hw, hgap⟩ := algebraic_gap_of_moment h M.toAlgebraic
     exact ⟨w, hw, by rwa [M.toAlgebraic_probability] at hgap⟩
 
-/-- **thm:cer:uniform (b)**, the printed form for the algebraic class: there is `δ > 0` such that
+/-- **thm:cer:uniform (b)**, the form in the paper, for algebraic models: there is `δ > 0` such that
 every model differs from the octonionic table from `e/3` by at least `δ` on some word of length at
 most seven beginning with "yes" on `A`. -/
 theorem uniform_b_algebraic (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
@@ -74,7 +74,7 @@ theorem uniform_b_algebraic (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
   obtain ⟨w, hw, hgap⟩ := algebraic_gap_of_moment h M
   exact ⟨w, (hFS w hw).1, (hFS w hw).2, hgap⟩
 
-/-- The `p_A` form (second sentence of (a)) also has a margin: words of length at most six. -/
+/-- The `p_A` form (second clause of (a)) also has a margin: words of length at most six. -/
 theorem uniform_b_pA (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     ∃ (F : Finset (Word Letter)) (δ : ℝ), (∀ w ∈ F, w.length ≤ 6) ∧ 0 < δ ∧

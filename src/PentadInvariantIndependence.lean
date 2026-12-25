@@ -10,8 +10,8 @@ noncomputable section
 
 namespace AlbertSequential
 
-/-- Keep the first four atoms of the deposited pentad and use the third
-diagonal atom as the fifth. All five lie in the standard quaternionic window. -/
+/-- Keep the first four atoms of the pentad `pentadF`, the five atoms of version 2 of the paper, and
+use the third diagonal atom as the fifth. All five lie in the standard quaternionic subalgebra. -/
 def quaternionicComparisonPentad (i : Fin 5) : Albert :=
   if i = 4 then diagAtom 2 else pentadF i
 

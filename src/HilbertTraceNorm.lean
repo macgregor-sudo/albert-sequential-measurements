@@ -25,7 +25,8 @@ theorem signedTrace_nonneg_of_positive (T : signedFiniteTrace b) (hT : T.val.IsP
   rw [signedTrace_eq_positiveTrace_toReal b T hT]
   exact ENNReal.toReal_nonneg
 
-/-- Orthogonal positive and negative parts minimize total positive trace mass. -/
+/-- Among all ways to write an operator as a difference of positive ones, the orthogonal
+positive and negative parts have the least sum of traces. -/
 theorem signedTrace_orthogonal_parts_minimal
     (sand : (H →L[𝕜] H) → (signedFiniteTrace b →ₗ[ℝ] signedFiniteTrace b))
     (hsand : ∀ P T, (sand P T).val = P * T.val * star P)

@@ -8,7 +8,7 @@ import Mathlib.Tactic.NormNum
 
 /-! # The reflection `r = 2p₂ − e` and the reflected quadruple
 
-Paper (companion, before `thm:five:refl`): for `𝖥 = (p₀,…,p₄)`, reflect `p₃` and `p₄` in `p₂`:
+Companion paper (before `thm:five:refl`): for `𝖥 = (p₀,…,p₄)`, reflect `p₃` and `p₄` in `p₂`:
 `(A,B,C,D) = (p₀, p₁, U_r p₃, U_r p₄)`, `r = 2p₂ − e`.
 
 **Indexing (pinned).** The Lean `pentadF i` IS the paper's `p_i` for every `i = 0,…,4`:
@@ -36,7 +36,7 @@ def S : QO := ⟨QQ.zero, ⟨0, 1, 0, 0⟩⟩
 def mk8 (a b c d e f g h : ℚ) : QO := ⟨⟨a, b, c, d⟩, ⟨e, f, g, h⟩⟩
 end QO
 
-/-- The paper's five atoms over `ℚ`, built from the printed columns. -/
+/-- The companion paper's five atoms over `ℚ`, built from its columns. -/
 def qpent : Fin 5 → QA
   | 0 => QA.diag0
   | 1 => (QA.dyad QO.one QO.one QO.zero).smul (1 / 2)
@@ -60,9 +60,9 @@ def qD : QA :=
 theorem qU3_eq : qr.U (qpent 3) = qC := by decide +kernel
 theorem qU4_eq : qr.U (qpent 4) = qD := by decide +kernel
 
-/-- The paper's printed formula `U_r p₃ = p(−1−2ij, 2i−j, 2−2ij)` (with `ij = k` in the Lean
+/-- The companion paper's formula `U_r p₃ = p(−1−2ij, 2i−j, 2−2ij)` (with `ij = k` in the Lean
 Cayley–Dickson convention) and `U_r p₄ = p(−1−2iℓ, 2i−ℓ, 2−2iℓ)` (`iℓ = octS`), each
-normalised by `1/18`. -/
+normalized by `1/18`. -/
 theorem qC_paper :
     (QA.dyad (QO.mk8 (-1) 0 0 (-2) 0 0 0 0) (QO.mk8 0 2 (-1) 0 0 0 0 0)
       (QO.mk8 2 0 0 (-2) 0 0 0 0)).smul (1 / 18) = qC := by decide +kernel
@@ -170,7 +170,7 @@ theorem reflQuad_overlaps :
   simp only [fpOverlap_reflQuad, h1, h2, h3, h4, h5, h6]
   norm_num
 
-/-- The four triangles (paper: all `5/36`). -/
+/-- The four shape invariants (companion paper: all `5/36`). -/
 theorem reflQuad_triangles :
     fpTriangle reflQuad 0 1 2 = 5 / 36 ∧ fpTriangle reflQuad 0 1 3 = 5 / 36 ∧
     fpTriangle reflQuad 0 2 3 = 5 / 36 ∧ fpTriangle reflQuad 1 2 3 = 5 / 36 := by
@@ -178,7 +178,7 @@ theorem reflQuad_triangles :
   simp only [fpTriangle_reflQuad, h1, h2, h3, h4]
   norm_num
 
-/-- The double pairings (paper: `(t₁,t₂,t₃) = (5/72, 43/648, 43/648)`). -/
+/-- The double-pair traces (companion paper: `(t₁,t₂,t₃) = (5/72, 43/648, 43/648)`). -/
 theorem reflQuad_doublePairs :
     fpDoublePair1 reflQuad = 5 / 72 ∧ fpDoublePair2 reflQuad = 43 / 648 ∧
     fpDoublePair3 reflQuad = 43 / 648 := by
@@ -187,15 +187,15 @@ theorem reflQuad_doublePairs :
     h1, h2, h3]
   norm_num
 
-/-- ω by middle letter (paper: `(ω₁,ω₂,ω₃) = (41/648, 5/72, 5/72)`; pairwise not all equal,
-so this quadruple is an asymmetric ω control for `ω_B ≠ ω_C`). -/
+/-- ω by middle letter (companion paper: `(ω₁,ω₂,ω₃) = (41/648, 5/72, 5/72)`; pairwise not all
+equal, so this quadruple is an example with `ω_B ≠ ω_C`). -/
 theorem reflQuad_omegas :
     fpOmega1 reflQuad = 41 / 648 ∧ fpOmega2 reflQuad = 5 / 72 ∧ fpOmega3 reflQuad = 5 / 72 := by
   obtain ⟨h1, h2, h3⟩ := reflQuad_doublePairs
   simp only [fpOmega1, fpOmega2, fpOmega3, h1, h2, h3]
   norm_num
 
-/-- `𝒜 = 1/11664` (paper, before thm:five:refl). -/
+/-- `𝒜 = 1/11664` (companion paper, before thm:five:refl). -/
 theorem fourPointInvariant_reflQuad : fourPointInvariant reflQuad = 1 / 11664 := by
   obtain ⟨o1, o2, o3, o4, o5, o6⟩ := reflQuad_overlaps
   obtain ⟨r1, r2, r3, r4⟩ := reflQuad_triangles

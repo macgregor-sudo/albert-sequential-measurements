@@ -4,7 +4,7 @@ public import CyclicWordVectors
 public import GlennieIdentity.SecondOrderResidual
 public import NativeWordPurity
 
-/-! Core Lemma 4.4 with the named finite word combination and a restricted set of histories. -/
+/-! Lemma 3.3 with the given finite word combination and a restricted set of histories. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

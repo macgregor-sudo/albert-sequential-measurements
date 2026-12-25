@@ -4,7 +4,8 @@ module
 public import HilbertTraceDensity
 public import HilbertTraceRiesz
 
-/-! Complex-linear recovery of the measured effect on the native trace-class carrier. -/
+/-! Complex-linear recovery of the measured effect on the space of self-adjoint trace-class
+operators. -/
 
 @[expose] public section
 

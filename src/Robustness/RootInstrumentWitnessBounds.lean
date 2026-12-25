@@ -5,9 +5,9 @@ public import Robustness.HilbertSquareRootModels
 public import Robustness.QuaternionicSquareRootModels
 public import Robustness.WitnessTransport
 
-/-! The printed square-root-instrument witness inequality. A witness's model
-and target signs remain explicit inputs; no particular certificate or numerical
-margin is asserted. Its merged coefficient norm is the canonical one. -/
+/-! The inequality for square-root instruments and a separating functional. Its signs on the models
+and on the target remain explicit hypotheses; no particular certificate or numerical margin is
+asserted. Its merged coefficient norm is the canonical one. -/
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

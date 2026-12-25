@@ -145,7 +145,7 @@ private theorem real_remove_preTest (Y : Op) (hYl : star Y * Y = 1) (hYr : Y * s
     using htrace.symm
 
 /-- Rotating only the initial real density removes the fixed pre-test unitary
-when all opposite-repeat weights vanish. -/
+when all opposite-repeat probabilities vanish. -/
 theorem real_projective_of_fixedUnitary_noSwitch (Y : unitary Op) (P : I → Op)
     (hP : ∀ i, IsStarProjection (P i)) (X : signedFiniteTrace b) (hX : IsRealDensity b X)
     (f : Word I → ℝ) (hzero : ∀ w i (a : Bool), f (w ++ [(i, a), (i, !a)]) = 0)

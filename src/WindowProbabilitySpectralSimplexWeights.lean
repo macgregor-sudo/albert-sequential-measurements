@@ -42,7 +42,7 @@ private theorem spectralSimplexWeight_zero_outside_chambers {p : ℝ × ℝ}
   exact (h (mem_iUnion_labelledEigenvalueSimplex hp h₁ h₂ h₃)).elim
 
 /-- Integrating the symmetric polynomial on the whole simplex is exactly the sum of
-the six volume-preserving relabelled integrals on the descending chamber. -/
+the six volume-preserving relabelled integrals on the ordered simplex. -/
 theorem lintegral_spectralSimplexWeight_partition (g : ℝ × ℝ → ℝ≥0∞) (hg : Measurable g) :
     (∫⁻ p in positiveEigenvalueSimplex, spectralSimplexWeight p * g p) =
       ∑ i : Fin 6, ∫⁻ p in orderedSimplexInTwoCoordinates, spectralSimplexWeight p * g (simplexRelabel i p) := by
@@ -89,12 +89,12 @@ theorem spectralSimplexWeight_mass :
   have he := lintegral_spectralSimplexWeight_partition (fun _ => 1) measurable_const
   simpa [Finset.sum_const, nsmul_eq_mul] using he
 
-/-- The normalized printed polynomial density on the whole simplex. -/
+/-- The normalized polynomial density of the companion paper on the whole simplex. -/
 def normalizedFourColumnSymmetricSimplexDensity : Measure (ℝ × ℝ) :=
   (∫⁻ p in positiveEigenvalueSimplex, spectralSimplexWeight p)⁻¹ •
     (volume.restrict positiveEigenvalueSimplex).withDensity spectralSimplexWeight
 
-/-- Uniform relabelling of the normalized descending-chamber density gives the symmetric density. -/
+/-- Uniform relabelling of the normalized ordered-simplex density gives the symmetric density. -/
 theorem relabelled_orderedSimplexDensity_eq_symmetricDensity :
     let μ := (∫⁻ p in orderedSimplexInTwoCoordinates, spectralSimplexWeight p)⁻¹ •
       (volume.restrict orderedSimplexInTwoCoordinates).withDensity spectralSimplexWeight

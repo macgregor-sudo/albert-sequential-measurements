@@ -8,7 +8,8 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 noncomputable section
 namespace AlbertSequential.AppF
 
-/-- The entrywise map of companion Proposition 3.2(c) on its actual domain. -/
+/-- The entrywise map of Proposition 3.2(c) of the companion paper of version 2 on its actual
+domain. -/
 def secondOrderReduction : E2 →ₗ[ℝ] Matrix (Fin 3) (Fin 3) Dq where
   toFun x := redq x.val
   map_add' x y := redq_add _ _

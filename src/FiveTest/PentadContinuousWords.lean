@@ -78,7 +78,7 @@ private theorem tracePolynomial_topCoefficient (L : List (Fin 5))
   exact leadingCoeff_ne_zero.mpr h
 
 /-- The continuous connected trace has a native polynomial with every
-occurrence and length restriction stated in the deposited proof. -/
+occurrence and length restriction stated in the proof in the companion paper of version 2. -/
 theorem continuousPentad_connectedTrace_degree_bounds (L : List (Fin 5)) :
     ∃ p : Polynomial ℚ,
       (∀ a : Fin 5, a ≠ 2 → p.natDegree ≤ L.count a) ∧

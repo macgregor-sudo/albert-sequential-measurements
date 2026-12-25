@@ -5,8 +5,8 @@ public import Robustness.HilbertStateNorm
 public import Robustness.EffectPerturbation
 public import HilbertClassIConstructor
 
-/-! Actual R/C Hilbert amplitude errors on the already fixed self-adjoint
-state carrier. Factors may be arbitrary contractions, including unsharp
+/-! Actual amplitude errors on a real or complex Hilbert space, for states on the already fixed
+space of self-adjoint operators. Factors may be arbitrary contractions, including unsharp
 square-root factors; they are not required to be projections. -/
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ namespace AlbertSequential
 variable {𝕜 H I : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- The actual A* A effect, wrapped on the existing real state domain. -/
+/-- The actual A* A effect, as an element of the real space of self-adjoint operators. -/
 def hilbertAmplitudeEffect (a : H →L[𝕜] H) :
     selfAdjoint (HilbertOperatorAlgebra 𝕜 H) :=
   ⟨(operatorValue 𝕜 H).symm (star a * a),

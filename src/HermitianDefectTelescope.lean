@@ -4,7 +4,8 @@ module
 public import CornerHolonomyDefects
 public import Mathlib.Tactic.NoncommRing
 
-/-! Six-term Hermitian defect telescope with literal normalized scalar data.
+/-! Six-term Hermitian defect telescope with literal normalized scalar data. A telescope is
+a difference written as a sum of successive differences.
 Every error is retained, and the local unit remains an explicit projection J.
 Paper h1,h2,h3 correspond to h 0,h 1,h 2. -/
 @[expose] public section

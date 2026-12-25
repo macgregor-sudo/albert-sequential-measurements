@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-! Ordinary matrix trace supplies a positive associative form on a supplied
 faithful Hermitian Jordan image. Only the separate Element wrapper receives
-the induced norm; no norm or algebra instance is put on the source carrier. -/
+the induced norm; no norm or algebra instance is put on the source space. -/
 @[expose] public section
 noncomputable section
 open scoped ComplexOrder

@@ -6,15 +6,15 @@ public import HorizonFive.Window
 
 /-! # Step 2 of lem:cer:h5:seven without Cohn's theorem
 
-Paper (Step 2): components using at most three letters are handled by Cohn's theorem (lifting
-the lower-order words of `σ̂(F_T)`) and prop:three.  Lean route (same statement, different and
-cheaper route): if `G j` is free of `x_j` for each `j` and `Σ_j σ̂(G j) = 0`, then the reduced words
-of `σ̂(G j)` that use all three letters other than `j` cancel against nothing, so `σ̂(G j)` lives
-on words with at most two letters.  Reversal classes of such words have explicit lifts
-(`liftRW`: odd alternating words are `U_x U_y ⋯ x`, even ones `x ∘ (odd)`), one canonical lift per
-reduced word.  Then `transfer_free_letter` (prop:three) applies to `G j − Σ_g c_{j,g} D_g`, and the
-coefficients `Σ_j c_{j,g} = coef_g(Σ_j σ̂(G j))` vanish.  No Cohn theorem and no descent through
-letter sets is needed.
+Companion paper of version 2 (Step 2): components using at most three variables are handled by
+Cohn's theorem (lifting the lower-order words of `σ̂(F_T)`) and prop:three.  Lean route (same
+statement, different and cheaper route): if `G j` is free of `x_j` for each `j` and
+`Σ_j σ̂(G j) = 0`, then the reduced words of `σ̂(G j)` that use all three letters other than `j`
+cancel against nothing, so `σ̂(G j)` lives on words with at most two letters.  Reversal classes of
+such words have explicit lifts (`liftRW`: odd alternating words are `U_x U_y ⋯ x`, even ones
+`x ∘ (odd)`), one canonical lift per reduced word.  Then `transfer_free_letter` (prop:three) applies
+to `G j − Σ_g c_{j,g} D_g`, and the coefficients `Σ_j c_{j,g} = coef_g(Σ_j σ̂(G j))` vanish.  No
+Cohn theorem and no descent through sets of variables is needed.
 
 Headline: `three_letter_transfer`. -/
 

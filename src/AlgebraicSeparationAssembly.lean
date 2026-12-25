@@ -4,8 +4,9 @@ public import ProjectionMomentRealization
 public import CompactMomentSeparation
 public import NativeSquareCone
 
-/-! Exact assembly at the algebraic comparison boundary. Native exclusion and
-concrete R/C/H operator realization remain separate obligations. -/
+/-! The common separating inequality for all algebraic models, assembled from the exclusion of a
+match. That exclusion is proved in `AlgebraicProjectiveNoGo`, and the real, complex and
+quaternionic Hilbert-space models are treated in `Bridge.Exclusion`. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential
@@ -48,7 +49,7 @@ theorem uniformDensitySeparator_of_noUniversalProjectionMatch {n : ℕ}
   uniformDensitySeparator_of_noMomentMatch p
     ((noMomentMatch_iff_noUniversalProjectionMatch p nativeDensitySet).mpr hnone)
 
-/-- Soundness of one already chosen functional on every algebraic comparator. -/
+/-- Soundness of one already chosen functional on every algebraic model. -/
 theorem wordFunctional_nonnegative_on_algebraic_models {n : ℕ}
     (c : FiniteRealWordFunctional n)
     (hc : ∀ m, AdmissibleProjectionMoments n m →
@@ -63,7 +64,7 @@ theorem wordFunctional_nonnegative_on_algebraic_models {n : ℕ}
   rw [heq] at h
   exact h
 
-/-- The common finite coefficients precede the comparator carrier and model. -/
+/-- The common finite coefficients are chosen before the algebra and the model. -/
 theorem UniformMomentSeparator.algebraic {n : ℕ} {p : Fin n → Albert}
     {states : Set Albert} (h : UniformMomentSeparator p states) :
     ∃ L : ℕ, ∃ c : FiniteRealWordFunctional n, ∃ γ : ℝ,

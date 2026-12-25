@@ -4,8 +4,8 @@ module
 public import FixedDimensionCompactness
 public import FiniteMenuExtension
 
-/-! The finite positive error gap for models defined only on the witness menu.
-The returned finite pairs intrinsically belong to that menu; unused global
+/-! The positive margin for models defined only on the finite set of preparations
+and tests it uses. The returned finite pairs intrinsically belong to that set; unused global
 coordinates and any arbitrary extension have disappeared from the conclusion.
 -/
 @[expose] public section

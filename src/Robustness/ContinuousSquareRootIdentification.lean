@@ -3,8 +3,8 @@ module
 
 public import Robustness.ContinuousSpectralRounding
 
-/-! Identifying supplied nonnegative-spectrum roots with the REAL continuous
-functional calculus. The CFC instance is an explicit conditional input. -/
+/-! Identifying supplied nonnegative-spectrum roots with the real continuous functional calculus
+(CFC). The CFC instance is an explicit conditional input. -/
 @[expose] public section
 noncomputable section
 set_option autoImplicit false

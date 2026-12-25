@@ -74,7 +74,7 @@ private theorem robustResidualVector_eq_paths (P : Letter → H →L[ℝ] H)
   simp only [robustResidualVector, outcomePurityElement, apply_product,
     sub_apply, smul_apply]
 
-/-- In a real vector model the residual is exactly the printed three-word
+/-- In a real vector model the residual is exactly the three-word
 quadratic expression; no nonzero preparation probability is required. -/
 theorem robustResidualVector_square (P : Letter → H →L[ℝ] H)
     (hp : ∀ i, IsStarProjection (P i)) (ζ : H) (d : Defect) :
@@ -82,8 +82,8 @@ theorem robustResidualVector_square (P : Letter → H →L[ℝ] H)
     ‖robustResidualVector P ζ d‖^2 = g d.long - 2*d.c*g d.mid + (d.c : ℝ)^2*g d.short :=
   purityResidualVector_threeHistories P hp ζ (d.q,true) d.v d.t d.c
 
-/-- The Appendix A.2 decomposition as a real inner-product identity for
-the actual word amplitudes and purity residuals. -/
+/-- The decomposition of Appendix A.2 of the companion paper of version 2 as a real inner-product
+identity for the actual word amplitudes and purity residuals. -/
 theorem gram_norm_realVector_eq_table_add_residuals
     (P : Letter → H →L[ℝ] H) (hp : ∀ i, IsStarProjection (P i))
     (ζ : H) (hfix : P 0 ζ = ζ) (vecs : List (ℚ × List Letter)) (pairs : List (ℚ × Entry))

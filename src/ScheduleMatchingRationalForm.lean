@@ -7,7 +7,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 
-/-! The sign-graded rational Albert form in Appendix C.5 and the exact rational
+/-! The sign-graded rational Albert form in Appendix C.5 of version 2 and the exact rational
 probabilities of M for arbitrary signed histories. -/
 
 @[expose] public section

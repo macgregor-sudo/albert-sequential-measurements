@@ -6,9 +6,11 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.Tactic.FieldSimp
 
 /-!
-# Lemma B, part 4: sources and ghost data of `Ξ_x`, the Gram matrix and its determinant
+# Lemma B, part 4: sources and `g`-, `χ`-coordinates of `Ξ_x`, the Gram matrix and its determinant
 
-Paper: proof of lem:cer:negative, "The three vectors", "The Gram matrix", "The determinant".
+Paper: version 2, proof of lem:cer:negative, "The three vectors", "The Gram matrix", "The
+determinant". The `Ξ_x` here is `2α_x` times a vector with the Gram entries of the `Ξ_x` in
+lem:cer:negative of version 4.
 Proved: `𝒬(Ξ_x, Ξ_x) = 4 D̂ α_x (α_x + μ_x)`, `𝒬(Ξ_x, Ξ_y) = -4 D̂ μ m_z`, the determinant of
 the Gram matrix of the `Ξ_x` in denominator-free form `-256 D̂³ μ³ m`, and of the `Ξ_x/(2α_x)`
 in the paper's form `-4 D̂³ ∏ m_x / ∏ μ_x` (`= -4 D̂³ / ∏ (1 - o_Ax)` when `m_x = 1/o_Ax`).
@@ -21,7 +23,7 @@ namespace LemmaB
 
 variable {K : Type*} [Field K] (p : Params K)
 
-/-! ### Pairings with the sources (eq:cer:ghost) -/
+/-! ### Pairings with the sources (eq:cer:ghost of version 2) -/
 
 theorem W_srcg (β : C8 K) (a : K) : W p β (a • gee) = p.Dhat * (a * β 7) := by
   rw [W_smul_right, W_gee]; ring
@@ -74,9 +76,9 @@ theorem src_XiD : src p (XiD p) =
 
 end withTR
 
-/-! ### Ghost data `([·]_g, [·]_{χ_{a(w)}})` of the three vectors (no trace relation needed)
+/-! ### The coordinates `([·]_g, [·]_{χ_{a(w)}})` of the three vectors (no trace relation needed)
 
-Frames `B, C, D` pair with `χ_2, χ_3, χ_1` (coordinates 5, 6, 4). -/
+Components `B, C, D` pair with `χ_2, χ_3, χ_1` (coordinates 5, 6, 4). -/
 
 set_option maxHeartbeats 2000000 in
 theorem ghost_XiB :
@@ -107,7 +109,8 @@ theorem ghost_XiD :
 
 /-! ### The Gram matrix -/
 
-/-- The value of the Gram matrix claimed in lem:cer:negative, `0 = B, 1 = C, 2 = D`. -/
+/-- The Gram matrix of the `Ξ_x` here, `0 = B, 1 = C, 2 = D`: the entries of lem:cer:negative
+multiplied by `4 α_x α_y`. -/
 def gramXi : Matrix (Fin 3) (Fin 3) K :=
   !![4 * p.Dhat * p.αB * (p.αB + p.μB), -4 * p.Dhat * p.μ * p.mD, -4 * p.Dhat * p.μ * p.mC;
      -4 * p.Dhat * p.μ * p.mD, 4 * p.Dhat * p.αC * (p.αC + p.μC), -4 * p.Dhat * p.μ * p.mB;
@@ -144,7 +147,7 @@ theorem det_gramMatrix (hτ : p.tau = 0) :
 /-- The `α_x`, indexed `0 = B, 1 = C, 2 = D`. -/
 def αv : Fin 3 → K := ![p.αB, p.αC, p.αD]
 
-/-- The paper's normalised determinant: for `E_x = Ξ_x/(2α_x)`,
+/-- The determinant of lem:cer:negative: for `E_x = Ξ_x/(2α_x)`,
 `det Gram(E) = -4 D̂³ ∏_x m_x / ∏_x μ_x` (which is `-4 D̂³/∏(1 - o_Ax)` for `m_x = 1/o_Ax`). -/
 theorem det_gram_normalised (hτ : p.tau = 0) (h2 : (2 : K) ≠ 0) (hB : p.μB ≠ 0) (hC : p.μC ≠ 0)
     (hD : p.μD ≠ 0) :

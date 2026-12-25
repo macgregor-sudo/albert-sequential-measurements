@@ -43,7 +43,7 @@ theorem complexDirectionEnergy_unitary {ι : Type*} [Fintype ι] [DecidableEq ι
     complexDirectionEnergy] at hre ⊢
   exact hre
 
-/-- Euclidean direction with the usual trace-independent zero convention. -/
+/-- The vector divided by its Euclidean norm, with value 0 at 0. -/
 def normalizedComplexDirection {ι : Type*} [Fintype ι] (v : ι → ℂ) : ι → ℂ :=
   (((√(complexDirectionEnergy v))⁻¹ : ℝ) : ℂ) • v
 
@@ -315,8 +315,9 @@ theorem inducedComplexStateLaw_eq_partialTrace_gaussianDirection (k : ℕ) :
   rw [← hm.map_eq, Measure.map_map measurable_normalizedComplexDirection hm.measurable,
     Measure.map_map hp (measurable_normalizedComplexDirection.comp hm.measurable), he]
 
-/-- The companion's induced state law is the partial trace of a
-Haar-uniform pure state on the tensor product, in the canonical product basis. -/
+/-- The induced state law of the companion paper (the law of the normalized Gram matrix of a
+`3 × k` complex Gaussian matrix) is the partial trace of a Haar-uniform
+pure state on the tensor product, in the canonical product basis. -/
 theorem inducedComplexStateLaw_eq_partialTrace_Haar (k : ℕ) (hk : 0 < k) :
     inducedComplexStateLaw k =
       ((complexUnitaryHaarProbability (Fin 3 × Fin k)).map

@@ -184,7 +184,7 @@ theorem map_nativeAutomorphism_albertChartAtomMeasure (g : NativeAlbertAutomorph
   rw [h, Measure.map_map hg measurable_normalizeAlbert, hc,
     ← Measure.map_map measurable_normalizeAlbert hg, map_nativeAutomorphism_albertChartRayMeasure]
 
-/-- For every native complex window, the projected octonionic ray law
+/-- For every native complex subalgebra (`ComplexWindow`), the projected octonionic ray law
 has the determinant transform on genuine local convergence intervals for
 all Hermitian test matrices. -/
 theorem exists_local_projected_albertChartRayMeasure_transform (W : ComplexWindow) (H : Hermitian3) :

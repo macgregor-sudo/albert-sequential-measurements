@@ -5,8 +5,8 @@ public import NativeTracePartitions
 public import NativeScalarAccess
 public import CornerNumericalData
 
-/-! Literal fixed-S menus and scalar conditions. Four bases have two
-scalar shapes. Normalizers are fixed positive real square roots, never masses. -/
+/-! The literal quadruple `fixedS` at each base, and its scalar conditions. Four bases have two
+scalar shapes. Normalizers are fixed positive real square roots, never probabilities. -/
 @[expose] public section
 set_option autoImplicit false
 noncomputable section

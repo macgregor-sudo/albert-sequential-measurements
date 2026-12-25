@@ -14,8 +14,9 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
 local notation "τ" => P.canonicalTraceOfFormallyReal hfr
 
-/-- The product within one off-diagonal Peirce space is the canonical trace
-coefficient on its two primitive diagonal idempotents. -/
+/-- The product within one off-diagonal Peirce space is a multiple of the sum of its two
+primitive idempotents. The coefficient is half the trace of the product, for the trace with
+value one on primitive idempotents. -/
 theorem frameOffDiagonal_product_eq_trace_diag {n : ℕ} (c : Fin n → E)
     {i j : Fin n} (hci : P.IsPrimitive (c i)) (hcj : P.IsPrimitive (c j))
     (hor : P.product (c i) (c j) = 0) {x y : E}

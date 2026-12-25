@@ -6,8 +6,8 @@ public import Robustness.BoundedOperatorOrderUnit
 public import Robustness.OrderUnitStates
 public import Mathlib.Analysis.CStarAlgebra.Basic
 
-/-! Norm control on the existing actual real/complex Hilbert SA state carrier.
-The state is an arbitrary positive normalized REAL-linear functional; there is
+/-! Norm control for states on the actual space of self-adjoint operators of a real or complex
+Hilbert space. The state is an arbitrary positive normalized real-linear functional; there is
 no continuity, normality, density representation or state extension hypothesis.
 -/
 @[expose] public section
@@ -39,7 +39,7 @@ theorem hilbert_positive_state_abs_le_norm
       (operatorValue 𝕜 H T.val).IsPositive → 0 ≤ psi T)
     (T : selfAdjoint (HilbertOperatorAlgebra 𝕜 H)) : |psi T| ≤ ‖T.val‖ := by
   -- Use the inherited actual operator norm explicitly. No extra normed-module
-  -- instance is imposed on the already fixed self-adjoint state carrier.
+  -- instance is imposed on the already fixed space of self-adjoint operators.
   have hp := hpositive (‖T.val‖ • 1 + T) (hilbertOperator_order_unit_positive T).1
   have hm := hpositive (‖T.val‖ • 1 - T) (hilbertOperator_order_unit_positive T).2
   simp only [map_add, map_sub, map_smul, hnormalized, smul_eq_mul, mul_one] at hp hm

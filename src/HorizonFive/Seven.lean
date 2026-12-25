@@ -7,7 +7,9 @@ public import HorizonFive.RecogBase
 
 /-! # lem:cer:h5:seven from lem:cer:h5:lift
 
-Step 3 of the paper's proof (descent on the largest four-letter multidegree), with Step 1
+In this file "the paper", and the labels beginning lem:cer:h5, refer to the companion paper of
+version 2.  Step 3 of the paper's proof (descent on the largest multidegree in which all four
+variables occur), with Step 1
 (`passive_transfer`), Step 2 (`three_letter_transfer`, Cohn-free) and lem:cer:h5:lift
 (`RecognitionThroughFivePos`, i.e. `RecognitionThroughFive` for `1 ≤ n`, an explicit
 hypothesis here, proved in `Recognition.lean`).
@@ -127,7 +129,7 @@ theorem lift_of_hyp (hL : RecognitionThroughFivePos) (n : ℕ) (hn1 : 1 ≤ n) (
 section Descent
 variable (p : Test → Albert)
 
-/-- All letters occur. -/
+/-- All four variables occur. -/
 def isFour (μ : MD) : Prop := ∀ i, 0 < μ i
 
 instance (μ : MD) : Decidable (isFour μ) := by unfold isFour; infer_instance
@@ -137,7 +139,7 @@ theorem mdSize_ge_four {μ : MD} (h : isFour μ) : 4 ≤ mdSize μ := by
   simp only [mdSize, Fin.sum_univ_four]
   omega
 
-/-- Four-letter components above `N` have vanishing values. -/
+/-- Components of total degree above `N` in which all four variables occur have vanishing values. -/
 def GoodAbove (N : ℕ) (F : JPoly Test) : Prop :=
   ∀ μ, isFour μ → N < mdSize μ →
     specialEval (compAll F μ) = 0 ∧ albertEval p (compAll F μ) = 0
@@ -149,7 +151,7 @@ def ClaimAt (N : ℕ) : Prop :=
 theorem specialEval_eq_eval (F : JPoly Test) :
     specialEval F = (specialTarget (UniversalProjectionAlgebra 4)).eval specialSymmetry F := rfl
 
-/-- A letter missing from `μ` (if any). -/
+/-- A variable missing from `μ` (if any). -/
 def zeroLetter (μ : MD) : Test :=
   if h : ∃ i, μ i = 0 then Classical.choose h else 0
 
@@ -395,7 +397,8 @@ theorem transferThroughSeven_of_lift (hL : RecognitionThroughFivePos) : Transfer
   rw [hval] at this
   exact this
 
-/-- **Horizon five from lem:cer:h5:refl(a) and lem:cer:h5:lift.** -/
+/-- **`HorizonFiveClause` (the statement for words of length at most five) from lem:cer:h5:refl(a)
+and lem:cer:h5:lift.** -/
 theorem horizonFive_of_refl_a_and_lift (hA : ReflectionClassConsistency)
     (hL : RecognitionThroughFivePos) : HorizonFiveClause :=
   horizonFive_of_refl_a_and_seven hA (transferThroughSeven_of_lift hL)

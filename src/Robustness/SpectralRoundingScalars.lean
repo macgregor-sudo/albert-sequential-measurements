@@ -5,7 +5,7 @@ public import Interfaces.MeasuresAndRobustness
 public import Mathlib.Tactic.Linarith
 
 /-! Exact scalar spectral-gap and root estimates for the canonical rounding
-error. These are not an operator spectral/CFC theorem or an R/C/H binding.
+error. These are statements about real numbers, not about operators.
 -/
 @[expose] public section
 noncomputable section

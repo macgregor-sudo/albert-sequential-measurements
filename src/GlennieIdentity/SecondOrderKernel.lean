@@ -8,6 +8,8 @@ import LengthSeven.NegativeVectors.PaperChecks
 
 /-! # Second-order neighbourhood, part (b) (`prop:so:kernel`(b)), Jacobson-free
 
+The label `prop:so:kernel` is of the companion paper.
+
 `W = H₃(ℂ_i)` (`standardComplexWindow`), `J₃ = J[t]/(t³)` modelled as triples
 `(x₀, x₁, x₂)` (coefficients of `1, t, t²`) with the graded Jordan product
 `(x∘y)_k = Σ_{i+j=k} x_i∘y_j` (`j3Ops`); `E₂ = W ⊕ tJ ⊕ t²J` (`E2`, a Jordan subalgebra);

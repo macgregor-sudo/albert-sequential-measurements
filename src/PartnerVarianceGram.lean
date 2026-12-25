@@ -12,7 +12,7 @@ namespace AlbertSequential.LengthSeven
 open scoped BigOperators
 open PartnerVariance (signedCCRow signedCCRow_split quadraticCCRow quadraticCC quadraticCC_eq)
 
-/-- The sign of each ordering in the printed column convention. -/
+/-- The sign of each ordering in the column convention of version 2 of the paper. -/
 def printedSign : Fin 6 → ℝ := ![1, -1, -1, 1, 1, -1]
 
 private def relativeOrder (s : Fin 6) : Fin 6 → Fin 6 :=
@@ -163,7 +163,7 @@ private theorem printedPhiAffine_sum (τ : TraceData) :
   simp only [printedPhiAffine, printedSignedGram, printedCCAffine, phiAffineRow,
     Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_sub_distrib]
 
-/-- Change the three middle-letter coordinates with the overlaps and triangles fixed. -/
+/-- Change the three middle-letter coordinates with the overlaps and shape invariants fixed. -/
 def TraceData.withOmegas (τ : TraceData) (ω : Letter → ℝ) : TraceData := { τ with om := ω }
 
 private def rowWithOmegas (d : Fin 13 → ℝ) (ξ : Fin 3 → ℝ) : Fin 13 → ℝ :=

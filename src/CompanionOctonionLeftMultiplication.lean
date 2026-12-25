@@ -6,7 +6,8 @@ public import OctonionGeometry
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
-/-! The real left-multiplication matrices in companion Proposition 2.7. -/
+/-! The real left-multiplication matrices in Proposition 2.7 of the companion paper of
+version 2. -/
 @[expose] public section
 noncomputable section
 open scoped BigOperators Matrix

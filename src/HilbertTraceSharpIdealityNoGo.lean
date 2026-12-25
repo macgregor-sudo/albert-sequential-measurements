@@ -6,7 +6,7 @@ public import Robustness.ComplexTraceProjectiveWords
 public import Robustness.ComplexSharpDisturbance
 public import Robustness.QuaternionicSharpDisturbance
 
-/-! A sharp trace-class simulator of a generating Albert menu must disturb
+/-! A sharp trace-class realization of a generating family of Albert tests must disturb
 some state in a certainty face. The result holds over all three fields. -/
 
 set_option autoImplicit false
@@ -56,7 +56,7 @@ private theorem realInstrument_idealTest_of_sharp_fixed_faces
     simpa only [hmass Y, hL Y] using hcert
 
 /-- Whole-face ideality fails for a sharp trace-class realization of the
-generating Albert menu over real Hilbert space. -/
+generating family of Albert tests over real Hilbert space. -/
 theorem real_sharp_simulator_ideality_failure {I : Type*}
     (p : I → Albert) (hp : ∀ i, IsAtom (p i)) (hgen : GeneratesAlbert p) (ρ : Albert)
     (M : I → RealInstrument b) (P : I → Op) (hP : ∀ i, IsStarProjection (P i))
@@ -128,7 +128,7 @@ private theorem complexInstrument_idealTest_of_sharp_fixed_faces
     simpa only [hmass Y, hL Y] using hcert
 
 /-- Whole-face ideality fails for a sharp trace-class realization of the
-generating Albert menu over complex Hilbert space. -/
+generating family of Albert tests over complex Hilbert space. -/
 theorem complex_sharp_simulator_ideality_failure {I : Type*}
     (p : I → Albert) (hp : ∀ i, IsAtom (p i)) (hgen : GeneratesAlbert p) (ρ : Albert)
     (M : I → ComplexInstrument b) (P : I → Op) (hP : ∀ i, IsStarProjection (P i))
@@ -200,7 +200,7 @@ private theorem quaternionicInstrument_idealTest_of_sharp_fixed_faces
     simpa only [hmass Y, hL Y] using hcert
 
 /-- Whole-face ideality fails for a sharp trace-class realization of the
-generating Albert menu over quaternionic Hilbert space. -/
+generating family of Albert tests over quaternionic Hilbert space. -/
 theorem quaternionic_sharp_simulator_ideality_failure {I : Type*}
     (p : I → Albert) (hp : ∀ i, IsAtom (p i)) (hgen : GeneratesAlbert p) (ρ : Albert)
     (M : I → QuaternionicInstrument b S) (P : I → Op) (hP : ∀ i, IsStarProjection (P i))

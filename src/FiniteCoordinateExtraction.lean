@@ -4,7 +4,7 @@ module
 public import CompactConstraints
 
 /-! Compactness extracts one common finite coordinate set for all pairs.
-This is not a pointwise choice of a separating coordinate or a native no-go. -/
+This is not a pointwise choice of a separating coordinate or an exclusion theorem. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

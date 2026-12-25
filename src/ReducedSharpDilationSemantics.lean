@@ -5,7 +5,7 @@ public import ReducedSharpDilationChannels
 public import NormalizedKrausOutput
 public import RealKrausBridge
 
-/-! The exact operational conclusions of companion Proposition 6.4 at a
+/-! The exact operational conclusions of Proposition 6.4 of the companion paper of version 2 at a
 supplied dimension. No positivity premise enters the all-input identities. -/
 
 @[expose] public section

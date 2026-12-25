@@ -32,7 +32,8 @@ theorem map_cubicMatrixDiscriminant {R S : Type*} [CommRing R] [CommRing S]
     RingHom.map_det, ht, RingHom.mapMatrix_apply]
   rw [Matrix.map_mul]
 
-/-- Each nonzero scalar matrix rescaling preserves the simple spectrum stratum. -/
+/-- The discriminant is homogeneous of degree six, so nonzero rescaling preserves simple
+spectrum. -/
 theorem cubicMatrixDiscriminant_smul (r : ℂ) (M : ComplexMatrix3) :
     cubicMatrixDiscriminant (1 / 2 : ℂ) (r • M) = r ^ 6 * cubicMatrixDiscriminant (1 / 2 : ℂ) M := by
   simp only [cubicMatrixDiscriminant, Matrix.trace_smul, Matrix.smul_mul, Matrix.mul_smul,

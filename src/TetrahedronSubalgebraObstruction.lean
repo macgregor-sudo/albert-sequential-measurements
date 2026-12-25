@@ -4,7 +4,7 @@ public import ThreeAtomAndFourPoint
 public import AlbertExceptionality
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
-/-! The nonunital subalgebra and homomorphism of core Corollary F.4. -/
+/-! The nonunital subalgebra and homomorphism of Corollary F.4 of version 2. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

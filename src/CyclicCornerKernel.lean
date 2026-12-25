@@ -27,7 +27,7 @@ abbrev CyclicBoundedOperator := CyclicHilbert M →L[ℝ] CyclicHilbert M
 def InCyclicOperatorAlgebra (T : CyclicBoundedOperator M) : Prop :=
   T ∈ Set.range (cyclicHilbertRepresentation M)
 
-/-- The supported corner of the actual bounded algebra at affirmative A. -/
+/-- The supported corner of the actual bounded algebra at yes on test A. -/
 def InCyclicAnchorCorner (T : CyclicBoundedOperator M) : Prop :=
   InCyclicOperatorAlgebra M T ∧ CornerSupported (cyclicHilbertProjection M 0) T
 

@@ -3,8 +3,9 @@ module
 
 public import CornerMixedVectors
 
-/-! Actual symmetric Clifford-pair syntax. Only Cij, never Tij, is symmetric.
-Diagonal entries retain twice the actual square-defect vector expression. -/
+/-! Actual symmetric Clifford-pair syntax. Only the pair defect `cliffordPairDefect N s i j` is
+symmetric in `i` and `j`; the separate mixed products are not assumed to be. Diagonal entries retain
+twice the actual square-defect vector expression. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Choose
 
 /-! Primitive frame refinement of the exact distinct spectral decomposition.
 The original coefficients are retained on descendants; repeated values are
-allowed here as in the printed primitive-frame statement. -/
+allowed here as in the statement over a Jordan frame in Section 2.1 of the paper. -/
 
 @[expose] public section
 noncomputable section

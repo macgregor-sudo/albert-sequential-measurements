@@ -52,7 +52,8 @@ private theorem jet2_linearEquiv (g : Albert ≃ₗ[ℝ] Albert) {f : ℝ → Al
   simp only [jet2, hd (hf.differentiableAt (by norm_num)), hd2, map_smul]
 
 /-- The two lower jets vanish and the quadratic coefficient is perpendicular to the
-base complex window. The word effect and probability remainder are little-o of t². -/
+base complex subalgebra. The word effect minus t²Q, and the corresponding probability
+remainder, are o(t²). -/
 theorem cor_so_residual_littleO {n : ℕ} (W : ComplexWindow)
     (c : Word (Fin n) →₀ ℝ) (hc : IsProjectiveEquality c)
     (p : Fin n → ℝ → Albert) (hp_diff : ∀ k, ContDiff ℝ 2 (p k))

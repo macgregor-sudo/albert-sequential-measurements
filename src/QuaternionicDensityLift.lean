@@ -165,7 +165,8 @@ private theorem twoColumnDyad_lifts_traceOne (Z : Matrix (Fin 3) (Fin 2) ℂ)
   rw [normalizeAlbert, htq, inv_one, one_smul] at hm
   exact ⟨hu, ha, hm⟩
 
-/-- The two unit-column components yield the exact native quaternionic pure-state lift. -/
+/-- The two unit-column components yield the exact native quaternionic pure-state lift: an atom of
+the standard quaternionic subalgebra whose projection to the complex one is the given matrix. -/
 theorem complexDensity_rank_le_two_quaternionicLift (M : ComplexMatrix3) (hM : M.PosSemidef)
     (ht : M.trace = 1) (hr : M.rank ≤ 2) :
     ∃ Z : Matrix (Fin 3) (Fin 2) ℂ, Z * Zᴴ = M ∧

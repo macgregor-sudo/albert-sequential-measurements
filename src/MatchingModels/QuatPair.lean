@@ -17,7 +17,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Quaternionic Pairs on a Line of Double-Pair Traces (`prop:cer:quatpair`)
 
-Formalizes `prop:cer:quatpair` (a), (b), (c):
+Formalizes `prop:cer:quatpair`. In version 4 of the paper this is Proposition C.1, which has no
+clauses and states the existence of two quadruples as in (c). The clauses (a), (b), (c), here and
+below, are those of Proposition C.2 of version 2:
 - (a) For four atoms `p : Fin 4 → Albert` with `0 < fourPointInvariant p`, `tVec p ∈ planePi o R`,
   and `M_mat o R (tVec p)` is positive definite (`M.PosDef`, `M.PosSemidef`, `0 < M.det`,
   positive leading principal minors, and `0 < Dtet o R (tVec p)`).
@@ -451,7 +453,7 @@ theorem octonion_holonomy_gram_data
     · simpa only [Matrix.of_apply] using h22
 
 /-- Explicit Gram realization of `M_mat` at `tVec p` via the three imaginary octonion
-edge-amplitudes (`prop:cer:quatpair` (a), `M = T G' T`). -/
+edge amplitudes (`prop:cer:quatpair` (a), `M = T G' T`). -/
 theorem M_mat_posSemidef_of_atoms (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i))
     (hA : 0 < fourPointInvariant p) :
     (M_mat (fpOverlap p) (fpTriangle p) (tVec p)).PosSemidef := by

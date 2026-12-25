@@ -3,8 +3,8 @@ module
 public import SharpJordanEffects
 
 /-! The full ideal-test equivalence for finite Jordan algebras with their
-actual supplied positive associative form. Positivity is sufficient; CP,
-classification and canonical primitive trace normalization are not assumed.
+actual supplied positive associative form. Positivity is sufficient; complete
+positivity, classification and a trace with value one on primitive idempotents are not assumed.
 Arbitrary-dimensional R/C/H trace-class instruments are a separate theorem. -/
 @[expose] public section
 set_option autoImplicit false

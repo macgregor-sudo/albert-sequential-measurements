@@ -16,7 +16,7 @@ namespace AlbertSequential.OctonionicWalkComparison
 
 abbrev Frames := Fin 4 → Octonion
 
-/-- The parameters are the normalised affine coordinates in the chart
+/-- The parameters are the normalized affine coordinates in the chart
 with columns (1,b,0), (1,c,t), (1,x,y). -/
 structure Chart where
   b : ℝ
@@ -215,7 +215,7 @@ def walkSpace (d : Chart) : LengthSeven.AlgebraicWalkSpace Frames where
     change octDot (octonionScalar 1) (octonionScalar 1) = 1
     rw [octDot_scalar_left, octonionReal_scalar, one_mul]
 
-/-- Squared lengths of the unnormalised edge products, including the anchor edges. -/
+/-- Squared lengths of the unnormalized edge products, including the edges at `A`. -/
 def edgeWeight (d : Chart) : Fin 4 → Fin 4 → ℝ :=
   let n := fun i => octNormSq (d.edges i)
   ![![1, 1, 1, 1], ![1, d.mass 1 ^ 2, n 0, n 2],
@@ -237,7 +237,7 @@ theorem projection_single (d : Chart) (i j : Fin 4) (x : Octonion) :
 def overlap (d : Chart) (i j : Fin 4) : ℝ :=
   (d.mass i)⁻¹ * (d.mass j)⁻¹ * d.edgeWeight i j
 
-/-- The two-test corner identity holds on the full four-room space. -/
+/-- The two-test corner identity holds on the full space of four copies of the octonions. -/
 theorem projection_roundTrip (d : Chart) (h : octNormSq d.ghost ≠ 0)
     (i j : Fin 4) (F : Frames) :
     d.projection i (d.projection j (d.projection i F)) = d.overlap i j • d.projection i F := by
@@ -772,7 +772,7 @@ private theorem omega_of_order (d : Chart) (x y z : Fin 4) (h : LengthSeven.IsOr
   fin_cases x <;> fin_cases y <;> fin_cases z <;> try contradiction
   all_goals first | rfl | exact turn_symm d _ _ _
 
-/-- The printed octonionic comparison model satisfies all the short-history relations. -/
+/-- The comparison form of the paper satisfies all the short-history relations. -/
 theorem octComparison_hypotheses (d : Chart) (h : octNormSq d.ghost ≠ 0) :
     LengthSeven.AlgebraicWalkHypotheses d.walkSpace d.traces where
   singleton x _ := trace_singleton d x

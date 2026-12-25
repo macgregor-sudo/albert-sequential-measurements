@@ -10,8 +10,11 @@ public import Mathlib.Data.Matrix.Basic
 # Compact Albert algebra: a nonunital associative-target obstruction
 
 DEFINITIONS ONLY: no theorem and no axiom is imported.
-Source: core `thm:tet:albert` (appendix `sec:tet`). This is one endpoint, not
-the whole paper.
+Source: `thm:tet:albert` of the paper (appendix `sec:tet` of version 2). This is one
+result, not the whole paper.
+
+In the Lean comments, *native* means stated for the coordinate model `Albert` of the
+Albert algebra defined in this file.
 
 The concrete definitions below follow the Cayley–Dickson and Hermitian-matrix
 construction.

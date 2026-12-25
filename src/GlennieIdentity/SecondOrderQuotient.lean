@@ -8,6 +8,8 @@ public import Mathlib.Data.Matrix.Basic
 
 /-! # Second-order neighbourhood, part (c) (`prop:so:kernel`(c)) and the corollary's core
 
+Both labels cited here, `prop:so:kernel` and `cor:so:residual`, are of the companion paper.
+
 `D₂/I = ℂ_i ⊕ t𝕆 ⊕ t²ℂ_i` (`I = t²ℂ_i^⊥`), modelled as `Dq` with the product
 `(c₀, o₁, c₂)(d₀, p₁, d₂) = (c₀d₀, c₀p₁ + o₁d₀, c₀d₂ + c₂d₀ + π_ℂ(o₁p₁))` (complex numbers act
 on octonions through `ℂ ≅ ℂ_i ⊂ 𝕆`).  `Dq` is an associative unital real algebra
@@ -19,8 +21,8 @@ matrices) is a unital Jordan homomorphism on `E₂` (`redq_jordan`, `redq_unit`)
 Corollary core (`cor:so:residual`, formal-jet version): every Jordan-polynomial term that
 vanishes at all idempotent tuples of every special unital real algebra takes values in `K` at
 every tuple of idempotents of `E₂` (`term_value_mem_K`).  The analytic `C³` statement and the
-passage `E(c) = 0 ⇒ (vanishing in special algebras)` (paper: factorisation through `σ`) are
-not formalised here. -/
+passage `E(c) = 0 ⇒ (vanishing in special algebras)` (paper: factorization through `σ`) are
+not formalized here. -/
 
 @[expose] public section
 

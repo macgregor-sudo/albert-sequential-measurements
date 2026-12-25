@@ -6,7 +6,7 @@ public import FiveTest.ReflectedBudgetArithmetic
 public import NativeAlbertTableMixtures
 public import WordRelabelling
 
-/-! Literal signed reflection transfer with the leading anchor kept in every word. -/
+/-! Literal signed reflection transfer with the leading yes on `A` kept in every word. -/
 
 @[expose] public section
 set_option autoImplicit false

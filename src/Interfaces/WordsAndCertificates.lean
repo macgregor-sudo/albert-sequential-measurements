@@ -6,8 +6,9 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.List.GetD
 
-/-! Words, word probabilities, the algebraic comparator class and certificate
-statement types. No witness/Gram/soundness theorem is proved in this file.
+/-! Words, word probabilities, the class of algebraic models and certificate
+statement types. No theorem on separating functionals, Gram matrices or soundness is proved in this
+file.
 `Word` has chronological order. Native multiplication is always explicit. -/
 @[expose] public section
 noncomputable section
@@ -47,7 +48,7 @@ def wordOperator {ι A : Type*} [Ring A] [StarRing A]
     (P : ι → A) (w : Word ι) : A :=
   star (wordAmplitude P w) * wordAmplitude P w
 
-/-- Alternative algebraic comparator, deliberately not named a Hilbert model.
+/-- The algebraic models of the paper, deliberately not named Hilbert models.
 Hilbert R/C/H models map into it (`HilbertProjectiveData.toAlgebraic`,
 `QuaternionicProjectiveData.toAlgebraic`). No faithfulness,
 normality, traciality, finite dimension or rank condition is imposed. -/
@@ -69,9 +70,12 @@ def AlgebraicProjectiveData.Matches {ι A : Type*} [Ring A] [StarRing A]
     [Module ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A] (M : AlgebraicProjectiveData ι A) (p : ι → Albert) (ρ : Albert) : Prop :=
   ∀ w, M.probability w = nativeWordProbability p ρ w
 
-/-- Exact M1--M3 data for lem:cer:recon. The finite index list must equal ALL
-reduced words through L. It cannot be replaced by an arbitrary sparse subset.
-The reconstructed projection model and dimension=rank are not part of this structure. -/
+/-- The data of lem:cer:recon in version 2 of the paper (M1 to M3 there): a positive semidefinite
+Gram matrix with the word probabilities on its diagonal, whose columns for the two outcomes of a
+last test add up to that of the shorter word, and which is zero between words ending in opposite
+outcomes of one test. The finite index list must equal ALL reduced words of length at most L. It
+cannot be replaced by an arbitrary sparse subset. The reconstructed representation and
+dimension=rank are not part of this structure. -/
 structure FiniteGramWitness (n L : ℕ) (f : Word (Fin n) → ℝ) where
   words : Finset (Word (Fin n))
   complete : ∀ w, w ∈ words ↔ w.length ≤ L ∧ IsReducedWord w
@@ -90,8 +94,9 @@ structure FiniteGramWitness (n L : ℕ) (f : Word (Fin n) → ℝ) where
     u.val.getLast? = some (i, true) → v.val.getLast? = some (i, false) →
     gram u v = 0
 
-/-- Sparse-list statement for the eleven-step theorem of the paper (inhabited by
-`Ends.Eleven.elevenWordList`). A length bound alone does not give this list or its native purity ledger. -/
+/-- The sparse list of words for the theorem of version 2 on words of length eleven (given by
+`Ends.Eleven.elevenWordList`). A length bound alone does not give this list or its list of native
+purity relations. -/
 structure ElevenWordList where
   baseWords : Finset (Word (Fin 4))
   cardinality : baseWords.card = 2041
@@ -103,7 +108,7 @@ structure ElevenWordList where
       (![1, 3, 15, 36, 32, 94, 240, 180, 432, 576, 432] : Fin 11 → ℕ) k
 
 /-- A finite rational word functional. Its support and native evaluation are
-concrete; this is NOT a free-group-algebra SOS checker. -/
+concrete; this does NOT check sums of squares in a free group algebra. -/
 structure RationalWordFunctional (ι : Type*) where
   terms : List (ℚ × Word ι)
 
@@ -111,9 +116,9 @@ def RationalWordFunctional.evaluate {ι : Type*} (c : RationalWordFunctional ι)
     (f : Word ι → ℝ) : ℝ :=
   (c.terms.map (fun t => (t.1 : ℝ) * f t.2)).sum
 
-/-- Typed consumer for an explicitly supplied noncommutative certificate
-identity at ONE algebraic comparator. The universal rational word identity,
-its parser and its semantic binder are not formalized here. -/
+/-- An explicitly supplied noncommutative certificate identity, a combination of words equal to a
+positive combination of squares, for ONE family of operators in a star algebra. The universal
+rational word identity, its parser and the link between the two are not formalized here. -/
 structure EvaluatedSquareIdentity {ι A : Type*} [Ring A] [StarRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
     (P : ι → A) (c : RationalWordFunctional ι) where
@@ -122,7 +127,7 @@ structure EvaluatedSquareIdentity {ι A : Type*} [Ring A] [StarRing A] [Module �
   identity : (c.terms.map (fun t => (t.1 : ℝ) • wordOperator P t.2)).sum =
     (squares.map (fun t => (t.1 : ℝ) • (star t.2 * t.2))).sum
 
-/-- Tiny chronology consumers: these prove only definitional recursion. -/
+/-- Tiny examples on the order of outcomes: these prove only definitional recursion. -/
 example {ι : Type*} (p : ι → Albert) (ρ : Albert) :
     nativeBranchState p ρ [] = ρ := by
   simp only [nativeBranchState, List.foldl_nil]

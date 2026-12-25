@@ -4,7 +4,9 @@ public import JordanTableFoil
 public import JordanExceptionalWeightLimit
 public import HurwitzRankThreeClassification
 
-/-! The unconditional convex-hull foil and exceptional-weight limit of 4.15–4.16. -/
+/-! The finite Jordan tables are the convex hull of the complex tables and the Albert tables, and
+no linear functional has a uniform margin over the states of positive exceptional weight
+(Remark 4.15 and Corollary 4.16 of version 2). Both are unconditional. -/
 @[expose] public section
 noncomputable section
 open scoped InnerProductSpace
@@ -29,7 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
     (hinner : ∀ x y z, inner ℝ (P.product x y) z = inner ℝ x (P.product y z))
     {k : ℕ} (I : Fin k → (P.generatedMenuProduct p).AlbertIdeal)
 
-/-- The family enumerates the distinct exceptional summands defining the printed sum. -/
+/-- The family enumerates the distinct exceptional summands defining the sum in version 2. -/
 theorem exceptionalWeight_no_uniform_margin
     (hp : ∀ i, P.product (p i) (p i) = p i)
     (horth : ∀ a b, a ≠ b → (I a).carrier ≤ (I b).carrierᗮ)

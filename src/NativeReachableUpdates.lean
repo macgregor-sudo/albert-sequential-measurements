@@ -4,7 +4,7 @@ module
 public import NativeReachableCone
 
 /-! Every outcome map preserves the closed reachable cone, including zero
-branches. This conclusion even holds without idempotence of the menu. -/
+branches. This conclusion even holds without idempotence of the tests. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

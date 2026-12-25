@@ -6,8 +6,8 @@ public import ReducedWords
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 
-/-! Direct finite Gram construction for the existing positive real star-functional
-comparator. No Hilbert completion, faithfulness, trace or finite-dimensionality. -/
+/-! Direct finite Gram construction for an algebraic model, from its positive real
+star-functional. No Hilbert completion, faithfulness, trace or finite-dimensionality. -/
 
 @[expose] public section
 noncomputable section

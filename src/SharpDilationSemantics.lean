@@ -72,8 +72,8 @@ theorem SharpDilationData.wordProbability_eq_of_intertwining {d : ℕ} {X : Type
   unfold SharpDilationData.wordProbability binaryKrausProbability
   rw [hf, trace_embedFirstBlock]
 
-/-- The algebraic construction properties imply the entire basic dilation
-contract. Repeatability and real-data preservation are treated separately. -/
+/-- The algebraic construction properties imply every clause of
+`IsSharpDilation`. Repeatability and real-data preservation are treated separately. -/
 theorem isSharpDilation_of_algebraic_construction {d : ℕ} {X : Type*}
     (s : SharpDilationData d X) (r : BinaryKrausRealization d X)
     (hP : ∀ x, (s.projection x)ᴴ = s.projection x ∧

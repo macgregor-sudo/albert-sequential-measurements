@@ -16,7 +16,7 @@ namespace AlbertSequential.MatchingModels
 
 open scoped Quaternion
 
-/-- The entry field of the exact Appendix C.5 projectors. -/
+/-- The entry field of the exact projectors of Appendix C.5 of version 2. -/
 def horizonEntryField : IntermediateField ℚ ℂ :=
   IntermediateField.adjoin ℚ {Complex.I, Complex.ofReal (Real.sqrt 2)}
 

@@ -4,7 +4,8 @@ module
 public import HilbertTraceComplexInstrument
 public import Mathlib.Tactic.NoncommRing
 
-/-! Ideality and sharpness on the native complex trace-class Hilbert carrier. -/
+/-! Ideality and sharpness on the self-adjoint trace-class operators of a complex
+Hilbert space. -/
 
 @[expose] public section
 

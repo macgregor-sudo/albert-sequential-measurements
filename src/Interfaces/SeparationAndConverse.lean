@@ -7,11 +7,11 @@ public import Mathlib.Analysis.Convex.Basic
 
 /-!
 Definitions and statement types; this file proves nothing. The moment coordinates below
-are actual words in free symmetric idempotents, with ALL left/right contexts.
-The compact domain is not a fixed-dimensional CP parameter space.
-General-EJA classification and the literal stronger reading of cor:bri:finite(b)
-are not stated here. No statement of `Challenge` is used.
--/
+are actual monomials in free symmetric idempotents, with ALL left/right contexts.
+The compact domain is not a parameter space of completely positive (CP) models of fixed dimension.
+Classification of general Euclidean Jordan algebras (EJA) and the literal stronger reading of
+cor:bri:finite(b), a label of version 2 of the paper, are not stated here. No statement of
+`Challenge` is used. -/
 @[expose] public section
 noncomputable section
 open scoped ComplexOrder
@@ -23,8 +23,8 @@ abbrev ProjectionMoments (n : ℕ) := ProjectionMonomial n → ℝ
 
 /-- Positivity is tested on every real polynomial square, not just monomials.
 Idempotence can be inserted in every context, before and after the repeated
-letter. Boundedness is included for compactness; that it follows from the other
-conditions and loses no comparator models is a separate statement. -/
+variable. Boundedness is included for compactness; that it follows from the other
+conditions and loses no algebraic models is a separate statement. -/
 structure AdmissibleProjectionMoments (n : ℕ) (m : ProjectionMoments n) : Prop where
   normalized : m [] = 1
   reversal : ∀ w, m w.reverse = m w
@@ -57,7 +57,7 @@ def effectPolynomial {n : ℕ} (w : Word (Fin n)) : ProjectionPolynomial n :=
 def momentWordProbability {n : ℕ} (m : ProjectionMoments n) (w : Word (Fin n)) : ℝ :=
   polynomialMoment m (effectPolynomial w)
 
-/-- Literal finite monomial evaluation in the alternative associative model.
+/-- Literal finite monomial evaluation in an algebraic model.
 No quotient algebra or bounded representation is assumed to exist. -/
 def evaluateMonomial {n : ℕ} {A : Type*} [Ring A] (P : Fin n → A)
     (w : ProjectionMonomial n) : A := w.foldr (fun i acc => P i * acc) 1
@@ -67,9 +67,10 @@ def momentsOfProjectiveData {n : ℕ} {A : Type*} [Ring A] [StarRing A] [Module 
     (M : AlgebraicProjectiveData (Fin n) A) : ProjectionMoments n :=
   fun w => M.state (evaluateMonomial M.projection w)
 
-/-- Soundness/binding statements for the moment coordinates (proved as `algebraicMomentBinding`).
-The arbitrary-Hilbert R/C/H -> algebraic passage is the separate `toAlgebraic`
-bridge; no finite-dimensional restriction is introduced here. -/
+/-- The moments of an algebraic model are admissible and give its word probabilities (proved as
+`algebraicMomentBinding`). The passage from an arbitrary real, complex or quaternionic Hilbert space
+to an algebraic model is the separate `toAlgebraic`; no finite-dimensional restriction is introduced
+here. -/
 structure AlgebraicMomentBinding {n : ℕ} {A : Type*} [Ring A] [StarRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
     (M : AlgebraicProjectiveData (Fin n) A) : Prop where
@@ -94,8 +95,9 @@ def FiniteRealWordFunctional.HasHorizon {n : ℕ} (c : FiniteRealWordFunctional 
     (L : ℕ) : Prop := ∀ t ∈ c.terms, t.2.length ≤ L
 
 /-- The quantifier order is ∃L,c,gamma>0, then ALL moment models and ALL
-allowed target states. This is a common linear margin, not pointwise no-go,
-fixed-D compactness, a nonlinear witness or a state-dependent coefficient list. -/
+allowed target states. This is one linear inequality with one margin for all of them, not an
+exclusion state by state, compactness in a fixed dimension, a nonlinear inequality or a
+state-dependent coefficient list. -/
 def UniformMomentSeparator {n : ℕ} (p : Fin n → Albert) (states : Set Albert) : Prop :=
   ∃ L : ℕ, ∃ c : FiniteRealWordFunctional n, ∃ γ : ℝ,
     0 < γ ∧ c.HasHorizon L ∧
@@ -109,29 +111,30 @@ def NoMomentMatch {n : ℕ} (p : Fin n → Albert) (states : Set Albert) : Prop 
   ∀ m, AdmissibleProjectionMoments n m → ∀ ρ ∈ states,
     ∃ w, momentWordProbability m w ≠ nativeWordProbability p ρ w
 
-/-- Reusable separation bridge with hypotheses on the actual state set.
-Trace-one normalization lets the empty word encode the affine separator
-constant on BOTH model and target tables; without it this claim is false.
-It does not assume the desired finite separator as a parameter. Empty state
-sets are not excluded: their trivial separator case is part of the statement. -/
+/-- Reusable separation statement with hypotheses on the actual state set.
+Trace-one normalization lets the empty word encode the constant of the affine separating
+functional on BOTH model and target tables; without it this claim is false.
+It does not assume the desired finite separating functional as a parameter. Empty state
+sets are not excluded: their trivial case is part of the statement. -/
 structure CompactMomentSeparationContract (n : ℕ) : Prop where
   separates : ∀ (p : Fin n → Albert) (states : Set Albert),
     IsCompact states → Convex ℝ states →
     (∀ ρ ∈ states, albertTrace ρ = 1) → NoMomentMatch p states →
     UniformMomentSeparator p states
 
-/-- cor:bri:finite(a) at the algebraic-moment comparison boundary (proved as
+/-- cor:bri:finite(a) of version 2 of the paper, stated for moments of algebraic models (proved as
 `albertUniformSeparation`). NoMomentMatch is a separate statement, not part of
-this one. Moment representation/Hilbert bridges are needed for exact class-I equivalence. -/
+this one. The exact equivalence with class (I) also needs the passage between moments and
+Hilbert-space representations. -/
 structure AlbertUniformSeparationContract (n : ℕ) : Prop where
   all_states : ∀ p : Fin n → Albert, (∀ i, IsAtom (p i)) → GeneratesAlbert p →
     UniformMomentSeparator p nativeDensitySet
 
-/- The general-EJA relative epsilon threshold is not stated here: native Albert alone
+/- The relative epsilon threshold for a general EJA is not stated here: native Albert alone
 cannot encode several exceptional summands. Its condition would be total
-exceptional mass >= epsilon, not max mass. The no-common-functional clause
-is not stated under the stronger literal reading; the paper's proof only
-excludes one common positive gamma as mass tends to zero. -/
+exceptional weight >= epsilon, not max weight. The no-common-functional clause
+is not stated under the stronger literal reading; the proof in version 2 only
+excludes one common positive gamma as the weight tends to zero. -/
 
 /-- Complex finite matrices of arbitrary d, with the ordinary unnormalized
 matrix trace. This is separate from trace-preserving ComplexWindow. -/
@@ -171,7 +174,7 @@ structure SuppliedEmbeddingStateTransport : Prop where
         (Matrix.trace (ι.map z * wordOperator (fun i => ι.map (p i)) w)).re =
           nativeWordProbability (fun i => (p i : Albert)) ρ w
 
-/-- A typed consumer of the exact quantifier boundary, not a construction. -/
+/-- An example that only checks the types and the order of the quantifiers, not a construction. -/
 example {n : ℕ} (h : AlbertUniformSeparationContract n) (p : Fin n → Albert)
     (ha : ∀ i, IsAtom (p i)) (hg : GeneratesAlbert p) :
     UniformMomentSeparator p nativeDensitySet := h.all_states p ha hg

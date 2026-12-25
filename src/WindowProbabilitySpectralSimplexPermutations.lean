@@ -61,7 +61,7 @@ theorem measurePreserving_simplexRelabel (i : Fin 6) : MeasurePreserving (simple
   · exact ht.comp hs
   · exact hs.comp (ht.comp hs)
 
-/-- The descending chamber in the two free positive simplex coordinates. -/
+/-- The ordered simplex in the two free positive simplex coordinates. -/
 def orderedSimplexInTwoCoordinates : Set (ℝ × ℝ) :=
   positiveEigenvalueSimplex ∩ {p : ℝ × ℝ | p.2 < p.1 ∧ 1 - p.1 - p.2 < p.2}
 

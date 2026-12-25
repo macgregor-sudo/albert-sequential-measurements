@@ -6,8 +6,8 @@ public import FiniteTableSeparation
 public import MomentTopology
 public import NativeWordDuality
 
-/-! A common finite linear separator from actual all-word moment exclusion.
-No native no-match, generation, short horizon or Hilbert bridge is assumed proved. -/
+/-! A common finite separating functional from actual all-word moment exclusion.
+No native no-match, generation, bound on word length or Hilbert bridge is assumed proved. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential
@@ -98,7 +98,7 @@ theorem uniformMomentSeparator_of_compact_noMatch {n : ℕ}
     rw [finiteCoordinatesFunctional_evaluate]
     exact hN _ ⟨ρ,hρ,rfl⟩
 
-/-- The shared exact contract is inhabited, including empty state sets. -/
+/-- The statement `CompactMomentSeparationContract` holds, also for empty sets of states. -/
 theorem compactMomentSeparationContract (n : ℕ) : CompactMomentSeparationContract n :=
   ⟨uniformMomentSeparator_of_compact_noMatch⟩
 

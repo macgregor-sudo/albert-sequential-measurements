@@ -23,8 +23,10 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-! # Second-order residual near a complex subalgebra (`cor:so:residual`) and projective equalities (`prop:cer:noequality`(a))
 
-Formalizes the analytic `C³` residual corollary (companion `cor:so:residual`), building atop `AppF.SecondOrderQuotient` (`Dq`, `redq`, `JTerm`, `term_value_mem_K`),
-and the projective-equality characterization (`prop:cer:noequality`(a)) connecting operational
+Formalizes the analytic `C³` residual corollary (`cor:so:residual` of the companion paper),
+building atop `AppF.SecondOrderQuotient` (`Dq`, `redq`, `JTerm`, `term_value_mem_K`),
+and the projective-equality characterization (`prop:cer:noequality`(a) of version 2 of the paper)
+connecting operational
 real finite-dimensional projective equalities, `AlgebraicProjectiveData`, `UniversalProjectionAlgebra`,
 the free-product group algebra `ℝ[ℤ₂^{*n}]`, and `JTerm.VanishesOnSpecialIdempotents`.
 
@@ -32,6 +34,8 @@ All `NormedAddCommGroup` / `NormedSpace` instances on `Octonion` and `Albert` ar
 `AlbertSequential.AppF` (definitionally compatible with `Defs` and `NativeTopology`) so no global
 instance diamond is exported. A completely norm-free `∀ l : Albert →ₗ[ℝ] ℝ` linear-functional
 version (`cor_so_residual_linearFunctional`) is also provided.
+
+A complex window is a complex subalgebra in the sense of the paper.
 -/
 
 @[expose] public section
@@ -1021,7 +1025,7 @@ theorem groupAlgLift_freeProductImage {n : ℕ} {A : Type} [Ring A] [Algebra ℝ
     rcases a with ⟨k, b⟩
     cases b <;> simp [algebraicOutcome, groupAlgLift_groupProj]
 
-/-- Algebra isomorphism retraction `UniversalProjectionAlgebra n →ₐ[ℝ] GroupAlgebra n`. -/
+/-- Algebra homomorphism `UniversalProjectionAlgebra n →ₐ[ℝ] GroupAlgebra n`. -/
 def universalToGroupAlg (n : ℕ) : UniversalProjectionAlgebra n →ₐ[ℝ] GroupAlgebra n :=
   RingQuot.liftAlgHom ℝ ⟨FreeAlgebra.lift ℝ (groupProj n), by
     intro x y h
@@ -1812,7 +1816,7 @@ theorem cor_so_residual_from_specialVanishing {n : ℕ} (W : ComplexWindow)
       hQ_orth ρ hρ, mul_zero, sub_zero, tracePairing_nativeWordCombinationEffect]
   exact ⟨hr_diff, hr0, hdr0, hQ_orth, hbigO, hbigO_l, hprob⟩
 
-/-- **Headline (`cor:so:residual`)**: For any complex subalgebra window `W`, any projective
+/-- **Headline (`cor:so:residual`)**: For any complex subalgebra `W`, any projective
 equality `c : Word (Fin n) →₀ ℝ` (`IsProjectiveEquality c`), and any `C³` idempotent test curves
 `p_k : ℝ → Albert` based in `W` (`p_k(0) ∈ W`), the word combination effect
 `r(t) = ∑_w c(w) E_w(p(t))` is `C³`, has vanishing constant and linear jets (`r(0) = 0`,
@@ -1905,7 +1909,7 @@ theorem cor_so_residual_from_algebraicProjectiveData {n : ℕ} (W : ComplexWindo
   cor_so_residual W c ((isProjectiveEquality_iff_algebraicProjectiveData c).2 hc)
     p hp_diff hp_idem hp_base
 
-/-- Standard-window `cor:so:residual`, additionally concluding `Q ∈ Wperp`. -/
+/-- `cor:so:residual` for the standard complex subalgebra, additionally concluding `Q ∈ Wperp`. -/
 theorem cor_so_residual_standardWindow {n : ℕ}
     (c : Word (Fin n) →₀ ℝ) (hc : IsProjectiveEquality c)
     (p : Fin n → ℝ → Albert)

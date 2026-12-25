@@ -24,7 +24,7 @@ structure SpinFactorCoordinates {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 namespace UnitalJordanProduct
 
-/-- Tables of all words from an idempotent menu and one canonical density. -/
+/-- Tables of all words from a finite family of idempotent tests and one canonical density. -/
 def canonicalProjectiveTables {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
     (P : UnitalJordanProduct E) (hfr : P.FormallyReal) (n : ℕ) : Set (Word (Fin n) → ℝ) :=
   {f | ∃ (p : Fin n → E) (ρ : E), (∀ i, P.product (p i) (p i) = p i) ∧

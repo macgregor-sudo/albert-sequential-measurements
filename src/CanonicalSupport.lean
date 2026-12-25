@@ -30,7 +30,8 @@ private theorem quadraticSupport_of_pairing_zero {E : Type*} [NormedAddCommGroup
   have hcomp : P.unit - q = c := sub_sub_cancel _ _
   simpa only [hcomp, hzero, sub_zero, smul_zero, add_zero] using hline
 
-/-- In Lemma 3.1, zero pairing with an idempotent puts a positive element in its complementary corner. -/
+/-- In Lemma 2.1, zero pairing with an idempotent puts a positive element in its complementary
+corner. -/
 theorem quadraticSupport_of_canonicalTrace_pairing_zero {E : Type*} [AddCommGroup E]
     [Module ℝ E] [FiniteDimensional ℝ E] (P : UnitalJordanProduct E) (hfr : P.FormallyReal)
     (c x : E) (hc : P.product c c = c) (hx : x ∈ P.squareCone)

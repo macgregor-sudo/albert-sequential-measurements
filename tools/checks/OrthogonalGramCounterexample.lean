@@ -108,8 +108,8 @@ private theorem double_access_zeros (i j k l : Fin 4) (hil : i ≠ l) :
   simp [weightedWordScalar, doubleAccessWordTerms, accessLiftWordTerms, scaleWordTerms,
     accessWordTerms, signedAccessChoices, accessPrefix, h0, h1, h2, h3]
 
-/-- The actual orthogonal projection model with uniform density has trace
-relation sides zero and one half when evaluated from words. -/
+/-- The actual orthogonal projection model with uniform density gives 0 and 1/2
+for the two sides of the relation in `matching_four_words_trace_relation`. -/
 theorem orthogonal_probability_trace_sides :
     let f := orthogonalModel.probability
     let o := fun i j => conditionalFour f i [(j,true)]
@@ -132,7 +132,8 @@ theorem orthogonal_probability_trace_sides :
     double_access_zeros 0 3 1 2 (by decide)]
   norm_num
 
-/-- The orthogonal model cannot reproduce the mixed Albert table through length four. -/
+/-- The orthogonal model cannot reproduce the Albert word probabilities from the maximally
+mixed state for all words of length at most four. -/
 theorem orthogonal_probability_not_matching (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) :
     ¬ (∀ w : Word (Fin 4), w.length ≤ 4 →
       orthogonalModel.probability w = nativeWordProbability p ((1/3 : ℝ) • albertUnit) w) := by

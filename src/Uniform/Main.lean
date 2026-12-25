@@ -20,15 +20,16 @@ word of length at most six.
 Assembly (no new mathematics beyond three short native facts):
 
 * native facts: the trace relation (`albert_fourAtom_trace_relation`, prop:fp:tracerel)
-  and `𝒜` (`fourPointInvariant`) read through the table-model dictionary `toTraces`
+  and `𝒜` (`fourPointInvariant`) read through the comparison-form dictionary `toTraces`
   (`native_traceRelation`, `native_Acal`); `0 < o_Ax < 1` from
   `nativeTraceData_overlap_bounds`;
-* `uniform_walkForm`: the table-model package's `no_walkForm_of_gram28Rules`
-  (Lemma A + table-model identity + Lemma B) at `τ = nativeTraceData p`;
+* `uniform_walkForm`: `no_walkForm_of_gram28Rules` for the comparison form
+  (Lemma 5.7 + comparison-form identity + Lemma 5.8 of the paper, called Lemma A and Lemma B in
+  the Lean files) at `τ = nativeTraceData p`;
 * `uniform_of_reproduces_pA`: hypothesis (H) of the paper (a walk form reproducing the
   table from `p_A` on all words of length ≤ 6) via
   (`gram28Hyp_of_lengthSix`, `Gram28Hyp.rules`) and `tableValues_native`;
-* representations: `AlgebraicProjectiveData` (comparator class) through
+* representations: `AlgebraicProjectiveData` (algebraic models) through
   `lengthSeven_e3_rules` (e/3, length ≤ 7) or through the certainty lemma
   `probability_cons_yesA_of_certain` (p_A, length ≤ 6); real/complex Hilbert and quaternionic
   models through the `toAlgebraic` bridges (the adapters `WalkForm.ofHilbert`,
@@ -41,7 +42,7 @@ namespace AlbertSequential.LengthSeven.Uniform
 
 open AlbertSequential AlbertSequential.LengthSeven AlbertSequential.LengthSeven.TableModel
 
-/-! ## Native facts read through the table-model dictionary -/
+/-! ## Native facts read through the comparison-form dictionary -/
 
 theorem toTraces_native_t1 (p : Fin 4 → Albert) :
     (toTraces (nativeTraceData p)).t1 = fpDoublePair1 p := by
@@ -64,13 +65,13 @@ theorem toTraces_native_t3 (p : Fin 4 → Albert) :
   unfold fpOmega1 fpOmega2
   ring
 
-/-- prop:fp:tracerel for the native trace data, in Lemma B's form. -/
+/-- prop:fp:tracerel for the native trace data, in the form of Lemma 5.8. -/
 theorem native_traceRelation (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) :
     (toTraces (nativeTraceData p)).TraceRelation := by
   unfold LemmaB.Traces.TraceRelation
   rw [toTraces_native_t1, toTraces_native_t2, toTraces_native_t3]
   have h := albert_fourAtom_trace_relation p hp
-  -- Lemma B sums the overlaps in the order AB, AC, AD, BC, CD, BD
+  -- Lemma 5.8 (Lemma B) sums the overlaps in the order AB, AC, AD, BC, CD, BD
   change _ = 1 / 2 - 1 / 2 * (fpOverlap p 0 1 + fpOverlap p 0 2 + fpOverlap p 0 3
       + fpOverlap p 1 2 + fpOverlap p 2 3 + fpOverlap p 1 3)
     + 1 / 2 * (fpOverlap p 0 1 * fpOverlap p 2 3 + fpOverlap p 0 2 * fpOverlap p 1 3
@@ -78,7 +79,7 @@ theorem native_traceRelation (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) :
     + fpTriangle p 0 1 2 + fpTriangle p 0 1 3 + fpTriangle p 0 2 3 + fpTriangle p 1 2 3
   linarith
 
-/-- Lemma B's sixteen-term `𝒜` at the native trace data is `fourPointInvariant`. -/
+/-- The sixteen-term `𝒜` of Lemma 5.8 at the native trace data is `fourPointInvariant`. -/
 theorem native_Acal (p : Fin 4 → Albert) :
     (toTraces (nativeTraceData p)).Acal = fourPointInvariant p := by
   have e1 : (toTraces (nativeTraceData p)).ω1 = fpOmega1 p := toTraces_ω1 _
@@ -89,14 +90,14 @@ theorem native_Acal (p : Fin 4 → Albert) :
   rfl
 
 /- Lean 4.36 / Mathlib v4.36.0: `Real.lt` is no longer an `irreducible_def` but a plain (no_expose) def,
-which this non-module file can unfold; defeq checks of `0 < fourPointInvariant p` then evaluate the
-invariant. Below this point nothing needs its body, so it is made irreducible here (proof-irrelevant). -/
+which a non-module file can unfold; defeq checks of `0 < fourPointInvariant p` then evaluate the
+invariant (this file is a module). Nothing below needs its body, so it is made irreducible here. -/
 attribute [local irreducible] fourPointInvariant
 
 /-! ## The walk-form theorems -/
 
-/-- No walk form satisfies Lemma A's rule package with the native trace data of four atoms
-with `𝒜 > 0`. -/
+/-- No walk form satisfies the rules of Lemma 5.7 (`Gram28Rules`) with the native trace data of four
+atoms with `𝒜 > 0`. -/
 theorem uniform_walkForm {V : Type*} [AddCommGroup V] [Module ℝ V]
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (W : WalkForm V) (h : Gram28Rules W (nativeTraceData p)) : False := by
@@ -106,8 +107,8 @@ theorem uniform_walkForm {V : Type*} [AddCommGroup V] [Module ℝ V]
   exact no_walkForm_of_gram28Rules W (nativeTraceData p) h (native_traceRelation p hp)
     (by rw [native_Acal]; exact hA) hB.1 hB.2 hC.1 hC.2 hD.1 hD.2
 
-/-- Hypothesis (H) of the paper, walk-form carrier: no PSD walk form reproduces, from `p_A`,
-the octonionic probability of every word of length at most six. -/
+/-- No walk form satisfies hypothesis (H) of the paper: no positive semidefinite walk form
+reproduces, from `p_A`, the octonionic probability of every word of length at most six. -/
 theorem uniform_of_reproduces_pA {V : Type*} [AddCommGroup V] [Module ℝ V]
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (W : WalkForm V)
@@ -118,7 +119,7 @@ theorem uniform_of_reproduces_pA {V : Type*} [AddCommGroup V] [Module ℝ V]
   have hG := WalkForm.gram28Hyp_of_lengthSix hrep hT hS
   exact uniform_walkForm p hp hA W (WalkForm.Gram28Hyp.rules hG hrep hT)
 
-/-! ## Algebraic representations (comparator class) -/
+/-! ## Algebraic representations (algebraic models) -/
 
 section Algebraic
 
@@ -162,7 +163,7 @@ theorem probability_cons_yesA_of_certain (M : AlgebraicProjectiveData Letter A)
   rw [key]
   simp [algebraicOutcome]
 
-/-- **thm:cer:uniform (a), first sentence, algebraic comparator class.** -/
+/-- **thm:cer:uniform (a), first clause, algebraic models.** -/
 theorem uniform_lengthSeven_e3_algebraic
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (M : AlgebraicProjectiveData Letter A)
@@ -171,7 +172,7 @@ theorem uniform_lengthSeven_e3_algebraic
   obtain ⟨h, -, -, -, hR⟩ := lengthSeven_e3_rules M p hp hM
   exact uniform_walkForm p hp hA _ hR
 
-/-- **thm:cer:uniform (a), second sentence, algebraic comparator class.** -/
+/-- **thm:cer:uniform (a), second clause, algebraic models.** -/
 theorem uniform_lengthSix_pA_algebraic
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (M : AlgebraicProjectiveData Letter A)
@@ -197,7 +198,7 @@ section Hilbert
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
   [CompleteSpace H]
 
-/-- **thm:cer:uniform (a), first sentence, real or complex Hilbert space.** -/
+/-- **thm:cer:uniform (a), first clause, real or complex Hilbert space.** -/
 theorem uniform_lengthSeven_e3_hilbert
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (M : HilbertProjectiveData Letter 𝕜 H)
@@ -206,7 +207,7 @@ theorem uniform_lengthSeven_e3_hilbert
   uniform_lengthSeven_e3_algebraic p hp hA M.toAlgebraic fun w hw h0 => by
     rw [M.toAlgebraic_probability]; exact hM w hw h0
 
-/-- **thm:cer:uniform (a), second sentence, real or complex Hilbert space.** -/
+/-- **thm:cer:uniform (a), second clause, real or complex Hilbert space.** -/
 theorem uniform_lengthSix_pA_hilbert
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (M : HilbertProjectiveData Letter 𝕜 H)
@@ -228,7 +229,7 @@ section Quaternionic
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   {Q : QuaternionicOperatorStructure H}
 
-/-- **thm:cer:uniform (a), first sentence, quaternionic model** (any
+/-- **thm:cer:uniform (a), first clause, quaternionic model** (any
 `QuaternionicOperatorStructure`, in particular the right quaternionic Hilbert spaces
 `S.toOperatorStructure`). -/
 theorem uniform_lengthSeven_e3_quaternionic
@@ -240,7 +241,7 @@ theorem uniform_lengthSeven_e3_quaternionic
   uniform_lengthSeven_e3_algebraic p hp hA M.toAlgebraic fun w hw h0 => by
     rw [M.toAlgebraic_probability]; exact hM w hw h0
 
-/-- **thm:cer:uniform (a), second sentence, quaternionic model.** -/
+/-- **thm:cer:uniform (a), second clause, quaternionic model.** -/
 theorem uniform_lengthSix_pA_quaternionic
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p)
     (M : QuaternionicProjectiveData Letter Q)

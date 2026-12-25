@@ -140,7 +140,7 @@ theorem complexDensity_rankTwo_chord (σ H : ComplexMatrix3) (hσ : σ.PosDef)
     _ = _ := by module
 
 /-- The two chord endpoints lift to actual native atom dyads in the standard
-quaternionic window, with their specified complex projections. -/
+quaternionic subalgebra, with their specified complex projections. -/
 theorem complexDensity_chord_quaternionic_atoms (σ H : ComplexMatrix3) (hσ : σ.PosDef)
     (htrace : σ.trace = 1) (hH : H.IsHermitian) (hzero : H ≠ 0) (htrH : H.trace = 0) :
     ∃ (sMin sMax weight : ℝ) (pMin pMax : Albert),

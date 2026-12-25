@@ -14,11 +14,12 @@ public import LengthSeven.ComparisonForm.EntriesCD
 public import LengthSeven.ComparisonForm.EntriesDD
 public import LengthSeven.NegativeVectors.Conclusion
 
-/-! # Table-model identity (lem:cer:tablemodel), assembled
+/-! # Comparison-form identity (lem:cer:tablemodel), assembled
 
 * `tableModel`: for every trace datum `τ` with `o_AB o_AC o_AD ≠ 0` (no trace relation, no `𝒜 > 0`)
-  and every pair `i j : Fin 28`, Lemma A's table entry `gram28 τ i j` equals Lemma B's model value
-  `𝒬(û(w_i), û(w_j))` at the comparison parameters `(toTraces τ).toParams`.
+  and every pair `i j : Fin 28`, the Gram entry `gram28 τ i j` of Lemma A (lem:cer:gram28) equals
+  the value `𝒬(û(w_i), û(w_j))` of the comparison form of Lemma B (lem:cer:negative) at the
+  comparison parameters `(toTraces τ).toParams`.
 * `tableModel_lemmaB`: the same with Lemma B's own `word28` (`word28_bridge`).
 * `hgram_of_gram`: Lemma A's conclusion (as a hypothesis on any bilinear form and 28 vectors) plus the
   identity gives Lemma B's hypothesis `hgram`.
@@ -210,8 +211,8 @@ theorem row_27 (τ : TraceData) (hB : τ.o 0 1 ≠ 0) (hC : τ.o 0 2 ≠ 0) (hD 
   exacts [tm_symm (tm_0_27 τ hB hC hD), tm_symm (tm_1_27 τ hB hC hD), tm_symm (tm_2_27 τ hB hC hD), tm_symm (tm_3_27 τ hB hC hD), tm_symm (tm_4_27 τ hB hC hD), tm_symm (tm_5_27 τ hB hC hD), tm_symm (tm_6_27 τ hB hC hD), tm_symm (tm_7_27 τ hB hC hD), tm_symm (tm_8_27 τ hB hC hD), tm_symm (tm_9_27 τ hB hC hD), tm_symm (tm_10_27 τ hB hC hD), tm_symm (tm_11_27 τ hB hC hD), tm_symm (tm_12_27 τ hB hC hD), tm_symm (tm_13_27 τ hB hC hD), tm_symm (tm_14_27 τ hB hC hD), tm_symm (tm_15_27 τ hB hC hD), tm_symm (tm_16_27 τ hB hC hD), tm_symm (tm_17_27 τ hB hC hD), tm_symm (tm_18_27 τ hB hC hD), tm_symm (tm_19_27 τ hB hC hD), tm_symm (tm_20_27 τ hB hC hD), tm_symm (tm_21_27 τ hB hC hD), tm_symm (tm_22_27 τ hB hC hD), tm_symm (tm_23_27 τ hB hC hD), tm_symm (tm_24_27 τ hB hC hD), tm_symm (tm_25_27 τ hB hC hD), tm_symm (tm_26_27 τ hB hC hD), tm_27_27 τ hB hC hD]
 
 /-- **lem:cer:tablemodel** (broader form: no trace relation, no `𝒜 > 0`). For every trace datum
-with `o_AB o_AC o_AD ≠ 0`, every entry of Lemma A's table is the model value of the two path
-vectors at the comparison parameters of the traces. -/
+with `o_AB o_AC o_AD ≠ 0`, every Gram entry of Lemma A is the value of the comparison form on the
+two history vectors, at the comparison parameters of the traces. -/
 theorem tableModel (τ : TraceData) (hB : τ.o 0 1 ≠ 0) (hC : τ.o 0 2 ≠ 0) (hD : τ.o 0 3 ≠ 0)
     (i j : Fin 28) : LemmaA.gram28 τ i j = LemmaB.Q (toTraces τ).toParams
       (LemmaB.uhat (toTraces τ).toParams (word28 i)) (LemmaB.uhat (toTraces τ).toParams (word28 j)) := by
@@ -225,7 +226,8 @@ theorem tableModel_lemmaB (τ : TraceData) (hB : τ.o 0 1 ≠ 0) (hC : τ.o 0 2 
       (LemmaB.uhat (toTraces τ).toParams (LemmaB.word28 l)) := by
   rw [word28_bridge, word28_bridge]; exact tableModel τ hB hC hD k l
 
-/-- Lemma A's conclusion (as a hypothesis) plus the table-model identity give Lemma B's `hgram`. -/
+/-- Lemma A's conclusion (as a hypothesis) plus the comparison-form identity give
+Lemma B's `hgram`. -/
 theorem hgram_of_gram {E : Type*} [AddCommGroup E] [Module ℝ E] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
     (pv : Fin 28 → E) (τ : TraceData) (hB : τ.o 0 1 ≠ 0) (hC : τ.o 0 2 ≠ 0) (hD : τ.o 0 3 ≠ 0)
     (hA : ∀ k l, B (pv k) (pv l) = LemmaA.gram28 τ k l) :
@@ -234,7 +236,7 @@ theorem hgram_of_gram {E : Type*} [AddCommGroup E] [Module ℝ E] (B : E →ₗ[
       (LemmaB.uhat (toTraces τ).toParams (LemmaB.word28 l)) := fun k l => by
   rw [hA, tableModel_lemmaB τ hB hC hD]
 
-/-- Lemma A (`UsedRules`) composed with the identity: Lemma B's `hgram` for the path vectors. -/
+/-- Lemma A (`UsedRules`) composed with the identity: Lemma B's `hgram` for the history vectors. -/
 theorem hgram_of_usedRules {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm V)
     (τ : TraceData) (h : LemmaA.UsedRules W τ)
     (hB : τ.o 0 1 ≠ 0) (hC : τ.o 0 2 ≠ 0) (hD : τ.o 0 3 ≠ 0) :
@@ -252,9 +254,9 @@ theorem hgram_of_gram28Rules {V : Type*} [AddCommGroup V] [Module ℝ V] (W : Wa
       (LemmaB.uhat (toTraces τ).toParams (LemmaB.word28 l)) :=
   hgram_of_usedRules W τ (LemmaA.usedRules_of_gram28Rules h) hB hC hD
 
-/-- **Assembled**: no `WalkForm` satisfies Lemma A's rule package for trace data that obey the trace
-relation, have `𝒜 > 0` and `0 < o_Ax < 1` (`x = B, C, D`). Trace relation and `𝒜` are Lemma B's,
-read through `toTraces` (`t_1 = (ω_C+ω_D)/2` etc., so Lemma B's `ω_r` is `τ.om r`). -/
+/-- **Assembled**: no `WalkForm` satisfies Lemma A's rules `UsedRules` for trace data that obey the
+trace relation, have `𝒜 > 0` and `0 < o_Ax < 1` (`x = B, C, D`). Trace relation and `𝒜` are Lemma
+B's, read through `toTraces` (`t_1 = (ω_C+ω_D)/2` etc., so Lemma B's `ω_r` is `τ.om r`). -/
 theorem no_walkForm_of_usedRules {V : Type*} [AddCommGroup V] [Module ℝ V] (W : WalkForm V)
     (τ : TraceData) (h : LemmaA.UsedRules W τ)
     (hTR : (toTraces τ).TraceRelation) (hA : 0 < (toTraces τ).Acal)

@@ -5,10 +5,10 @@ public import AlbertCyclicReconstruction
 public import AlbertExceptionality
 
 /-!
-The generating-Albert all-word obstruction at the exact shared algebraic
-comparator boundary. The native initial element is arbitrary; positivity is
-required only of the comparator functional. Arbitrary-Hilbert R/C/H binding
-and the common finite separator remain separate theorems.
+No algebraic model reproduces all word probabilities of a generating family of Albert atoms.
+The native initial element is arbitrary; positivity is required only of the functional of
+the model. The real, complex and quaternionic Hilbert-space models and the common finite
+separating inequality are the subject of separate theorems.
 -/
 @[expose] public section
 noncomputable section

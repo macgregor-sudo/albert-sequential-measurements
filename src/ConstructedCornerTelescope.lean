@@ -4,9 +4,10 @@ module
 public import CornerScalarResidualBounds
 public import ScalarCliffordTelescope
 
-/-! The actual state-independent one-base finite residual constructor.
-Only scalar access and normalizer conditions are assumed. No field supplies
-the telescope, zero residuals, native geometry, a rank or a prescribed ledger. -/
+/-! The actual finite list of residual terms at one base, built without reference to a state.
+Only scalar access and normalizer conditions are assumed. No field supplies the telescope
+(the difference written as a sum of these terms), vanishing residuals, native geometry, a rank
+or a prescribed list of relations. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential
@@ -20,8 +21,8 @@ def gramRowAtBase (d : CornerNumericalData) (C : Fin 4 → Word (Fin 4) → ℝ)
 
 end CornerResidualBuilder
 
-/-- Finite list defined before quantifying over any algebra, projection menu
-or state. Repeated occurrences and all nine ordered Gram entries are retained. -/
+/-- Finite list defined before quantifying over any algebra, family of
+projections or state. Repeated occurrences and all nine ordered Gram entries are retained. -/
 def cornerResidualTelescopeOccurrences (d : CornerNumericalData)
     (C : Fin 4 → Word (Fin 4) → ℝ) : List (ResidualTelescopeOccurrence 4) :=
   ResidualOccurrenceExpression.combine
@@ -70,7 +71,7 @@ theorem cornerResidualTelescope_linearIdentity (d : CornerNumericalData)
   dsimp only [N]
   ring
 
-/-- The exact algebraic-projective endpoint, including all zero histories. -/
+/-- The identity in every algebraic sequential projective model, including all zero histories. -/
 theorem cornerResidualTelescope_identity (d : CornerNumericalData)
     (C : Fin 4 → Word (Fin 4) → ℝ) (hc : CornerScalarConditions d C)
     (M : AlgebraicProjectiveData (Fin 4) A) :
@@ -96,7 +97,7 @@ theorem gramRowAtBase_horizon (d : CornerNumericalData) (C : Fin 4 → Word (Fin
   all_goals exact ResidualOccurrenceExpression.hasHorizon_scale _ _ _ (gramAtBase_horizon d C _ _)
 end CornerResidualBuilder
 
-/-- A structural upper bound for this constructor, not a prescribed word census
+/-- An upper bound on the length of the words in this list, not a count of the words
 or a minimality assertion. No native or sharp-bound input is required. -/
 theorem cornerResidualTelescope_horizon (d : CornerNumericalData)
     (C : Fin 4 → Word (Fin 4) → ℝ) :

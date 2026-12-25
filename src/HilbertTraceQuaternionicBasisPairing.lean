@@ -67,7 +67,7 @@ theorem quaternionicTracePairing_eq_quaternionic_diagonal
       simp [hf, tsum_fintype, Finset.sum_const, nsmul_eq_mul]
     _ = ∑' i, g i := by rw [tsum_mul_left]; ring
 
-/-- The normalized native pairing in any real Hilbert basis may be evaluated using a
+/-- The normalized pairing in any real Hilbert basis may be evaluated using a
 four-phase expansion of a quaternionic basis. -/
 theorem quaternionicTracePairing_eq_quaternionic_diagonal_of_basis_change
     (b : HilbertBasis κ ℝ H) (c : HilbertBasis (ι × Fin 4) ℝ H)

@@ -16,7 +16,8 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 
-/-! # Unconditional Native Certificates at `M` and `S` (`thm:cer:seven` and `prop:robust(a)`)
+/-! # Unconditional Native Certificates at `M` and `S` (`thm:cer:seven` and `prop:robust(a)` of
+version 2)
 
 Binds the thirteen trace equalities of
 `RobustCert` to the native Albert quadruples `maximizerConfig` (`M`) and `fixedS` (`S`), and
@@ -24,7 +25,7 @@ composing with `LengthSeven.TableValues`, `LengthSeven.Adapters`, `Uniform.Main`
 `FiniteRealWordFunctional` to obtain unconditional native theorems with zero trace or
 `TableValues` hypotheses:
 
-1. **Trace bindings**: `isTracesM_maximizerConfig`, `tableM_holds_maximizerConfig`,
+1. **Traces**: `isTracesM_maximizerConfig`, `tableM_holds_maximizerConfig`,
    `isTracesS_fixedS`, `tableS_holds_fixedS`.
 2. **Exact certificates (`thm:cer:seven(a)`)**: `seven_M_e3_*`, `seven_M_pA_*`, `seven_S_e3_*`,
    `seven_S_pA_*` across algebraic (`AlgebraicProjectiveData`), real/complex Hilbert
@@ -32,12 +33,13 @@ composing with `LengthSeven.TableValues`, `LengthSeven.Adapters`, `Uniform.Main`
    models, using the explicit single certificate vectors `certM` and `certS`.
 3. **Robust certificates (`thm:cer:seven(b)` and `prop:robust(a)`)**: explicit functionals
    `robustFunctionalM` and `robustFunctionalS : FiniteRealWordFunctional 4` supported on reduced
-   words of length `≤ 7` beginning with `(0, true)`, nonnegative on every model in all three
-   classes, evaluating on `nativeWordProbability ... ((1 / 3 : ℝ) • albertUnit)` to
-   `-(4588961 / 169869312 : ℝ)` (`M`) and `-(412734271 / 18345885696 : ℝ)` (`S`), with merged
-   `coefficientNorm` within both the tighter Lean bounds (`4470 * 10^6`, `19519 * 10^6`) and
-   paper bounds (`5268 * 10^6`, `2892 * 10^7`), yielding explicit uniform separation margins
-   `51 / 10^13 < δ`, `6 / 10^12 < δ` (`M`) and `77 / 10^14 < δ`, `115 / 10^14 < δ` (`S`).
+   words of length `≤ 7` beginning with `(0, true)`, nonnegative on every model of all three kinds
+   (algebraic, real or complex Hilbert, quaternionic), evaluating on
+   `nativeWordProbability ... ((1 / 3 : ℝ) • albertUnit)` to `-(4588961 / 169869312 : ℝ)` (`M`) and
+   `-(412734271 / 18345885696 : ℝ)` (`S`), with merged `coefficientNorm` within both the tighter
+   Lean bounds (`4470 * 10^6`, `19519 * 10^6`) and the bounds of version 2 (`5268 * 10^6`,
+   `2892 * 10^7`), yielding explicit uniform separation margins `51 / 10^13 < δ`, `6 / 10^12 < δ`
+   (`M`) and `77 / 10^14 < δ`, `115 / 10^14 < δ` (`S`).
 -/
 
 @[expose] public section
@@ -52,7 +54,7 @@ open AlbertSequential AlbertSequential.LengthSeven
 open AlbertSequential.LengthSeven.Cert AlbertSequential.LengthSeven.Robust
 open AlbertSequential.LengthSeven.LemmaA
 
-/-! ## Section 1: Thirteen Trace Bindings for `maximizerConfig` and `fixedS` -/
+/-! ## Section 1: The Thirteen Traces of `maximizerConfig` and `fixedS` -/
 
 theorem isTracesM_maximizerConfig : IsTracesM (nativeTraceData maximizerConfig) := by
   obtain ⟨ho, hR, -, -, -, -, -, -, -⟩ := maximizerConfig_traces 1
@@ -156,7 +158,7 @@ private theorem seven_pA_algebraic_of_traces
       exact hM u hu
   exact hnot (WalkForm.ofAlgebraic M h) (tableValues_native p hp) hrep
 
-/-- `thm:cer:seven(a)` for `M` from `e/3`, algebraic class, proved via `certM`. -/
+/-- `thm:cer:seven(a)` for `M` from `e/3`, algebraic models, proved via `certM`. -/
 theorem seven_M_e3_algebraic {A : Type*} [Ring A] [StarRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
     (M : AlgebraicProjectiveData (Fin 4) A)
@@ -187,7 +189,7 @@ theorem seven_M_e3_quaternionic {H : Type*} [NormedAddCommGroup H] [InnerProduct
   seven_M_e3_algebraic M.toAlgebraic fun w hw h0 => by
     rw [M.toAlgebraic_probability]; exact hM w hw h0
 
-/-- `thm:cer:seven(a)` for `M` from `p_A`, algebraic class, proved via `certM`. -/
+/-- `thm:cer:seven(a)` for `M` from `p_A`, algebraic models, proved via `certM`. -/
 theorem seven_M_pA_algebraic {A : Type*} [Ring A] [StarRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
     (M : AlgebraicProjectiveData (Fin 4) A)
@@ -218,7 +220,7 @@ theorem seven_M_pA_quaternionic {H : Type*} [NormedAddCommGroup H] [InnerProduct
   seven_M_pA_algebraic M.toAlgebraic fun u hu => by
     rw [M.toAlgebraic_probability]; exact hM u hu
 
-/-- `thm:cer:seven(a)` for `S` from `e/3`, algebraic class, proved via `certS`. -/
+/-- `thm:cer:seven(a)` for `S` from `e/3`, algebraic models, proved via `certS`. -/
 theorem seven_S_e3_algebraic {A : Type*} [Ring A] [StarRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
     (M : AlgebraicProjectiveData (Fin 4) A)
@@ -249,7 +251,7 @@ theorem seven_S_e3_quaternionic {H : Type*} [NormedAddCommGroup H] [InnerProduct
   seven_S_e3_algebraic M.toAlgebraic fun w hw h0 => by
     rw [M.toAlgebraic_probability]; exact hM w hw h0
 
-/-- `thm:cer:seven(a)` for `S` from `p_A`, algebraic class, proved via `certS`. -/
+/-- `thm:cer:seven(a)` for `S` from `p_A`, algebraic models, proved via `certS`. -/
 theorem seven_S_pA_algebraic {A : Type*} [Ring A] [StarRing A] [Module ℝ A]
     [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
     (M : AlgebraicProjectiveData (Fin 4) A)
@@ -282,7 +284,8 @@ theorem seven_S_pA_quaternionic {H : Type*} [NormedAddCommGroup H] [InnerProduct
 
 /-! ## Section 3: Parametric Lift of `lam2` to `FiniteRealWordFunctional 4` on `e/3` Words -/
 
-/-- Normalize a `p_A`-side word to an `A`-yes initial `e/3` word by merging any leading `(0, true)`. -/
+/-- Normalize a `p_A`-side word to an `e/3` word beginning with yes on `A` by merging any leading
+`(0, true)`. -/
 def addYesA (w : Word (Fin 4)) : Word (Fin 4) := (0, true) :: dropYesA w
 
 /-- Boolean check for `IsReducedWord`. -/
@@ -512,12 +515,12 @@ private theorem pairsS_wordsOk : pairsS.all (fun p => entryWordsOk p.2) = true :
   simp only [pairsS, List.all_append, pairsS1_wordsOk, pairsS2_wordsOk,
     pairsS3_wordsOk, pairsS4_wordsOk, Bool.and_self]
 
-/-- Explicit robust separator functional `Λ_M` (`thm:cer:seven(b)`) on `e/3` words of length `≤ 7`
+/-- Explicit robust separating functional `Λ_M` (`thm:cer:seven(b)`) on `e/3` words of length `≤ 7`
 beginning with `(0, true)`. -/
 def robustFunctionalM : FiniteRealWordFunctional 4 :=
   toE3Functional (lam2 tableM thetaM pairsM)
 
-/-- Explicit robust separator functional `Λ_S` (`thm:cer:seven(b)`) on `e/3` words of length `≤ 7`
+/-- Explicit robust separating functional `Λ_S` (`thm:cer:seven(b)`) on `e/3` words of length `≤ 7`
 beginning with `(0, true)`. -/
 def robustFunctionalS : FiniteRealWordFunctional 4 :=
   toE3Functional (lam2 tableS thetaS pairsS)
@@ -703,9 +706,9 @@ theorem robust_S_quaternionic {H : Type*} [NormedAddCommGroup H] [InnerProductSp
   robust_S_algebraic M.toAlgebraic δ fun w hw => by
     rw [M.toAlgebraic_probability]; exact hδ w hw
 
-/-! ## Section 5: Bundled Challenge Statements for `thm:cer:seven(b)` -/
+/-! ## Section 5: The Statements Collected for `thm:cer:seven(b)` -/
 
-/-- `thm:cer:seven(b)` + `prop:robust(a)` for `M`, algebraic comparator class (`Type u`). -/
+/-- `thm:cer:seven(b)` + `prop:robust(a)` for `M`, algebraic models (`Type u`). -/
 theorem thm_cer_seven_b_M_algebraic.{u} :
     ∃ Λ : FiniteRealWordFunctional 4,
       (∀ t ∈ Λ.terms, (∃ q : ℚ, t.1 = (q : ℝ)) ∧
@@ -795,7 +798,7 @@ theorem thm_cer_seven_b_M_quaternionic.{u} :
     fun _ _ _ _ _ M => robustFunctionalM_nonneg_quaternionic M,
     fun _ _ _ _ _ M δ hδ => robust_M_quaternionic M δ hδ⟩
 
-/-- `thm:cer:seven(b)` + `prop:robust(a)` for `S`, algebraic comparator class (`Type u`). -/
+/-- `thm:cer:seven(b)` + `prop:robust(a)` for `S`, algebraic models (`Type u`). -/
 theorem thm_cer_seven_b_S_algebraic.{u} :
     ∃ Λ : FiniteRealWordFunctional 4,
       (∀ t ∈ Λ.terms, (∃ q : ℚ, t.1 = (q : ℝ)) ∧

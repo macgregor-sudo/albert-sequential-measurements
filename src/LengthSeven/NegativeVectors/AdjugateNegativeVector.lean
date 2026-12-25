@@ -18,7 +18,8 @@ open scoped Matrix
 def twistedNormalizedGram (s : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   Matrix.of fun i j => if i = j then 1 + (s i)^2 else -(1 + s i * s j)
 
-/-- The literal coefficients adj(G)(1,1,1)ᵀ in the deposited negative vector. -/
+/-- The coefficients adj(G)(1,1,1)ᵀ of a negative vector obtained from the three vectors of
+lem:cer:negative. -/
 def twistedNegativeCoefficients (s : Fin 3 → ℝ) : Fin 3 → ℝ :=
   Matrix.adjugate (twistedNormalizedGram s) *ᵥ (fun _ => 1)
 
@@ -84,7 +85,7 @@ theorem normalizedXi_pairing (p : Params ℝ) (hτ : p.tau = 0)
   all_goals field_simp [hB.ne', hC.ne', hD.ne']
   all_goals ring
 
-/-- The paper's negative combination of the accessible normalized Ξ directions. -/
+/-- The combination of the vectors `Ξ_x/(2α_x)` with these coefficients. -/
 def twistedAdjugateNegativeVector (p : Params ℝ) : V ℝ :=
   ∑ i, twistedNegativeCoefficients (twistedSlopes p) i • normalizedXi p i
 
@@ -145,7 +146,8 @@ theorem twistedAdjugateNegativeVector_negative (p : Params ℝ) (hτ : p.tau = 0
   rw [twistedAdjugateNegativeVector_pairing p hτ hB hC hD]
   exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hDhat hdet) hu
 
-/-- The trace hypotheses of the deposited proof give the accessible adjugate direction. -/
+/-- If the traces satisfy the trace relation, `𝒜 > 0` and `0 < o_Ax < 1`, this combination lies in
+the span of the history vectors and is negative for the comparison form. -/
 theorem Traces.twistedAdjugateNegativeVector_accessible_and_negative
     (τd : Traces) (hTR : τd.TraceRelation) (hA : 0 < τd.Acal)
     (hB0 : 0 < τd.oAB) (hB1 : τd.oAB < 1)

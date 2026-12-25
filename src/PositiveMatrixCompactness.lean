@@ -5,8 +5,8 @@ public import Interfaces.InstrumentsAndCompactness
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.Bounded
 
-/-! Elementary finite-dimensional PSD bounds, including singular matrices.
-Only quadratic-form tests on one and two coordinate vectors are used; no
+/-! Elementary bounds for finite-dimensional positive semidefinite matrices, including singular
+ones. Only quadratic-form tests on one and two coordinate vectors are used; no
 positive-definite replacement or spectral decomposition is assumed.
 -/
 @[expose] public section

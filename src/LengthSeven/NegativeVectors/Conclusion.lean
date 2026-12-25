@@ -6,7 +6,7 @@ public import LengthSeven.NegativeVectors.Traces
 public import LengthSeven.NegativeVectors.PSD
 
 /-!
-# Lemma B, part 8: the abstract conclusion (the step of thm:cer:uniform(a) after the lemmas)
+# Lemma B (lem:cer:negative), part 8: the abstract conclusion, the last step of thm:cer:uniform(a)
 
 If a real module carries a symmetric positive semidefinite bilinear form `B` (for instance the
 inner product of the real cyclic representation), and twenty-eight vectors `[w]`, `w ∈ 𝒲₂₈`,
@@ -31,7 +31,7 @@ theorem transport_gram (p : Params ℝ) {E : Type*} [AddCommGroup E] [Module ℝ
     Ql_apply]
 
 /-- **Contradiction, parameter form.** Real parameters with `τ = 0`, `D̂ > 0` and `m_x > 1`
-admit no symmetric positive semidefinite realisation of the Gram matrix of the twenty-eight path
+admit no symmetric positive semidefinite realization of the Gram matrix of the twenty-eight history
 vectors. -/
 theorem no_psd_realisation (p : Params ℝ) (hτ : p.tau = 0) (hD : 0 < p.Dhat)
     (hB : 1 < p.mB) (hC : 1 < p.mC) (hDm : 1 < p.mD)
@@ -56,7 +56,7 @@ theorem no_psd_realisation (p : Params ℝ) (hτ : p.tau = 0) (hD : 0 < p.Dhat)
 
 /-- **Contradiction, trace form** (the use of lem:cer:negative in thm:cer:uniform(a)).
 Thirteen real traces with the trace relation, `𝒜 > 0` and `0 < o_Ax < 1` admit no symmetric
-positive semidefinite realisation `[w]` of the Gram matrix `𝒬(û(w), û(w'))` on `𝒲₂₈`. -/
+positive semidefinite realization `[w]` of the Gram matrix `𝒬(û(w), û(w'))` on `𝒲₂₈`. -/
 theorem no_psd_realisation_traces (τd : Traces) (hTR : τd.TraceRelation) (hA : 0 < τd.Acal)
     (hB0 : 0 < τd.oAB) (hB1 : τd.oAB < 1) (hC0 : 0 < τd.oAC) (hC1 : τd.oAC < 1)
     (hD0 : 0 < τd.oAD) (hD1 : τd.oAD < 1)

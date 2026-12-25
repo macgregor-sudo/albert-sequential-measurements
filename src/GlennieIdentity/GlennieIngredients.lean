@@ -9,7 +9,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.LinearCombination
 
-/-! # Ingredients of `thm:glennie`, general statements
+/-! # Ingredients of `thm:glennie` of version 2, general statements
 
 * The octonion part of the defect computation: with `B(u) = iu − ui`,
   `B(uv) − B(u)v − uB(v) = −3[i,u,v]` for all octonions (`octAdI_leibniz_defect`); for
@@ -142,7 +142,7 @@ theorem normSq_assoc_i (u v : Octonion) (hu : InCperp u) (hv : InCperp v) :
   simp [oct_mul_fst, oct_mul_snd, oct_conj_fst, oct_conj_snd, oct_neg_fst, oct_neg_snd, oct_zero_fst, oct_zero_snd, oct_scalar_fst, oct_scalar_snd, octI_fst, octI_snd, oct_real_eq, oct_smul_fst, oct_smul_snd, Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
   ring
 
-/-! ## The window constant -/
+/-! ## The constant for the complex subalgebra -/
 
 /-- With `β = g₀₁ g₁₂ ḡ₀₂`, `o_xy = |g_xy|²` and `T₁ = 3O − β² + β̄(1 − Σo)` (the value of the
 eight-word expansion of `Tr(c_AB c_AC c_BC)`), `Im T₁ = −N_W · Im β`, `N_W = 1 − Σo + 2 Re β`. -/

@@ -7,10 +7,10 @@ public import QuaternionicProjectiveData
 
 /-! # From sequential projective representations to walk forms
 
-`WalkForm.ofAlgebraic M h` is the walk form of the comparator class
+`WalkForm.ofAlgebraic M h` is the walk form of an algebraic model
 `AlgebraicProjectiveData` (any star ring, idempotent self-adjoint projections,
-positive normalised real state; no faithfulness or traciality), conditioned on a
-yes on `A`: the carrier is the algebra itself, `⟨X, Y⟩ = φ(X*Y)/φ(P_A)`,
+positive normalized real state; no faithfulness or traciality), conditioned on a
+yes on `A`: the underlying space is the algebra itself, `⟨X, Y⟩ = φ(X*Y)/φ(P_A)`,
 `P_i` is left multiplication, `ξ = P_A`.  No square root and no GNS construction
 is used.  Real and complex Hilbert models (`HilbertProjectiveData`) and right
 quaternionic models (`QuaternionicProjectiveData`) enter through their
@@ -83,13 +83,13 @@ theorem ofAlgebraic_seqL (u : Word Letter) (X : A) :
   | nil => rfl
   | cons a u ih => rw [seqL_cons_apply, ih, ofAlgebraic_op, List.foldl_cons]
 
-/-- Path vectors are word amplitudes after a leading yes on `A`. -/
+/-- History vectors are word amplitudes after a leading yes on `A`. -/
 theorem ofAlgebraic_vec (u : Word Letter) :
     (ofAlgebraic M h).vec u = wordAmplitude M.projection ((0, true) :: u) := by
   rw [vec, ofAlgebraic_seqL, wordAmplitude, List.foldl_cons]
   simp [algebraicOutcome, ofAlgebraic]
 
-/-- Squares of path vectors are conditional word probabilities:
+/-- Squares of history vectors are conditional word probabilities:
 `‖[u]‖² = Pr((A, u)) / Pr(A)`. -/
 theorem ofAlgebraic_normSq_vec (u : Word Letter) :
     (ofAlgebraic M h).normSq ((ofAlgebraic M h).vec u) =

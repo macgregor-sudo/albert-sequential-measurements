@@ -87,7 +87,7 @@ private theorem gram_weight_decay (t a : ℝ) (ha : 0 ≤ a) (ht : a ≤ t) :
       mul_le_mul_of_nonneg_left h (Real.exp_pos _).le
     _ = _ := by rw [← mul_assoc, ← Real.exp_add, show -t + (1 + t) = 1 by ring, mul_comm]
 
-/-- The raw Hermitian density candidate has finite mass for an additive Haar measure. -/
+/-- The raw Hermitian density candidate has finite integral for an additive Haar measure. -/
 theorem integrable_complexFourColumnGramWeight (μ : Measure Hermitian3) [μ.IsAddHaarMeasure] :
     Integrable complexFourColumnGramWeight μ := by
   have : FiniteDimensional ℝ Hermitian3 :=
@@ -139,7 +139,7 @@ theorem ball_one_subset_complexPositiveDefiniteCone :
   rw [← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs] at hi
   linarith [abs_lt.mp hi]
 
-/-- The raw Hermitian density candidate has strictly positive mass. -/
+/-- The raw Hermitian density candidate has strictly positive integral. -/
 theorem lintegral_complexFourColumnGramWeight_pos (μ : Measure Hermitian3) [μ.IsAddHaarMeasure] :
     0 < ∫⁻ M, ENNReal.ofReal (complexFourColumnGramWeight M) ∂μ := by
   rw [lintegral_pos_iff_support measurable_complexFourColumnGramWeight.ennreal_ofReal]

@@ -13,7 +13,8 @@ namespace AlbertSequential.LengthSeven
 
 open MatchingModels
 
-/-- The displayed C12 projection matrices with the literal normalized matrix trace. -/
+/-- The displayed projection matrices in the 12×12 complex matrices (C12), with the literal
+normalized matrix trace. -/
 def horizonC12AlgebraicTraceModel (b d : ℝ) (hd : d ^ 2 = 1 / 2) :
     AlgebraicProjectiveData (Fin 4) (Matrix (Fin 12) (Fin 12) ℂ) where
   projection := horizonC12Projection b d
@@ -48,7 +49,7 @@ theorem horizonC12AlgebraicTraceModel_anchorTracial (b d : ℝ) (hd : d ^ 2 = 1 
 attribute [local irreducible] fourPointInvariant
 
 /-- The normalized-trace C12 model already fails a word of length at most
-seven beginning with affirmative A for any target with positive discriminant. -/
+seven beginning with yes on test A, for any four atoms with positive four-point invariant. -/
 theorem horizonC12Model_fails_anchoredSeven (b d : ℝ) (hd : d ^ 2 = 1 / 2)
     (p : Fin 4 → Albert) (hp : ∀ i, IsAtom (p i)) (hA : 0 < fourPointInvariant p) :
     ∃ w : Word (Fin 4), w.length ≤ 7 ∧ w.head? = some (0, true) ∧

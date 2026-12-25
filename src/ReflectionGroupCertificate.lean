@@ -92,7 +92,8 @@ private theorem sound_for_functional (φ : A →ₗ[ℝ] ℝ) (hφ : ∀ T, 0 �
   obtain ⟨t,ht,rfl⟩ := List.mem_map.mp hr
   exact mul_nonneg (by exact_mod_cast (hw t ht).le) (hφ _)
 
-/-- Companion Lemma 2.3 for arbitrary real word coefficients, including an initial yes test. -/
+/-- Lemma 2.3 of the companion paper of version 2 for arbitrary real word coefficients, including an
+initial yes test. -/
 theorem groupRing_squareIdentity_sound (terms : List (ℝ × Word ι))
     (squares : List (ℚ × CertificateRing ι)) (hw : ∀ t ∈ squares, 0 < t.1)
     (h : SquareIdentity terms squares) :

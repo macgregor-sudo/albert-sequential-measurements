@@ -34,7 +34,7 @@ noncomputable section
 
 namespace AlbertSequential
 
-/-! ## Internal Carrier Projection Helpers -/
+/-! ## Internal Helpers for the Coordinate Projections -/
 
 private theorem oct_zero_fst : (0 : Octonion).1 = 0 := rfl
 private theorem oct_zero_snd : (0 : Octonion).2 = 0 := rfl

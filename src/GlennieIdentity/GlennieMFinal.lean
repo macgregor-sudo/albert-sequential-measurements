@@ -3,7 +3,7 @@ module
 
 public import GlennieIdentity.GlennieM
 
-/-! # `thm:glennie` at `M`: transport of the exact value (see `AppF.GlennieM`). -/
+/-! # `thm:glennie` of version 2 at `M`: transport of the exact value (see `AppF.GlennieM`). -/
 
 @[expose] public section
 
@@ -99,7 +99,7 @@ theorem albertCubicNorm_maximizer_ABC :
   simp [qq]
   try norm_num
 
-/-- `thm:glennie` holds at `M` in the printed form. -/
+/-- `thm:glennie` holds at `M` in the form of version 2. -/
 theorem glennie_maximizer :
     tracePairing
         (nativeGlennieF (symmetryOf (maximizerConfig 0)) (symmetryOf (maximizerConfig 1))

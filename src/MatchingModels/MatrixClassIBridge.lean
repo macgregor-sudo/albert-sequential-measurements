@@ -22,7 +22,10 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Matrix-to-Class-I Bridge and Explicit C^12 / Quaternionic-Window Models
+# From Matrices to Class (I), with Explicit C^12 and Quaternionic Models
+
+A quaternionic window (`QuaternionicWindow`) is a quaternionic subalgebra in the sense of the paper,
+taken with an embedding of the quaternionic Hermitian matrices onto it.
 
 Provides:
 1. `matToCLM`: embeds `Matrix (Fin d) (Fin d) ℂ` into bounded operators on
@@ -39,8 +42,8 @@ Provides:
    via `symplecticQuatEmbed` and equates their trace-word probabilities with
    `nativeWordProbability` from `e/3` and from an atom `q i0`.
 5. `hilbertComplexToReal` and `hilbertComplexToQuaternionic`:
-   transports any complex `HilbertProjectiveData` model to real Hilbert and
-   quaternionic projective models preserving all word probabilities.
+   transports any complex `HilbertProjectiveData` model to real and
+   quaternionic sequential projective representations, preserving all word probabilities.
 -/
 
 @[expose] public section
@@ -713,7 +716,7 @@ theorem quatProj6_wordProb_atom (Q : QuaternionicWindow) {ι : Type*}
 
 end QuatWindowBridge
 
-/-! ## Section 5: Class-(I) Real and Quaternionic Model Conversions -/
+/-! ## Section 5: Class (I) Real and Quaternionic Model Conversions -/
 
 section ClassIConversions
 

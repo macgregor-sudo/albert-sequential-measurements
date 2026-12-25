@@ -4,19 +4,19 @@ module
 public import FieldExtensionFiniteDimension
 public import QuaternionicClassIConstructor
 
-/-! Actual class-(I) table sets at an arbitrary carrier universe. These are
+/-! The actual table sets of class (I), for Hilbert spaces in any Lean universe. These are
 existential models, not assumed realization theorems. The finite quaternionic
 set uses the literal ordinary right scalar action's opposite module.
-FieldExtensionFiniteDimension supplies that accepted module definition; this
-file introduces no GNS or field-equality proof and no circular import. -/
+FieldExtensionFiniteDimension supplies that module definition; this
+file introduces no cyclic representation (GNS) or field-equality proof and no circular import. -/
 @[expose] public section
 noncomputable section
 set_option autoImplicit false
 universe u
 namespace AlbertSequential
 
-/-- ALL word probabilities for one finite labelled menu and one fixed actual
-Hilbert model, with arbitrary positive normalized real-linear SA state. -/
+/-- ALL word probabilities for one finite labelled set of tests and one fixed actual
+Hilbert model, with arbitrary positive normalized real-linear state on self-adjoint operators. -/
 def hilbertProjectiveTables (𝕜 : Type) [RCLike 𝕜] (n : ℕ) :
     Set (Word (Fin n) → ℝ) := {f |
   ∃ H : Type u, ∃ hN : NormedAddCommGroup H,
@@ -42,9 +42,9 @@ def finiteHilbertProjectiveTables (𝕜 : Type) [RCLike 𝕜] (n : ℕ) :
       ∃ M : HilbertProjectiveData (Fin n) 𝕜 H,
         ∀ w, M.toAlgebraic.probability w = f w}
 
-/-- The carrier has an ACTUAL ordinary right-quaternionic Hilbert structure.
-The accepted commutant/source correspondence identifies its full bounded
-right-linear SA state and chronological probabilities exactly. -/
+/-- The Hilbert space has an ACTUAL ordinary right-quaternionic structure. The commutant
+correspondence identifies its state on all bounded right-linear self-adjoint operators and the
+chronological probabilities exactly. -/
 def quaternionicProjectiveTables (n : ℕ) : Set (Word (Fin n) → ℝ) := {f |
   ∃ H : Type u, ∃ hN : NormedAddCommGroup H,
     letI := hN

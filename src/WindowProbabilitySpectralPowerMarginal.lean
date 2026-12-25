@@ -53,7 +53,8 @@ theorem det_re_eq_prod_sortedGramSpectrum (M : Hermitian3) : M.val.det.re = ∏ 
   change h.eigenvalues₀ (e i) = h.eigenvalues₀ (e' (e'.symm (e i)))
   rw [Equiv.apply_symm_apply]
 
-/-- The nonnegative Radon–Nikodym weight from the four-column Gram density. -/
+/-- A nonnegative weight proportional to the Radon–Nikodym derivative of the
+`(m + 3)`-column Gram law with respect to the four-column one. -/
 def gramPowerDetRatio (m : ℕ) (M : Hermitian3) : ℝ≥0∞ :=
   ENNReal.ofReal (M.val.det.re ^ m / M.val.det.re)
 
@@ -62,7 +63,8 @@ private theorem measurable_gramPowerDetRatio (m : ℕ) : Measurable (gramPowerDe
   have h : Continuous (fun M : Hermitian3 => M.val.det.re) := by fun_prop
   exact ((h.measurable.pow_const m).div h.measurable).ennreal_ofReal
 
-/-- The law for any admissible column count is an exact reweighting of the four-column measure. -/
+/-- The law for any admissible column count is, up to a normalizing constant, a
+reweighting of the four-column measure. -/
 theorem rawPowerHermitianGramLaw_reweight_four (m : ℕ) :
     ∃ C : ℝ≥0∞, rawPowerHermitianGramLaw m = C • rawFourColumnHermitianGramLaw.withDensity (gramPowerDetRatio m) := by
   let μ := spectralHermitianVolume
@@ -94,7 +96,7 @@ theorem rawPowerHermitianGramLaw_absolutelyContinuous_four (m : ℕ) :
   rw [h]
   exact Measure.smul_absolutelyContinuous.trans (withDensity_absolutelyContinuous _ _)
 
-/-- The general unnormalized positive eigenvalue weight in the printed law. -/
+/-- The general unnormalized positive eigenvalue weight in the law of the companion paper. -/
 def powerEigenvaluePolynomial (m : ℕ) (x : Fin 3 → ℝ) : ℝ :=
   (x 0 * x 1 * x 2) ^ m * ((x 0 - x 1)^2 * (x 0 - x 2)^2 * (x 1 - x 2)^2)
 

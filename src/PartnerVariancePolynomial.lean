@@ -8,8 +8,9 @@ import Mathlib.Tactic
 noncomputable section
 namespace AlbertSequential.PartnerVariance
 
-/-- The three affine entries correspond to xyz, xzy and yxz in the CC row.
-The other three entries are obtained by the paper's reversal identities. -/
+/-- The three affine entries correspond to xyz, xzy and yxz in the Gram entries of two vectors
+`[xyzA]`. The other three entries are obtained by the reversal identities of version 2 of the
+paper. -/
 def signedCCRow (x y z a b c : ℝ) : ℝ :=
   a - (2*y^2 - a) - b + (2*y*z - b) - c + (2*x*y - c)
 

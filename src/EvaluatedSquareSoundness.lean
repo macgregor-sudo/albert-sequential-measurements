@@ -4,7 +4,7 @@ module
 public import ProjectiveWordProbabilities
 
 /-! Soundness of the existing evaluated finite square identity. The actual
-identity is a supplied field at this comparator, not a parsed universal identity
+identity is a hypothesis of this statement, not a parsed universal identity
 or an assertion that any concrete certificate/ancillary file is available. -/
 @[expose] public section
 noncomputable section

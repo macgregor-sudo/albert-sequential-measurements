@@ -8,7 +8,7 @@ import Mathlib.Tactic
 @[expose] public section
 namespace AlbertSequential.PartnerVariance
 
-/-- Exact real coordinates a+b√2 for the two quaternionic partners of M. -/
+/-- Exact real coordinates a+b√2 for the two quaternionic partners of `maximizerConfig`. -/
 abbrev R := QuadraticAlgebra ℚ 2 0
 abbrev Q := Quaternion R
 abbrev V := Fin 3 → Q

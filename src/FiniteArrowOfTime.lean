@@ -28,7 +28,7 @@ def empty : History A N := ⟨[], Nat.zero_le _⟩
 def snoc (h : History A N) (hn : h.val.length < N) (a : Sigma A) : History A N :=
   ⟨h.val ++ [a], by simpa using hn⟩
 
-/-- The finite register stores the history, and stays at a terminal history past the horizon. -/
+/-- The finite register stores the history, and no longer changes once it has length `N`. -/
 def advance (h : History A N) (a : Sigma A) : History A N :=
   if hn : h.val.length < N then snoc h hn a else h
 

@@ -5,7 +5,7 @@ public import WindowProbabilityGramLaw
 public import WindowProbabilitySpectralRegularity
 
 /-! Place the raw Gram probability on the native Hermitian space and
-realize its Haar measure by the exact nine spectral coordinates. -/
+realize its Haar measure by the nine real matrix-entry coordinates. -/
 
 @[expose] public section
 noncomputable section
@@ -58,7 +58,7 @@ theorem ae_complexFourColumnGramDensityMeasure_posDef_simple (μ : Measure Hermi
   filter_upwards [ae_fourColumnGram_posDef, ae_cubicMatrixDiscriminant_complexGaussianGram_four_ne_zero] with Z hP hS
   exact ⟨hP, hS⟩
 
-/-- Hermitian volume in the explicit nine real spectral coordinates. -/
+/-- Lebesgue measure on Hermitian matrices, in the nine real matrix-entry coordinates. -/
 def spectralHermitianVolume : Measure Hermitian3 :=
   volume.map hermitianMatrixRealCoordinateEquiv.symm
 

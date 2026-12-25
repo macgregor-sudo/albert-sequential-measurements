@@ -138,7 +138,7 @@ theorem chartDyad_completeSquares (a b c : ℝ) (x y z u w : Octonion)
   linear_combination -h1 - h2
 
 /-- The product of the Gaussian and radial scale coefficients equals the
-native cubic norm in the deposited normalization. -/
+native cubic norm. -/
 theorem schurScalar_cubicNorm (a b c : ℝ) (x y z : Octonion)
     (hb : b ≠ 0) (hr : c - octNormSq z / b ≠ 0) :
     b * (c - octNormSq z / b) * schurScalar a b c x y z =

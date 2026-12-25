@@ -9,7 +9,8 @@ import GlennieIdentity.ExactModel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
-/-! Basis and dyad convention transport for the actual printed configurations. -/
+/-! Basis and dyad convention transport for the configurations `maximizerConfig` and `fixedS` (`M`
+and `S` in version 2 of the paper). -/
 @[expose] public section
 noncomputable section
 
@@ -44,9 +45,9 @@ theorem normalizedOctDyad_conjugate_upper (v : Fin 3 → Octonion) :
   · change (1 / octColumnNormSq v : ℝ) • octonionMul (octonionConj (v 1)) (octonionConj (octonionConj (v 2))) = _
     rw [octonionConj_conj]
 
-/-- The literal unnormalized columns of the two Albert models and both
-quaternionic sectors. Choose `b=√2` or `b=1`. The fourth-column entries
-`j,l` may be the third basic unit or a signed quaternionic combination. -/
+/-- The literal unnormalized columns of the two Albert models and the two quaternionic quadruples.
+Choose `b=√2` or `b=1`. The fourth-column entries `j,l` may be the third basic unit or a signed
+quaternionic combination. -/
 def printedCertificateColumns (b : ℝ) (i j l : Octonion) : Fin 4 → Fin 3 → Octonion :=
   ![![octOne,0,0], ![octOne,octonionScalar b,0], ![octOne,i,octOne], ![octOne,j,l]]
 
@@ -64,7 +65,7 @@ theorem printedCertificateAtoms_entrywise_transport (α : OctonionAutomorphism) 
   fin_cases k <;> fin_cases r <;> simp [printedCertificateColumns, α.map_one, α.map_scalar]
 
 /-- All word probabilities are invariant under the exact configuration and
-state transport, with no horizon cutoff. -/
+state transport, for words of every length. -/
 theorem printedCertificateAtoms_entrywise_words (α : OctonionAutomorphism) (b : ℝ)
     (i j l : Octonion) (ρ : Albert) (w : Word (Fin 4)) :
     nativeWordProbability (printedCertificateAtoms b (α.equiv i) (α.equiv j) (α.equiv l))
@@ -214,7 +215,7 @@ theorem printedBasicTriple_neg (i j l : Octonion)
     octonionMul_neg_left, octonionMul_neg_right, neg_neg, neg_eq_zero]
   exact ⟨hi, hj, hl, hni, hnj, hnl, hij, hil, hjl, hlij⟩
 
-/-- The named rational configuration is exactly the four printed normalized dyads. -/
+/-- The named rational configuration is exactly the four normalized dyads with `b = 1`. -/
 theorem printedCertificate_fixedS_eq :
     printedCertificateAtoms 1 octI octJ octL = fixedS := by
   have hzero : octNormSq 0 = 0 := (octNormSq_eq_zero 0).mpr rfl

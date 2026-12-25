@@ -9,7 +9,7 @@ noncomputable section
 
 namespace AlbertSequential.CornerHolonomy
 
-/-- Cyclic order (j,k,l,m)=(0,1,2,3), with the printed square-root normalizers. -/
+/-- Cyclic order (j,k,l,m)=(0,1,2,3), with the square-root normalizers. -/
 def finiteTetrahedronNormalizers (o : Fin 4 → Fin 4 → ℝ) : Fin 3 → ℝ :=
   ![Real.sqrt (o 0 1 * o 1 2 * o 2 0), Real.sqrt (o 0 2 * o 2 3 * o 3 0),
     Real.sqrt (o 0 3 * o 3 1 * o 1 0)]
@@ -39,8 +39,8 @@ def finiteTetrahedronParameters (o : Fin 4 → Fin 4 → ℝ) (R : Fin 4 → Fin
   cornerCliffordParameters (finiteTetrahedronCosines o R) (K 0) (K 2) (K 1)
     (finiteTetrahedronFarCosine o R)
 
-/-- Companion Lemma 2.1 for arbitrary bounded orthogonal projections on a real
-Hilbert space. Only the four stated finite-vector relations are used. -/
+/-- Lemma 2.1 of the companion paper of version 2 for arbitrary bounded orthogonal projections on a
+real Hilbert space. Only the four stated finite-vector relations are used. -/
 theorem finiteVectorTetrahedron {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [CompleteSpace H] (P : Fin 4 → H →L[ℝ] H) (hproj : ∀ i, IsStarProjection (P i)) (Ω : H)
     (o : Fin 4 → Fin 4 → ℝ) (R : Fin 4 → Fin 4 → Fin 4 → ℝ) (Q : Fin 3 → ℝ)

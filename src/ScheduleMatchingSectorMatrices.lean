@@ -15,7 +15,7 @@ noncomputable section
 
 namespace AlbertSequential.MatchingModels
 
-/-- The complex two-dimensional representation using the signs of Appendix C.5. -/
+/-- The complex two-dimensional representation using the signs of Appendix C.5 of version 2. -/
 def horizonPsi (q : Quaternion ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ![![⟨q.re, q.imI⟩, ⟨-q.imJ, -q.imK⟩], ![⟨q.imJ, -q.imK⟩, ⟨q.re, -q.imI⟩]]
 
@@ -44,7 +44,7 @@ def horizonPhi (b d : ℝ) (i : Fin 4) : Matrix (Fin 6) (Fin 2) ℂ :=
     let p := fin3ProdFin2Equiv6.symm r
     horizonPsi (horizonQuaternionicColumns b d i p.1) p.2 j
 
-/-- Projection in the precise basis of Appendix C.5. -/
+/-- Projection in the precise basis of Appendix C.5 of version 2. -/
 def horizonSectorMatrix (b d : ℝ) (i : Fin 4) : Matrix (Fin 6) (Fin 6) ℂ :=
   (horizonPhi b d i) * (horizonPhi b d i).conjTranspose
 
@@ -154,7 +154,7 @@ theorem horizonSectorMatrix_probability (b d : ℝ) (w : Word (Fin 4)) :
         (horizonQuaternionicSector_mem b d) i) := funext (horizonSectorMatrix_eq_basisChange b d)
   rw [h, horizonBasisChange_wordOperator, horizonBasisChange_trace, quatProj6_wordProb_e3]
 
-/-- Direct sum of the Appendix's `+` and `−` frames. -/
+/-- Direct sum of the projections for the signs `d` and `−d`, the `+` and `−` of that appendix. -/
 def horizonC12Projection (b d : ℝ) (i : Fin 4) : Matrix (Fin 12) (Fin 12) ℂ :=
   blockMat12 (horizonSectorMatrix b d i) (horizonSectorMatrix b (-d) i)
 
@@ -193,7 +193,7 @@ theorem horizonC12Projection_rank (b d : ℝ) (hd : d ^ 2 = 1 / 2) (i : Fin 4) :
   exact_mod_cast (matrix_rank_eq_trace _ (horizonC12Projection_idempotent b d hd i)).trans
     (horizonC12Projection_trace b d hd i)
 
-/-- Exact C12 projective realization with the state `Tr / 12`. -/
+/-- The exact projective representation on `ℂ¹²` with the state `Tr / 12`. -/
 def horizonC12Model (b d : ℝ) (hd : d ^ 2 = 1 / 2) :
     HilbertProjectiveData (Fin 4) ℂ (EuclideanSpace ℂ (Fin 12)) :=
   c12TraceModel (horizonC12Projection b d) (horizonC12Projection_hermitian b d)
@@ -224,7 +224,7 @@ theorem horizon_S_matrix (w : Word (Fin 4)) (hw : w.length ≤ 6) :
       nativeWordProbability fixedS ((1 / 3 : ℝ) • albertUnit) w := by
   rw [horizonC12Model_probability, horizon_S_native w hw]; rfl
 
-/-- The length-seven excess for the exact Appendix matrix model of M. -/
+/-- The length-seven excess for the exact matrix model of M in that appendix. -/
 theorem horizon_M_matrix_roundTrip_excess :
     (horizonC12Model (Real.sqrt 2) (Real.sqrt 2)⁻¹ horizon_sign_square).probability
         scheduleFirstRoundTrip -
@@ -233,7 +233,7 @@ theorem horizon_M_matrix_roundTrip_excess :
   rw [horizonC12Model_probability]
   exact horizon_M_native_roundTrip_excess
 
-/-- The length-seven excess for the exact Appendix matrix model of S. -/
+/-- The length-seven excess for the exact matrix model of S in that appendix. -/
 theorem horizon_S_matrix_roundTrip_excess :
     (horizonC12Model 1 (Real.sqrt 2)⁻¹ horizon_sign_square).probability scheduleFirstRoundTrip -
       nativeWordProbability fixedS ((1 / 3 : ℝ) • albertUnit) scheduleFirstRoundTrip =

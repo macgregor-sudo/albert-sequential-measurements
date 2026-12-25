@@ -4,7 +4,7 @@ module
 
 public import LengthSeven.GramTable.Rules
 
-/-! # Lemma A: the Gram table of the 28 path vectors
+/-! # Lemma A (lem:cer:gram28): the Gram entries of the 28 history vectors
 
 `gramPoly i j` is the polynomial of entry `(i, j)` (words `word28 i`, `word28 j`) as an explicit,
 computable list of monomials: integer coefficient and exponent vector in the fixed order

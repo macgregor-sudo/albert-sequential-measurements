@@ -7,7 +7,7 @@ noncomputable section
 namespace AlbertSequential
 open Matrix
 
-/-- Core Remark 5.4(b), with the Hermitian Gram matrix of arbitrary complex
+/-- Remark 5.4(b) of version 2, with the Hermitian Gram matrix of arbitrary complex
 unit vectors. The matrix identity also holds in dimensions below four. -/
 theorem complex_dyad_trace_relation_excess {n : ℕ} (v : Fin 4 → Fin n → ℂ)
     (hv : ∀ i, star (v i) ⬝ᵥ v i = 1) :

@@ -74,7 +74,7 @@ private def firstCornerImage (p : Albert) (hp : IsAtom p) (x : nativePeirceZero 
     rw [← atomNormalizer_first p hp, ← g.preserves_product,
       (mem_nativePeirceZero p x).mp x.property, map_zero]⟩
 
-/-- The actual trace form is the printed Minkowski quadratic form in the native
+/-- The actual trace form is the Minkowski quadratic form of version 2 in the native
 diagonal and octonionic spatial coordinates. -/
 theorem nativeCornerLorentz_eq_Minkowski (p : Albert) (hp : IsAtom p) (x : nativePeirceZero p) :
     let z := (chosenAtomNormalizer p hp).linearEquiv (x : Albert)
@@ -123,7 +123,7 @@ private theorem firstNo_sharp_compression (x : Albert) :
   exact h
 
 /-- The Freudenthal composition identity in the exact atomic complement case
-used in Appendix D, for an arbitrary native input. -/
+used in Appendix D of version 2, for an arbitrary native input. -/
 theorem albertSharp_atomComplementQuadratic (q : Albert) (hq : IsAtom q) (x : Albert) :
     albertSharp (quadraticMap (albertUnit - q) x) = quadraticMap q (albertSharp x) := by
   let g := chosenAtomNormalizer q hq

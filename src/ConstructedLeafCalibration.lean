@@ -3,9 +3,9 @@ module
 
 public import ConstructedCornerTelescope
 
-/-! Structural calibration of every actual constructor leaf. This proof tracks
+/-! Structural calibration of every actual leaf of the constructed list. This proof tracks
 stored bases/constants through list operations; it neither expands a numerical
-ledger nor assumes native purity or a horizon. -/
+list of relations nor assumes native purity or a bound on word length. -/
 @[expose] public section
 set_option autoImplicit false
 noncomputable section

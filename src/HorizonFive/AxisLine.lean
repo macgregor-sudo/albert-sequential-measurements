@@ -5,7 +5,8 @@ public import HorizonFive.Axis
 
 /-! # Reflections inverting a cyclically reduced element: dihedral coordinates
 
-Continuation of `Axis.lean` (group-theoretic core of lem:cer:h5:refl(a), word-combinatorial route).
+Continuation of `Axis.lean` (group-theoretic core of lem:cer:h5:refl(a) in the companion paper of
+version 2, word-combinatorial route).
 
 * `axis_lemma`: for an alternating sequence `a` of period `L ≥ 2` with `k = P_a(L)`, a reduced word
   `g` with `|g⁻¹ k g| = L` is one of the `P_a(n)`.

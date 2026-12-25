@@ -4,8 +4,8 @@ module
 public import RealFiniteKrausReindex
 public import RealKrausBridge
 
-/-! Literal conversion of finite real Kraus data to the existing public complex
-model. Both normalization and all chronological probabilities are preserved. -/
+/-! Literal conversion of finite real Kraus data to a complex model on `Fin d`. Both normalization
+and all chronological probabilities are preserved. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential

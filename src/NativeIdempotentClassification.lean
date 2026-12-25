@@ -5,7 +5,8 @@ public import NativeDiagonalProduct
 public import NativeWordPositivity
 
 /-! Actual compact native idempotents have zero/one diagonal eigenvalues.
-The raw trace is0,1,2 or3; no general EJA rank/classification is imported. -/
+The raw trace is 0, 1, 2 or 3; no general rank or classification theorem for
+Euclidean Jordan algebras is imported. -/
 @[expose] public section
 noncomputable section
 namespace AlbertSequential.NativeAnalysis

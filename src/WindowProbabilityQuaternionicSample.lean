@@ -6,7 +6,7 @@ public import WindowProbabilityTransport
 public import GlennieIdentity.GlennieDefect
 
 /-! The actual two-complex-coordinate coupling for a quaternionic
-rank-one sample on the standard associative window. -/
+rank-one sample on the standard quaternionic subalgebra. -/
 
 @[expose] public section
 noncomputable section
@@ -32,7 +32,7 @@ Gaussian coordinates in the standard quaternionic embedding. -/
 def quaternionicDyadFromTwoColumns (Z : Matrix (Fin 3) (Fin 2) ℂ) : Albert :=
   quatDyad quatEmbed1 (fun i => quaternionOfComplexPair (Z i 0) (Z i 1)) 1
 
-/-- Orthogonal projection onto the standard complex window takes the
+/-- Orthogonal projection onto the standard complex subalgebra takes the
 native quaternionic dyad to the exact unnormalized two-column Gram matrix. -/
 theorem projectedMatrix_quaternionicDyadFromTwoColumns (Z : Matrix (Fin 3) (Fin 2) ℂ) :
     projectedMatrix standardComplexWindow (quaternionicDyadFromTwoColumns Z) = Z * Z.conjTranspose := by
@@ -109,7 +109,7 @@ instance : IsProbabilityMeasure quaternionicTwoColumnSampleLaw := by
   infer_instance
 
 /-- The actual quaternionic sample probability projects to the exact
-two-column induced complex law on the standard complex window. -/
+two-column induced complex law on the standard complex subalgebra. -/
 theorem projectedMatrix_quaternionicTwoColumnSampleLaw :
     quaternionicTwoColumnSampleLaw.map (projectedMatrix standardComplexWindow) =
       inducedComplexStateLaw 2 := by

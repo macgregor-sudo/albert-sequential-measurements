@@ -147,7 +147,8 @@ theorem exists_diagonalCP_iff (t : Table A N) :
     intro h
     exact (R.diagonalCP_probability e (fun _ : Unit => empty) () h.val).trans (congrFun hR h)
 
-/-- The only affine equalities of the finite CP tables are the arrow-of-time equations. -/
+/-- The only affine equalities of the finite completely positive tables are
+the arrow-of-time equations. -/
 theorem mem_affineSpan_cpTables_iff (t : Table A N) :
     t ∈ affineSpan ℝ {s | HasFiniteCPRealization s} ↔ IsCausal t := by
   have h : {s : Table A N | HasFiniteCPRealization s} = Set.range (Register.table (A := A) (N := N)) := by

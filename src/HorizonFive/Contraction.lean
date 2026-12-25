@@ -5,8 +5,9 @@ public import HorizonFive.Assembly
 
 /-! # lem:cer:h5:refl(b), proved: `reflectionContraction : ReflectionContraction`
 
-Paper (companion `app:cert:h5`, proof of lem:cer:h5:refl(b)): for reflections `t, u` of `G = ℤ₂^{*4}` there is
-a Jordan polynomial `K` of degree `|tu|` with `σ̂(K) = [tu]` and `ν̂(K) = ς(t) ∘ ς(u)`.
+Companion paper of version 2 ("the paper" below; `app:cert:h5`, proof of lem:cer:h5:refl(b)): for
+reflections `t, u` of `G = ℤ₂^{*4}` there is a Jordan polynomial `K` of degree `|tu|` with
+`σ̂(K) = [tu]` and `ν̂(K) = ς(t) ∘ ς(u)`.
 
 The Lean route follows the paper's descent.
 
@@ -521,7 +522,8 @@ theorem reflectionContraction : ReflectionContraction := by
   · intro p hp
     rw [albertEval_pad, halb p hp, hςt p hp, hςu p hp]
 
-/-- The horizon-five clause with lem:cer:h5:refl(b) discharged. -/
+/-- `HorizonFiveClause` (the statement for words of length at most five), with lem:cer:h5:refl(b)
+proved, from refl(a) and lem:cer:h5:seven. -/
 theorem horizonFive_of_refl_a_and_seven (hA : ReflectionClassConsistency)
     (h7 : TransferThroughSeven) : HorizonFiveClause :=
   horizonFive_of_lemmas hA reflectionContraction h7
